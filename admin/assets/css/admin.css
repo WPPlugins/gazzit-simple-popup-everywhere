@@ -1,0 +1,23 @@
+.gazzit_simplepopup_main h1{
+
+}
+.w50p{
+    width: 50%;
+    float: left;
+}
+.w49p{
+    width: 49.5%;
+    float: left;
+    margin-left: 1%;
+}
+div .w49p:nth-child(odd){
+    margin-left: 0;
+}
+
+.clear{
+    clear: both;
+}
+
+.text_right{
+    text-align: right;
+}

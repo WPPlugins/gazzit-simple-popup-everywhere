@@ -1,0 +1,298 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: woo-business\n"
+"Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <info@gazzit.nl>\n"
+"POT-Creation-Date: 2023-05-18 16:26+0200\n"
+"PO-Revision-Date: 2018-02-28 11:29+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <info@gazzit.nl>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: admin/AdminClass.php:41 admin/AdminClass.php:42
+#: admin/view/settings.tpl.php:1
+msgid "Settings"
+msgstr ""
+
+#: admin/AdminClass.php:50 admin/AdminClass.php:51
+#: admin/view/product_by_user_role_edit.php:21
+msgid "Products by user role"
+msgstr ""
+
+#: admin/AdminClass.php:59 admin/AdminClass.php:60
+#: admin/view/product_by_user_edit.php:21
+msgid "Products by user"
+msgstr ""
+
+#: admin/AdminClass.php:83
+msgid "Woo Business"
+msgstr ""
+
+#: admin/classes/AdminProductsByUser.php:71
+#: admin/classes/AdminProductsByUserRole.php:77
+msgid "Saved"
+msgstr ""
+
+#: admin/classes/lists/ProductByUserListAdmin.php:136
+#: admin/view/product_by_user_edit.php:25
+msgid "User"
+msgstr ""
+
+#: admin/classes/lists/ProductByUserRoleListAdmin.php:131
+msgid "Role name"
+msgstr ""
+
+#: admin/view/global.tpl.php:2
+msgid "Woo Busuness"
+msgstr ""
+
+#: admin/view/product_by_user_edit.php:44
+#: admin/view/product_by_user_role_edit.php:34
+msgid "All product (delete condition)"
+msgstr ""
+
+#: admin/view/product_by_user_edit.php:48
+#: admin/view/product_by_user_role_edit.php:38
+msgid "Custom categories"
+msgstr ""
+
+#: admin/view/product_by_user_list.php:1
+msgid "Products categories by user"
+msgstr ""
+
+#: admin/view/product_by_user_list.php:2 admin/view/sites_list.php:3
+msgid "Add New"
+msgstr ""
+
+#: admin/view/product_by_user_role_edit.php:26
+msgid "User role"
+msgstr ""
+
+#: admin/view/product_by_user_role_list.php:1
+msgid "Products categories by user role"
+msgstr ""
+
+#: admin/view/product_by_user_role_list.php:9
+msgid "If you can`t find the role, please check the \"Settings\""
+msgstr ""
+
+#: admin/view/settings.tpl.php:8
+msgid "User Role who can use \"Business order\""
+msgstr ""
+
+#: admin/view/settings.tpl.php:25
+msgid "Ask a sample settings"
+msgstr ""
+
+#: admin/view/settings.tpl.php:29
+msgid "Sample form URL"
+msgstr ""
+
+#: admin/view/settings.tpl.php:34
+msgid "Sample form selector"
+msgstr ""
+
+#: admin/view/settings.tpl.php:39
+msgid "Sample form categories"
+msgstr ""
+
+#: admin/view/settings.tpl.php:59
+msgid "Save"
+msgstr ""
+
+#: admin/view/sites_list.php:1
+msgid "Variants"
+msgstr ""
+
+#: admin/view/sites_list.php:12 admin/view/sites_list.php:13
+msgid "Search"
+msgstr ""
+
+#: admin/view/welcome.php:9
+msgid "Welcome to WooCommerce Business"
+msgstr ""
+
+#: admin/view/welcome.php:11
+msgid "This plugin build for extend WooCommerce functionality. This is special plugin extend business part"
+msgstr ""
+
+#: admin/view/welcome.php:25
+msgid "Developed by GazzIT."
+msgstr ""
+
+#: classes/PublicClass.php:148 classes/PublicClass.php:161
+msgid "VAT number"
+msgstr ""
+
+#: classes/PublicClass.php:232
+msgid "Payment method fee"
+msgstr ""
+
+#: classes/PublicClass.php:249
+msgid "Home"
+msgstr ""
+
+#: classes/PublicClass.php:250
+msgid "Add new order"
+msgstr ""
+
+#: classes/PublicClass.php:252
+msgid "Download invoice"
+msgstr ""
+
+#: classes/PublicClass.php:339
+msgid "Will be determine by operator"
+msgstr ""
+
+#: classes/PublicClass.php:341
+msgid "Free"
+msgstr ""
+
+#: classes/PublicClass.php:473 templates/default/view/download-center.tpl.php:8
+msgid "Download center"
+msgstr ""
+
+#: classes/PublicClass.php:476
+msgid "New Order"
+msgstr ""
+
+#: classes/PublicClass.php:479
+msgid "Order history"
+msgstr ""
+
+#: classes/PublicClass.php:480 templates/default/view/message-center.tpl.php:8
+msgid "Message center"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:3
+msgid "Billing information"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:5
+#: templates/default/view/shipping_info.tpl.php:4
+msgid "Name"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:6
+#: templates/default/view/shipping_info.tpl.php:5
+msgid "Company"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:7
+msgid "VAT"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:8
+msgid "Email"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:9
+msgid "Phone"
+msgstr ""
+
+#: templates/default/view/billing_info.tpl.php:10
+#: templates/default/view/shipping_info.tpl.php:6
+msgid "Address"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:8
+msgid "Business Order"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:16
+#: templates/default/view/business_cart.tpl.php:23
+msgid "Product"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:17
+#: templates/default/view/business-order.tpl.php:32
+msgid "SKU"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:18
+#: templates/default/view/business-order.tpl.php:33
+msgid "Type"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:19
+#: templates/default/view/business-order.tpl.php:34
+#: templates/default/view/business_cart.tpl.php:24
+msgid "Price"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:35
+#: templates/default/view/business_cart.tpl.php:25
+msgid "Quantity"
+msgstr ""
+
+#: templates/default/view/business-order.tpl.php:156
+msgid "Add to order"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:1
+msgid "Your cart"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:6
+msgid "Your cart is empty"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:26
+#: templates/default/view/business_cart.tpl.php:65
+msgid "Subtotal"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:72
+msgid "Shipping"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:87
+msgid "VAT (included)"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:93
+msgid "Total"
+msgstr ""
+
+#: templates/default/view/business_cart.tpl.php:118
+msgid "CheckOut"
+msgstr ""
+
+#: templates/default/view/dashboard.tpl.php:93
+msgid "More orders"
+msgstr ""
+
+#: templates/default/view/dashboard.tpl.php:98
+msgid "Last messages"
+msgstr ""
+
+#: templates/default/view/dashboard.tpl.php:129
+msgid "More messages"
+msgstr ""
+
+#: templates/default/view/shipping_info.tpl.php:2
+msgid "Shipping information"
+msgstr ""
+
+#: templates/default/view/thank-you-page.tpl.php:2
+msgid "Thank you"
+msgstr ""
+
+#: templates/default/view/thank-you-page.tpl.php:3
+msgid "The order successfully added."
+msgstr ""
+
+#: templates/default/view/thank-you-page.tpl.php:4
+msgid "Order detail"
+msgstr ""
