@@ -13,21 +13,21 @@ class PublicClass extends abstractPublic
 
     function add_post_type() {
         register_post_type( 'gazzit-simplepopup',
-            array(
-                'labels' => array(
-                    'name' => __( 'Popups' , 'gazzit-simple-popup-everywhere'),
-                    'singular_name' => __( 'Popup' , 'gazzit-simple-popup-everywhere')
-                ),
-                'public' => true,
-                'show_in_rest' => true,
-                'show_in_menu' =>  'gazzit_simplepopup_welcome',
-                'supports' => array('title', 'editor', 'thumbnail'),
-                'has_archive' => true,
-                'rewrite'   => array( 'slug' => 'gazzit-simplepopup' ),
-                'menu_position' => 5,
-                'menu_icon' => 'dashicons-feedback',
-                // 'taxonomies' => array('cuisines', 'post_tag') // this is IMPORTANT
-            )
+                array(
+                        'labels' => array(
+                                'name' => __( 'Popups' , 'gazzit-simple-popup-everywhere'),
+                                'singular_name' => __( 'Popup' , 'gazzit-simple-popup-everywhere')
+                        ),
+                        'public' => true,
+                        'show_in_rest' => true,
+                        'show_in_menu' =>  'gazzit_simplepopup_welcome',
+                        'supports' => array('title', 'editor', 'thumbnail', 'elementor', 'custom-fields'),
+                        'has_archive' => true,
+                        'rewrite'   => array( 'slug' => 'gazzit-simplepopup' ),
+                        'menu_position' => 5,
+                        'menu_icon' => 'dashicons-feedback',
+                    // 'taxonomies' => array('cuisines', 'post_tag') // this is IMPORTANT
+                )
         );
     }
     // Add popup taxonomy
@@ -54,11 +54,33 @@ class PublicClass extends abstractPublic
     function registerActions()
     {
         add_filter( 'elementor/entity/get_supported_post_types', [$this, 'add_elementor_cpt_support'] );
-        add_action( 'wp_enqueue_scripts', [$this, 'elementorPreviewStyles'], 99 );
-        add_action('wp_enqueue_scripts', [$this , 'preview_hook_css'], 100);
+
+        add_filter( 'option_elementor_cpt_support', [$this, 'add_cpt_to_elementor_option'], 10, 1 );
+        add_filter( 'default_option_elementor_cpt_support', [$this, 'add_cpt_to_elementor_option'], 10, 1 );
         add_filter( 'body_class', [$this, 'addExtraBodyClasses'] );
+        add_filter( 'elementor/frontend/builder_config_data', function( $data, $post_id ) {
+            if ( get_post_type( $post_id ) === 'gazzit-simplepopup' ) {
+                if ( ! isset( $data['elementorPostOptions'] ) || is_null( $data['elementorPostOptions'] ) ) {
+                    $data['elementorPostOptions'] = array();
+                }
+            }
+            return $data;
+        }, 10, 2 );
+        // Elementor Pro document type registration hook
+        add_filter( 'elementor/documents/get_types', [$this, 'register_elementor_document_type'] );
+
+        add_action( 'wp_enqueue_scripts', [$this, 'elementorPreviewStyles'], 99 );
+        add_action( 'wp_enqueue_scripts', [$this , 'preview_hook_css'], 100);
+        add_action( 'wp_footer', [$this, 'footer_popup']);
+
         add_shortcode(GAZZIT_POPUP_SHORTCODE, [$this, 'show_popup']);
-        add_action('wp_footer', [$this, 'footer_popup']);
+    }
+
+    function register_elementor_document_type( $document_types ) {
+        if ( class_exists( '\Elementor\Core\DocumentTypes\Page' ) ) {
+            $document_types['gazzit-simplepopup'] = \Elementor\Core\DocumentTypes\Page::get_class_full_name();
+        }
+        return $document_types;
     }
 
     function add_elementor_cpt_support( $post_types ) {
@@ -69,6 +91,15 @@ class PublicClass extends abstractPublic
             $post_types[] = 'gazzit-simplepopup';
         }
         return $post_types;
+    }
+    function add_cpt_to_elementor_option( $value ) {
+        if ( ! is_array( $value ) ) {
+            $value = array( 'page', 'post' );
+        }
+        if ( ! in_array( 'gazzit-simplepopup', $value, true ) ) {
+            $value[] = 'gazzit-simplepopup';
+        }
+        return $value;
     }
 
     function elementorPreviewStyles(){

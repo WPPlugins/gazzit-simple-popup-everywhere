@@ -44,7 +44,18 @@ Install GazzIT Simple Popup Everywhere today and turn your visitors into loyal c
 5. Click **Choose File**, select the downloaded `.zip` file, and click **Install Now**.
 6. Once the upload is complete, click **Activate Plugin**.
 
+== Screenshots ==
+1. Customizing popup dimensions, background, and curtain style settings directly in the Elementor editor panel.
+2. Front-end display of an Elementor-designed popup modal with an overlay backdrop and close button.
+3. Designing popup content using the native WordPress Block Editor (Gutenberg) with standard elements and widgets.
+4. Front-end preview of a Gutenberg-created popup modal triggered via shortcode on a live page.
+
 == Changelog ==
+
+= 1.0.1 =
+* Added plugin icon and official screenshots to repository assets.
+* Improved plugin activation hook and initialization checks.
+* Enhanced Elementor compatibility and fixed editor preview rendering.
 
 = 1.0.0 =
 * Initial release of the GazzIT Simple Popup Everywhere plugin.
