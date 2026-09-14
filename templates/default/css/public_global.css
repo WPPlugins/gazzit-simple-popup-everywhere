@@ -134,6 +134,11 @@
 .gazzit_simplepopup .popup .close:hover{
     border-color: #000;
 }
+.gazzit_simplepopup .popup .close svg{
+    display: block;
+    width: 14px;
+    height: 14px;
+}
 
 
 

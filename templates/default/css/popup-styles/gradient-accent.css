@@ -1,0 +1,24 @@
+/* Style Name: Gradient Accent */
+.gazzit_simplepopup.popup-style-gradient-accent .popup {
+    border: none;
+    border-radius: 12px;
+    padding-top: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.gazzit_simplepopup.popup-style-gradient-accent .popup:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b);
+}
+
+.gazzit_simplepopup.popup-style-gradient-accent .close {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: #fff;
+    border: none;
+}

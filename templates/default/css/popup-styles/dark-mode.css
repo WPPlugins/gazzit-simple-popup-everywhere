@@ -1,0 +1,22 @@
+/* Style Name: Dark Mode */
+.gazzit_simplepopup.popup-style-dark-mode .splash {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .popup {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .close {
+    background: #2c2c2c;
+    color: #f1f1f1;
+    border: 1px solid #444;
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .close:hover {
+    background: #3a3a3a;
+}

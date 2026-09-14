@@ -1,0 +1,22 @@
+/* Style Name: Rounded Card */
+.gazzit_simplepopup.popup-style-rounded-card .popup {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+    padding: 10px;
+}
+
+.gazzit_simplepopup.popup-style-rounded-card .close {
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    top: -10px;
+    right: -10px;
+    padding: 0;
+}

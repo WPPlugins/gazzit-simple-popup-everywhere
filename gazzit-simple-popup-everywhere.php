@@ -7,7 +7,7 @@
  * Description: GazzIT Simple Popup Everywhere
  * Author: GazzIT
  * Author URI: http://www.gazzit.nl
- * Version: 1.0.1
+ * Version: 1.1.0
  * Text Domain: gazzit-simple-popup-everywhere
  * Copyright: © 2012 GazzitB.V. (email : info@gazzit.nl)
  * License: GPL v2 or later
@@ -57,7 +57,7 @@ if (!class_exists('gazzit_simplepopup_Init')) {
 
     include GAZZIT_POPUP_INCLUDES_DIR . 'functions.php';
 
-    define('GAZZIT_POPUP_VERSION', '1.0.1');
+    define('GAZZIT_POPUP_VERSION', '1.1.0');
 
     class gazzit_simplepopup_Init
     {
@@ -79,7 +79,7 @@ if (!class_exists('gazzit_simplepopup_Init')) {
             $admin = new \gazzit_simplepopup\PublicClass();
             $admin->init();
             if (
-            is_admin()
+                is_admin()
             ) {
                 require_once GAZZIT_POPUP_ADMIN_DIR . 'AdminClass.php';
                 $admin = new \gazzit_simplepopup\AdminClass();
@@ -139,7 +139,3 @@ if (!class_exists('gazzit_simplepopup_Init')) {
 
     gazzit_simplepopup_Instance();
 }
-
-
-
-

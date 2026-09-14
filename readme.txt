@@ -1,9 +1,10 @@
 === GazzIT Simple Popup Everywhere ===
 Contributors: gazzit
-Tags: popup, elementor, popups, elementor popup, modal
+Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.0.0
+Requires PHP: 7.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,20 +12,35 @@ A lightweight and high-converting popup builder compatible with both the native 
 
 == Description ==
 
-GazzIT Simple Popup Everywhere is a powerful yet lightweight WordPress plugin designed for creating stunning, high-converting popups. Whether you prefer the simplicity of the native WordPress block editor or the robust drag-and-drop experience of Elementor, this plugin gives you the ultimate flexibility to build the perfect modal for any purpose.
+Looking for a fast, clean, and high-converting **WordPress popup plugin** that won't slow down your website? **GazzIT Simple Popup Everywhere** is the ultimate lightweight popup builder designed for site owners, developers, and marketers who need flexibility without bloated code.
+
+Whether you are looking for a native **Gutenberg popup** editor or a free **Elementor popup alternative** that works without requiring Elementor Pro, this plugin gives you complete control to trigger popups on any page across your website.
+
+=== Stop Struggling with Heavy Popup Plugins ===
+Most popup plugins load heavy external scripts, slow down core web vitals, or lock key features behind expensive subscriptions. GazzIT Simple Popup Everywhere solves this by providing a modular, fast, and native experience inside your existing WordPress workflow.
 
 === Key Features & Benefits ===
 * **Dual Editor Support:** Seamlessly create and manage your popups using either the Standard WordPress Block Editor or Elementor.
-* **Elementor Integration:** Utilize Elementor's intuitive interface, premium widgets, and advanced styling options to craft visually rich popup designs.
-* **Native Gutenberg Power:** Leverage the core WordPress experience for fast, clean, and lightweight popups using familiar blocks.
-* **Conversion-Focused Triggers:** Control how your popups appear to maximize impact using page load triggers, widgets, or shortcodes.
+* **Gutenberg Popup Builder:** Create lightweight popups natively inside the standard WordPress block editor using familiar blocks and layout controls.
+* **Elementor Popup Alternative:** Enjoy seamless integration with Elementor. Design rich modal popups using Elementor widgets without buying Elementor Pro.
+* **Popup Anywhere with Shortcodes:** Easily insert a **popup shortcode** into posts, pages, custom post types, headers, footers, or widget areas to show a **popup on any page**.
+* **Lightweight Popup Performance:** Zero bloat. Built with clean CSS and vanilla JavaScript for minimal asset impact and lighting-fast page loads.
+* **Popup Block Included:** Use the dedicated native Gutenberg **popup block** to quickly select and render popups directly inside your page templates.
+* **Flexible Triggers & Display:** Take control over when your popups appear—trigger on page loads, button clicks, or specific page targets to maximize conversion rates.
 
 === Who is this Plugin for? ===
-* **Agencies & Developers:** Offer clients the flexibility of using either Elementor or native WordPress blocks, catering to any workflow preference.
-* **Bloggers & Publishers:** Grow your email list and highlight important articles without slowing down your website.
-* **E-commerce Stores:** Announce flash sales, offer discount codes, and collect email addresses to reduce cart abandonment.
+* **Agencies & Developers:** Offer your clients a seamless solution that works with both Gutenberg and Elementor workflows.
+* **Bloggers & Publishers:** Capture email leads, display announcement banners, and highlight popular posts without sacrificing speed.
+* **E-commerce Stores:** Display flash sales, offer promo codes, and reduce cart abandonment with clean modal popups.
 
-Install GazzIT Simple Popup Everywhere today and turn your visitors into loyal customers!
+=== How to Use GazzIT Simple Popup Everywhere ===
+1. Create a new popup item from the **Simple Popup** admin menu.
+2. Build your popup layout using either the **WordPress Block Editor** or **Elementor**.
+3. Copy the generated **popup shortcode** (e.g., `[simple_popup id="123"]`).
+4. Paste the shortcode into any page, post, or widget area where you want the popup to display!
+
+=== Support & Feedback ===
+Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review on WordPress.org to help us continue adding awesome features!
 
 == Installation ==
 
@@ -32,17 +48,13 @@ Install GazzIT Simple Popup Everywhere today and turn your visitors into loyal c
 1. Log in to your WordPress Dashboard.
 2. Navigate to **Plugins** -> **Add New**.
 3. In the search bar, type `GazzIT Simple Popup Everywhere`.
-4. Find the plugin in the search results and click **Install Now**.
-5. Once installed, click **Activate**.
-6. You will find the new menu item in your WordPress Dashboard sidebar.
+4. Click **Install Now**, then click **Activate**.
+5. Access your new popup menu in your WordPress Dashboard sidebar.
 
 = 2. Manual Installation (Via Upload) =
 1. Download the plugin `.zip` file.
-2. Log in to your WordPress Dashboard.
-3. Navigate to **Plugins** -> **Add New**.
-4. Click the **Upload Plugin** button at the top of the screen.
-5. Click **Choose File**, select the downloaded `.zip` file, and click **Install Now**.
-6. Once the upload is complete, click **Activate Plugin**.
+2. Go to **Plugins** -> **Add New** -> **Upload Plugin**.
+3. Select the `.zip` file, click **Install Now**, and then click **Activate Plugin**.
 
 == Screenshots ==
 1. Customizing popup dimensions, background, and curtain style settings directly in the Elementor editor panel.
@@ -51,6 +63,37 @@ Install GazzIT Simple Popup Everywhere today and turn your visitors into loyal c
 4. Front-end preview of a Gutenberg-created popup modal triggered via shortcode on a live page.
 
 == Changelog ==
+
+= 1.1.0 =
+**Elementor integration**
+* Popup document settings (Position, Splash close, Delay, Class) are now available directly in Elementor's document panel, in sync with the classic metabox - whichever editor you last saved with wins, and the other editor's fields update to match.
+* The classic "Simple popup settings" metabox is now automatically hidden once a popup has been built with Elementor, to avoid duplicate/confusing controls.
+* New "Simple Popup" Elementor widget: insert any existing popup on any page or post by dragging it onto the canvas and picking a popup from a dropdown. Not available while editing a popup itself, to avoid nesting a popup inside itself.
+* The widget supports optional per-placement overrides (splash close, delay, class, width, background, background curtain, margin, padding) - leaving a field blank uses the popup's own saved setting; filling it in overrides it for that placement only, without touching the popup's own settings.
+* The popup now renders live inside the Elementor editor: it appears when you select the "Simple Popup" widget (in the canvas or the Structure panel), and hides again when you switch to editing a different widget, instead of either staying invisible the whole time or auto-popping up on every editor load.
+* Fixed a WP_Styles _doing_it_wrong notice ("dependencies that are not registered: elementor-frontend") that could appear - and silently break the widget's live preview - when editing an Elementor-built popup through the widget.
+* Fixed the popup's own CSS occasionally appearing as raw, unstyled text inside the popup when switching which popup is selected in the widget.
+
+**Popup styling**
+* Added 5 ready-made popup style presets (Minimal, Rounded Card, Dark Mode, Gradient Accent, Bold Border), selectable from a new "Popup style" dropdown - previously this field existed but wasn't connected to anything.
+* Theme developers can add their own custom styles by placing a CSS file in their active theme's /gazzit-simplepopup/popup-styles/ folder; a theme file with the same name as a bundled preset overrides it. An optional `/* Style Name: ... */` header at the top of the file controls its label in the dropdown.
+* The close button can now be plain text (customizable) or one of 4 built-in icons, chosen per popup. Developers can add their own icons via the `gazzit_simplepopup_close_icons` filter.
+* Popup margin and padding, previously only visible while editing the popup's layout in Elementor, are now actually applied to the popup as it appears on the site.
+
+**Admin experience**
+* Redesigned the "Simple popup settings" metabox with clearer field grouping, icons and descriptions, matching native WordPress admin styling.
+* Added an "Edit Simple Popups" link in the admin toolbar on any front-end page that's actually displaying one or more popups (via shortcode or site-wide display), linking straight to the correct editor (Elementor or classic) for each one.
+
+**Bug fixes**
+* Fixed a JavaScript bug where explicitly turning "Popup splash close" off could still close the popup on splash click, because the string "0" is truthy in JavaScript.
+* Fixed a template bug where a message box could be left with an unclosed `<div>`.
+* Fixed a template bug that double-printed the "Simple popup" admin page heading.
+* Removed a redundant ID-sanitizing call in the popup shortcode handler.
+* General code cleanup: removed stray closing PHP tags, redundant database lookups, and tightened output escaping in several templates.
+* Reconciled the plugin's version number, which had drifted out of sync between the plugin header (1.0.1) and this readme's Stable tag (1.0.3).
+
+= 1.0.2 =
+* Fix template to canvas in Elementor at creating popup.
 
 = 1.0.1 =
 * Added plugin icon and official screenshots to repository assets.

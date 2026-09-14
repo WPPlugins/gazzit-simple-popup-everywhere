@@ -21,3 +21,52 @@ div .w49p:nth-child(odd){
 .text_right{
     text-align: right;
 }
+
+/* Popup settings metabox */
+.gazzit-simplepopup-metabox {
+    padding: 2px 2px 4px;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-field {
+    margin: 0 0 16px;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-field:last-child {
+    margin-bottom: 4px;
+}
+
+.gazzit-simplepopup-metabox label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1d2327;
+}
+
+.gazzit-simplepopup-metabox label .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #787c82;
+}
+
+.gazzit-simplepopup-metabox select,
+.gazzit-simplepopup-metabox input[type="text"] {
+    width: 100%;
+}
+
+.gazzit-simplepopup-metabox .description {
+    margin: 6px 0 0;
+    padding: 0;
+    color: #646970;
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.gazzit-simplepopup-metabox hr.gazzit-simplepopup-divider {
+    border: none;
+    border-top: 1px solid #dcdcde;
+    margin: 8px 0 18px;
+}

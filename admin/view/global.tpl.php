@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 ?>
 <div class="gazzit_simplepopup gazzit_simplepopup_main">
-	<h1 class="wp-heading-inline"><?php echo esc_html_e('Simple popup', 'gazzit-simple-popup-everywhere');?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e('Simple popup', 'gazzit-simple-popup-everywhere');?></h1>
 
 	<hr class="wp-header-end">
 

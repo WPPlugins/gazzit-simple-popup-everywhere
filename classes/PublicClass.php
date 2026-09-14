@@ -3,7 +3,28 @@ namespace gazzit_simplepopup;
 if ( ! defined( 'ABSPATH' ) ) exit;
 class PublicClass extends abstractPublic
 {
+    /**
+     * IDs of popups that were actually rendered on the current front-end
+     * request (via shortcode or site-wide display), so we can offer quick
+     * edit links for them in the admin bar.
+     *
+     * @var int[]
+     */
+    protected $displayed_popup_ids = array();
+
+    /**
+     * The single instance created during plugin bootstrap. Exposed so other
+     * code (e.g. PopupWidget) can call show_popup() directly instead of
+     * either creating a second instance (which would re-register every hook
+     * a second time) or round-tripping through do_shortcode() string building.
+     *
+     * @var self|null
+     */
+    protected static $instance;
+
     function __construct(){
+
+        self::$instance = $this;
 
         add_action( 'init', [$this, 'add_post_type'] );
         add_action( 'init', [$this, 'create_taxonomy'], 0 );
@@ -11,12 +32,19 @@ class PublicClass extends abstractPublic
         $this->registerActions();
     }
 
+    /**
+     * @return self|null
+     */
+    public static function get_instance() {
+        return self::$instance;
+    }
+
     function add_post_type() {
         register_post_type( 'gazzit-simplepopup',
                 array(
                         'labels' => array(
-                                'name' => __( 'Popups' , 'gazzit-simple-popup-everywhere'),
-                                'singular_name' => __( 'Popup' , 'gazzit-simple-popup-everywhere')
+                                'name' => __( 'Simple Popups' , 'gazzit-simple-popup-everywhere'),
+                                'singular_name' => __( 'Simple Popup' , 'gazzit-simple-popup-everywhere')
                         ),
                         'public' => true,
                         'show_in_rest' => true,
@@ -33,21 +61,21 @@ class PublicClass extends abstractPublic
     // Add popup taxonomy
     function create_taxonomy() {
         register_taxonomy('gazzit-simplepopup-category','gazzit-simplepopup', array(
-            'hierarchical' => true,
-            'labels' => array(
-                'name' => __( 'Categories', 'gazzit-simple-popup-everywhere' ),
-                'singular_name' => __( 'Category', 'gazzit-simple-popup-everywhere' ),
-                'menu_name' => __( 'Categories' , 'gazzit-simple-popup-everywhere'),
-                'all_items' => __( 'All Categories', 'gazzit-simple-popup-everywhere' ),
-                'edit_item' => __( 'Edit Category', 'gazzit-simple-popup-everywhere' ),
-                'update_item' => __( 'Update Category', 'gazzit-simple-popup-everywhere' ),
-                'add_new_item' => __( 'Add Category', 'gazzit-simple-popup-everywhere' ),
-                'new_item_name' => __( 'New Category', 'gazzit-simple-popup-everywhere' ),
-            ),
-            'show_in_menu' =>  'gazzit_simplepopup_welcome',
-            'show_ui' => true,
-            'show_in_rest' => true,
-            'show_admin_column' => true,
+                'hierarchical' => true,
+                'labels' => array(
+                        'name' => __( 'Categories', 'gazzit-simple-popup-everywhere' ),
+                        'singular_name' => __( 'Category', 'gazzit-simple-popup-everywhere' ),
+                        'menu_name' => __( 'Categories' , 'gazzit-simple-popup-everywhere'),
+                        'all_items' => __( 'All Categories', 'gazzit-simple-popup-everywhere' ),
+                        'edit_item' => __( 'Edit Category', 'gazzit-simple-popup-everywhere' ),
+                        'update_item' => __( 'Update Category', 'gazzit-simple-popup-everywhere' ),
+                        'add_new_item' => __( 'Add Category', 'gazzit-simple-popup-everywhere' ),
+                        'new_item_name' => __( 'New Category', 'gazzit-simple-popup-everywhere' ),
+                ),
+                'show_in_menu' =>  'gazzit_simplepopup_welcome',
+                'show_ui' => true,
+                'show_in_rest' => true,
+                'show_admin_column' => true,
         ));
     }
 
@@ -55,25 +83,47 @@ class PublicClass extends abstractPublic
     {
         add_filter( 'elementor/entity/get_supported_post_types', [$this, 'add_elementor_cpt_support'] );
 
-        add_filter( 'option_elementor_cpt_support', [$this, 'add_cpt_to_elementor_option'], 10, 1 );
-        add_filter( 'default_option_elementor_cpt_support', [$this, 'add_cpt_to_elementor_option'], 10, 1 );
+        add_filter( 'elementor/utils/get_public_post_types', [$this, 'add_cpt_to_elementor_option'], 10, 1 );
         add_filter( 'body_class', [$this, 'addExtraBodyClasses'] );
-        add_filter( 'elementor/frontend/builder_config_data', function( $data, $post_id ) {
-            if ( get_post_type( $post_id ) === 'gazzit-simplepopup' ) {
-                if ( ! isset( $data['elementorPostOptions'] ) || is_null( $data['elementorPostOptions'] ) ) {
-                    $data['elementorPostOptions'] = array();
-                }
-            }
-            return $data;
-        }, 10, 2 );
+        add_filter( 'elementor/frontend/builder_config_data', [$this, 'builder_config_data'], 10, 2 );
         // Elementor Pro document type registration hook
         add_filter( 'elementor/documents/get_types', [$this, 'register_elementor_document_type'] );
 
         add_action( 'wp_enqueue_scripts', [$this, 'elementorPreviewStyles'], 99 );
         add_action( 'wp_enqueue_scripts', [$this , 'preview_hook_css'], 100);
+        add_action( 'wp_enqueue_scripts', [$this, 'loadAssets'] );
         add_action( 'wp_footer', [$this, 'footer_popup']);
+        add_action( 'admin_bar_menu', [$this, 'add_admin_bar_popup_links'], 100 );
 
         add_shortcode(GAZZIT_POPUP_SHORTCODE, [$this, 'show_popup']);
+
+        add_action( 'elementor/elements/categories_registered', [$this, 'register_elementor_category'] );
+        add_action( 'elementor/widgets/register', [$this, 'register_elementor_widget'] );
+        add_action( 'elementor/editor/before_enqueue_scripts', [$this, 'enqueue_elementor_editor_script'] );
+    }
+
+    /**
+     * Loads a small script that only runs inside the Elementor EDITOR itself
+     * (the parent window, not the preview iframe) - see elementor-editor.js
+     * for what it does and why.
+     */
+    function enqueue_elementor_editor_script() {
+        wp_enqueue_script(
+                'gazzit_simplepopup_elementor_editor',
+                GAZZIT_POPUP_PLUGIN_URL . 'templates/default/js/elementor-editor.js',
+                [ 'jquery', 'elementor-editor' ],
+                GAZZIT_POPUP_VERSION,
+                true
+        );
+    }
+
+    function builder_config_data ( $data, $post_id ) {
+        if ( get_post_type( $post_id ) === 'gazzit-simplepopup' ) {
+            if ( ! isset( $data['elementorPostOptions'] ) || is_null( $data['elementorPostOptions'] ) ) {
+                //$data['elementorPostOptions'] = array();
+            }
+        }
+        return $data;
     }
 
     function register_elementor_document_type( $document_types ) {
@@ -127,23 +177,23 @@ class PublicClass extends abstractPublic
         ?>
 
         .gazzit_simplepopup_elementor_preview{
-            background-color: <?php echo ($gazzit_simplepopup_background_curtain ? esc_html($gazzit_simplepopup_background_curtain) : 'rgba(0,0,0,0.5)'); ?>;
+        background-color: <?php echo ($gazzit_simplepopup_background_curtain ? esc_html($gazzit_simplepopup_background_curtain) : 'rgba(0,0,0,0.5)'); ?>;
         }
         .gazzit_simplepopup_elementor_preview div.elementor-edit-area{
-            z-index: 101;
-            width: 30%;
-            min-height: 25%;
-            top: 15%;
-            left: 50%;
-            transform: translate(-50%, 0%);
-            position: fixed;
-            background: #fff;
-            border: 1px #ccc solid;
-            border-radius: 5px;
-            background-color: <?php echo ($gazzit_simplepopup_background ? esc_html($gazzit_simplepopup_background) : 'rgba(0,0,0,0.5)'); ?>;
+        z-index: 101;
+        width: 30%;
+        min-height: 25%;
+        top: 15%;
+        left: 50%;
+        transform: translate(-50%, 0%);
+        position: fixed;
+        background: #fff;
+        border: 1px #ccc solid;
+        border-radius: 5px;
+        background-color: <?php echo ($gazzit_simplepopup_background ? esc_html($gazzit_simplepopup_background) : 'rgba(0,0,0,0.5)'); ?>;
         }
         .gazzit_simplepopup_elementor_preview div.elementor-edit-area {
-            width: <?php echo esc_html($width);?>;
+        width: <?php echo esc_html($width);?>;
         }
         <?php
         $custom_css = ob_get_contents();
@@ -171,10 +221,44 @@ class PublicClass extends abstractPublic
         $this->view->loadStyles('public_style1.css');
     }
 
+    /**
+     * Render a single popup. Accepts optional per-placement overrides - e.g.
+     * from PopupWidget - that apply only to this specific render and never
+     * modify the popup's own saved settings. Leaving an override empty means
+     * "use whatever is saved on the popup".
+     *
+     * @param array $atts {
+     *     @type int    $id                  Popup post ID. Required.
+     *     @type string $delay               Optional override, in seconds.
+     *     @type string $splash_close        Optional override, '1' or '0'.
+     *     @type string $class               Optional override, a CSS class.
+     *     @type string $width               Optional override, a CSS length e.g. '650px'.
+     *     @type string $background          Optional override, a CSS color.
+     *     @type string $background_curtain  Optional override, a CSS color.
+     *     @type string $margin              Optional override, CSS shorthand e.g. '0px 0px 0px 0px'.
+     *     @type string $padding             Optional override, CSS shorthand e.g. '0px 0px 0px 0px'.
+     * }
+     */
     function show_popup($atts){
         $this->loadAssets();
-        $post_id = absint($atts['id']);
-        $post_id = isset($atts['id']) ? absint($atts['id']) : 0;
+
+        $atts = shortcode_atts(
+                [
+                        'id'                  => 0,
+                        'delay'               => '',
+                        'splash_close'        => '',
+                        'class'               => '',
+                        'width'               => '',
+                        'background'          => '',
+                        'background_curtain'  => '',
+                        'margin'              => '',
+                        'padding'             => '',
+                ],
+                $atts,
+                GAZZIT_POPUP_SHORTCODE
+        );
+
+        $post_id = absint( $atts['id'] );
         if ( ! $post_id ) {
             return '';
         }
@@ -183,40 +267,218 @@ class PublicClass extends abstractPublic
         if ( ! $post ) {
             return '';
         }
-        $post = get_post($post_id);
         $this->setPostAssets($post);
         $this->view->post = $post;
-        return wp_kses_post($this->view->render('popup.tpl.php'));
+        $this->view->overrides = [
+                'delay'               => '' !== $atts['delay'] ? absint( $atts['delay'] ) : '',
+                'splash_close'        => '' !== $atts['splash_close'] ? (string) absint( $atts['splash_close'] ) : '',
+                'class'               => '' !== $atts['class'] ? sanitize_html_class( $atts['class'] ) : '',
+                'width'               => '' !== $atts['width'] ? $this->sanitize_css_value( $atts['width'] ) : '',
+                'background'          => '' !== $atts['background'] ? sanitize_text_field( $atts['background'] ) : '',
+                'background_curtain'  => '' !== $atts['background_curtain'] ? sanitize_text_field( $atts['background_curtain'] ) : '',
+                'margin'              => '' !== $atts['margin'] ? $this->sanitize_css_value( $atts['margin'] ) : '',
+                'padding'             => '' !== $atts['padding'] ? $this->sanitize_css_value( $atts['padding'] ) : '',
+        ];
+        $this->displayed_popup_ids[ $post_id ] = $post_id;
+        // Not wrapped in wp_kses_post() here: the template embeds its own
+        // <script>/<style> tags (needed so they survive Elementor's
+        // render_widget AJAX fragment responses - see popup.tpl.php), which
+        // wp_kses_post() would strip. The genuinely untrusted bits (the
+        // popup's own post_content / Elementor builder content) are already
+        // sanitized individually inside the template.
+        return $this->view->render('popup.tpl.php');
     }
-    function footer_popup(){
-        if(!$this->isElemetorPreview()) {
-            $this->loadAssets();
-            $args = [
+
+    /**
+     * Whitelist-strip a raw CSS value (length/shorthand) down to digits,
+     * letters (units), '%', '.', '-' and whitespace, so an override value
+     * can never break out of the generated CSS rule it's placed into.
+     *
+     * @param string $value
+     * @return string
+     */
+    protected function sanitize_css_value( $value ) {
+        return trim( preg_replace( '/[^0-9a-zA-Z%\.\-\s]/', '', (string) $value ) );
+    }
+
+    /**
+     * Query the popups configured to appear site-wide (position = website).
+     * Shared between footer_popup() (which outputs them) and
+     * add_admin_bar_popup_links() (which needs to know about them before
+     * wp_footer has run, since the admin bar is rendered earlier).
+     *
+     * @return \WP_Post[]
+     */
+    protected function get_website_popups() {
+        $args = [
                 'post_type' => 'gazzit-simplepopup',
                 'post_status' => ['publish'],
                 'suppress_filters' => false,
                 'numberposts' => 100,
                 'orderby' => 'date',
-                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
                 'meta_query'     => [
-                    [
-                        'key'      => 'settings_gazzit_simplepopup_position',
-                        'value'    => 'website',
-                    ]
+                        [
+                                'key'      => 'settings_gazzit_simplepopup_position',
+                                'value'    => 'website',
+                        ]
                 ]
-            ];
-            $the_query = new \WP_Query( $args );
-            if ( $the_query->have_posts() ) {
-                $posts = $the_query->posts;
-                foreach($posts as $post) {
-                    $this->view->post = $post;
-                    $this->setPostAssets($post);
-                    $html = $this->view->render('popup.tpl.php');
-                    echo wp_kses_post($html);
-                }
+        ];
+        $the_query = new \WP_Query( $args );
+
+        return $the_query->have_posts() ? $the_query->posts : [];
+    }
+
+    function footer_popup(){
+        if(!$this->isElemetorPreview()) {
+            $this->loadAssets();
+            $posts = $this->get_website_popups();
+            foreach($posts as $post) {
+                $this->view->post = $post;
+                // Site-wide popups always use their own saved settings -
+                // never leftover overrides from an unrelated show_popup() call.
+                $this->view->overrides = [];
+                $this->setPostAssets($post);
+                $html = $this->view->render('popup.tpl.php');
+                // See show_popup() - not wrapped in wp_kses_post() here for
+                // the same reason (it would strip the template's own inline
+                // <script>/<style> tags).
+                echo $html;
+                $this->displayed_popup_ids[ $post->ID ] = $post->ID;
             }
         }
         return '';
+    }
+
+    /**
+     * Add a submenu to the admin bar linking straight to the editor
+     * (Elementor or the standard WP editor) for every popup that was
+     * actually displayed on the current front-end page.
+     *
+     * @param \WP_Admin_Bar $wp_admin_bar
+     */
+    function add_admin_bar_popup_links( $wp_admin_bar ) {
+
+        if ( is_admin() || ! is_admin_bar_showing() || ! current_user_can( 'edit_posts' ) ) {
+            return;
+        }
+
+        // Site-wide popups are queried directly here rather than relying on
+        // footer_popup() having already run: the admin bar is rendered on
+        // wp_footer at priority 0, while footer_popup() runs at the default
+        // priority 10, i.e. after the admin bar has already been built.
+        foreach ( $this->get_website_popups() as $post ) {
+            $this->displayed_popup_ids[ $post->ID ] = $post->ID;
+        }
+
+        if ( empty( $this->displayed_popup_ids ) ) {
+            return;
+        }
+
+        $wp_admin_bar->add_node( [
+                'id'    => 'gazzit-simplepopup-edit',
+                'title' => $this->get_admin_bar_icon_svg() . esc_html__( 'Edit Simple Popups', 'gazzit-simple-popup-everywhere' ),
+                'href'  => false,
+        ] );
+
+        $added_any = false;
+
+        foreach ( $this->displayed_popup_ids as $popup_id ) {
+
+            if ( ! current_user_can( 'edit_post', $popup_id ) ) {
+                continue;
+            }
+
+            $post = get_post( $popup_id );
+            if ( ! $post ) {
+                continue;
+            }
+
+            $edit_url = $this->get_popup_edit_url( $popup_id );
+            if ( ! $edit_url ) {
+                continue;
+            }
+
+            $title = $post->post_title !== '' ? $post->post_title : sprintf(
+            /* translators: %d: popup ID */
+                    __( 'Popup #%d', 'gazzit-simple-popup-everywhere' ),
+                    $popup_id
+            );
+
+            $wp_admin_bar->add_node( [
+                    'id'     => 'gazzit-simplepopup-edit-' . $popup_id,
+                    'parent' => 'gazzit-simplepopup-edit',
+                    'title'  => esc_html( $title ),
+                    'href'   => esc_url( $edit_url ),
+            ] );
+
+            $added_any = true;
+        }
+
+        // Nothing the current user is allowed to edit: remove the empty parent node.
+        if ( ! $added_any ) {
+            $wp_admin_bar->remove_node( 'gazzit-simplepopup-edit' );
+        }
+    }
+
+    /**
+     * The same icon used for the plugin's main admin menu item
+     * (see AdminClass::admin_menu()), inlined as raw SVG rather than a
+     * base64 <img> so its stroke="currentColor" inherits the admin bar's
+     * text color instead of staying a fixed color.
+     *
+     * @return string
+     */
+    protected function get_admin_bar_icon_svg() {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;vertical-align:text-bottom;margin-right:4px;"><rect x="2" y="5" width="11" height="9" rx="1.5"></rect><line x1="5" y1="8" x2="10" y2="8" stroke-width="1.5"></line><line x1="5" y1="11" x2="8" y2="11" stroke-width="1.5"></line><path d="M16 3l1.5 1.5M17.5 14.5L16 16M13 9h2m-2 9h2" stroke-width="1.5"></path></svg>';
+    }
+
+    /**
+     * Register a dedicated Elementor element category for this plugin,
+     * so the popup widget doesn't just get dumped into "General".
+     *
+     * @param \Elementor\Elements_Manager $elements_manager
+     */
+    function register_elementor_category( $elements_manager ) {
+        $elements_manager->add_category(
+                'gazzit-simplepopup',
+                [
+                        'title' => esc_html__( 'Simple Popups', 'gazzit-simple-popup-everywhere' ),
+                        'icon' => 'eicon-lightbox',
+                ]
+        );
+    }
+
+    /**
+     * Register the "Simple Popup" Elementor widget. The widget class is
+     * loaded lazily right here, rather than at plugin init, since it
+     * extends \Elementor\Widget_Base, which is only guaranteed to exist
+     * once Elementor itself has fired this hook.
+     *
+     * @param \Elementor\Widgets_Manager $widgets_manager
+     */
+    function register_elementor_widget( $widgets_manager ) {
+        gazzit_simplepopupPluginLoadClass( 'PopupWidget.php' );
+        $widgets_manager->register( new PopupWidget() );
+    }
+
+    /**
+     * Get the correct edit URL for a popup: the Elementor editor if the
+     * popup was built with Elementor, otherwise the standard WP editor.
+     *
+     * @param int $popup_id
+     * @return string|false
+     */
+    protected function get_popup_edit_url( $popup_id ) {
+
+        if ( gazzit_simplepopupIsElementorActive() ) {
+            $document = \Elementor\Plugin::$instance->documents->get( $popup_id );
+            if ( $document && $document->is_built_with_elementor() ) {
+                return $document->get_edit_url();
+            }
+        }
+
+        return get_edit_post_link( $popup_id, 'raw' );
     }
 
 
@@ -248,5 +510,3 @@ class PublicClass extends abstractPublic
     }
 
 }
-
-?>

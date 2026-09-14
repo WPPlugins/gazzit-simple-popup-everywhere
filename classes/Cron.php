@@ -26,5 +26,3 @@ class Cron extends abstractPublic
         echo 'Start cron';
     }
 }
-
-?>

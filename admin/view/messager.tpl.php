@@ -21,7 +21,6 @@ if (isset($this->errors) && $this->errors) {
 <?php
 if (isset($this->messages) && $this->messages) {
     ?>
-    <div>
     <div id="message" class="notice notice-info">
         <h1><?php echo esc_html(__('Messages', 'gazzit-simple-popup-everywhere')); ?>:</h1>
         <div class="clear">&nbsp;</div>
