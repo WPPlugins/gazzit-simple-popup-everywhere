@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Most popup plugins load heavy external scripts, slow down core web vitals, or lo
 * **Lightweight Popup Performance:** Zero bloat. Built with clean CSS and vanilla JavaScript for minimal asset impact and lighting-fast page loads.
 * **Popup Block Included:** Use the dedicated native Gutenberg **popup block** to quickly select and render popups directly inside your page templates.
 * **Flexible Triggers & Display:** Take control over when your popups appear—trigger on page loads, button clicks, or specific page targets to maximize conversion rates.
+* **Visitor-Friendly Frequency Control:** Show a popup every page load, or just once per visitor for a set period (a day, week, month, year, or forever) so you don't annoy repeat visitors.
 
 === Who is this Plugin for? ===
 * **Agencies & Developers:** Offer your clients a seamless solution that works with both Gutenberg and Elementor workflows.
@@ -63,6 +64,12 @@ Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review
 4. Front-end preview of a Gutenberg-created popup modal triggered via shortcode on a live page.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added a "Show popup" setting: display it every page load (previous, still default, behavior) or only once per visitor.
+* When set to "Once per visitor", a new "Remember for" setting controls how long that's remembered in the visitor's browser: a day, a week, a month (default), a year, or forever.
+* Available and synced in both the classic metabox and the Elementor document panel, same as the other popup settings.
+* "Once per visitor" is tracked via the visitor's own browser storage - no data is sent to or stored on the server, and clearing browser data or using a different browser/device resets it.
 
 = 1.1.0 =
 **Elementor integration**

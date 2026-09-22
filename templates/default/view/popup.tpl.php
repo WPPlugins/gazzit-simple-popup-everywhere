@@ -67,28 +67,25 @@ if ( gazzit_simplepopupIsElementorActive() && \Elementor\Plugin::$instance->docu
     $gazzit_simplepopup_padding            = '';
 }
 
-// As with class/delay/splash_close above: an override (e.g. from the widget)
-// wins over the popup's own saved value; otherwise fall back to it.
-$gazzit_simplepopup_effective_curtain    = ! empty( $gazzit_simplepopup_overrides['background_curtain'] ) ? $gazzit_simplepopup_overrides['background_curtain'] : $gazzit_simplepopup_background_curtain;
-$gazzit_simplepopup_effective_background = ! empty( $gazzit_simplepopup_overrides['background'] ) ? $gazzit_simplepopup_overrides['background'] : $gazzit_simplepopup_background;
-$gazzit_simplepopup_effective_width      = ! empty( $gazzit_simplepopup_overrides['width'] ) ? $gazzit_simplepopup_overrides['width'] : $gazzit_simplepopup_width;
-$gazzit_simplepopup_effective_margin     = ! empty( $gazzit_simplepopup_overrides['margin'] ) ? $gazzit_simplepopup_overrides['margin'] : $gazzit_simplepopup_margin;
-$gazzit_simplepopup_effective_padding    = ! empty( $gazzit_simplepopup_overrides['padding'] ) ? $gazzit_simplepopup_overrides['padding'] : $gazzit_simplepopup_padding;
-
-if ( ! empty( $gazzit_simplepopup_effective_curtain ) ) {
-    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .splash { background-color: " . esc_attr( $gazzit_simplepopup_effective_curtain ) . "; }";
+// Width/background/background_curtain/margin/padding here are always the
+// popup's OWN saved settings - when the "Simple Popup" widget overrides
+// them for a specific placement, that now happens entirely client-side via
+// Elementor's native 'selectors' (see PopupWidget::register_controls()),
+// not through this template.
+if ( ! empty( $gazzit_simplepopup_background_curtain ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .splash { background-color: " . esc_attr( $gazzit_simplepopup_background_curtain ) . "; }";
 }
-if ( ! empty( $gazzit_simplepopup_effective_background ) ) {
-    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { background-color: " . esc_attr( $gazzit_simplepopup_effective_background ) . "; }";
+if ( ! empty( $gazzit_simplepopup_background ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { background-color: " . esc_attr( $gazzit_simplepopup_background ) . "; }";
 }
-if ( ! empty( $gazzit_simplepopup_effective_width ) ) {
-    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { width: " . esc_attr( $gazzit_simplepopup_effective_width ) . "; }";
+if ( ! empty( $gazzit_simplepopup_width ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { width: " . esc_attr( $gazzit_simplepopup_width ) . "; }";
 }
-if ( ! empty( $gazzit_simplepopup_effective_margin ) ) {
-    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { margin: " . esc_attr( $gazzit_simplepopup_effective_margin ) . "; }";
+if ( ! empty( $gazzit_simplepopup_margin ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { margin: " . esc_attr( $gazzit_simplepopup_margin ) . "; }";
 }
-if ( ! empty( $gazzit_simplepopup_effective_padding ) ) {
-    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { padding: " . esc_attr( $gazzit_simplepopup_effective_padding ) . "; }";
+if ( ! empty( $gazzit_simplepopup_padding ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { padding: " . esc_attr( $gazzit_simplepopup_padding ) . "; }";
 }
 // Inside the Elementor editor (or its preview mode), the popup shouldn't
 // auto-appear on load via its normal appearDelay timer - it should only
@@ -101,6 +98,22 @@ $gazzit_simplepopup_is_editor_preview = gazzit_simplepopupIsElementorActive() &&
                 || \Elementor\Plugin::$instance->preview->is_preview_mode()
         );
 
+$gazzit_simplepopup_show_frequency = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_show_frequency', true );
+$gazzit_simplepopup_show_once = ( 'once' === $gazzit_simplepopup_show_frequency );
+
+$gazzit_simplepopup_show_once_duration = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_show_once_duration', true );
+$gazzit_simplepopup_show_once_duration = $gazzit_simplepopup_show_once_duration ? $gazzit_simplepopup_show_once_duration : 'month';
+$gazzit_simplepopup_duration_map = array(
+        'day'     => DAY_IN_SECONDS,
+        'week'    => WEEK_IN_SECONDS,
+        'month'   => MONTH_IN_SECONDS,
+        'year'    => YEAR_IN_SECONDS,
+        'forever' => 0, // 0 = never expires.
+);
+$gazzit_simplepopup_show_once_seconds = isset( $gazzit_simplepopup_duration_map[ $gazzit_simplepopup_show_once_duration ] )
+        ? $gazzit_simplepopup_duration_map[ $gazzit_simplepopup_show_once_duration ]
+        : MONTH_IN_SECONDS;
+
 $gazzit_simplepopup_script_data = sprintf(
         "
         if (typeof simplePopupSettingsGlobal === 'undefined') { var simplePopupSettingsGlobal = {}; }
@@ -109,13 +122,17 @@ $gazzit_simplepopup_script_data = sprintf(
             'closeOnce' : true,
             'appearDelay' : '%s',
             'splashClose' : '%s',
-            'isEditorPreview' : %s
+            'isEditorPreview' : %s,
+            'showOnce' : %s,
+            'showOnceDuration' : %d
         };
         ",
         absint( $gazzit_simplepopup_id ),
         esc_js( $gazzit_simplepopup_delay_value ),
         esc_js( $gazzit_simplepopup_splash_close_value ),
-        $gazzit_simplepopup_is_editor_preview ? 'true' : 'false'
+        $gazzit_simplepopup_is_editor_preview ? 'true' : 'false',
+        $gazzit_simplepopup_show_once ? 'true' : 'false',
+        absint( $gazzit_simplepopup_show_once_seconds )
 );
 ?>
 <?php if ( ! empty( $gazzit_simplepopup_style_css ) ) : ?>

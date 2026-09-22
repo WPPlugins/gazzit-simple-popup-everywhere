@@ -91,6 +91,39 @@ window.gazzitSimplePopupHideAll = function () {
                 })
             }
         };
+        self.getStorageKey = function(){
+            return 'gazzit_simplepopup_shown_' + self.ID;
+        };
+        self.wasAlreadyShown = function(){
+            try {
+                if (!window.localStorage) {
+                    return false;
+                }
+                var stored = window.localStorage.getItem(self.getStorageKey());
+                if (!stored) {
+                    return false;
+                }
+                var durationSeconds = parseInt(self.getOption('showOnceDuration'), 10) || 0;
+                if (durationSeconds <= 0) {
+                    // 0 = "forever" - once shown, never show again.
+                    return true;
+                }
+                var shownAt = parseInt(stored, 10);
+                if (!shownAt) {
+                    return false;
+                }
+                return (Date.now() - shownAt) < (durationSeconds * 1000);
+            } catch (e) {
+                return false;
+            }
+        };
+        self.markAsShown = function(){
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(self.getStorageKey(), String(Date.now()));
+                }
+            } catch (e) {}
+        };
         self.bindAppers = function(){
             if (self.getOption('isEditorPreview')) {
                 // Inside the Elementor editor, don't auto-show on load - only
@@ -99,13 +132,23 @@ window.gazzitSimplePopupHideAll = function () {
                 // elementor-editor.js).
                 return;
             }
+            if (self.getOption('showOnce') && self.wasAlreadyShown()) {
+                // "Once per visitor": this browser has already seen this
+                // popup before (tracked via localStorage), so skip it this
+                // time. A cleared browser/private mode resets this.
+                return;
+            }
+            var doShow = function(){
+                self.getPopup().show();
+                if (self.getOption('showOnce')) {
+                    self.markAsShown();
+                }
+            };
             var appearDelay = self.getOption('appearDelay');
             if(appearDelay > 0){
-                self.APPEAR_TIMER = setTimeout(function(){
-                    self.getPopup().show();
-                }, appearDelay*1000);
+                self.APPEAR_TIMER = setTimeout(doShow, appearDelay*1000);
             }else{
-                self.getPopup().show();
+                doShow();
             }
         };
         self.bindClose = function(){

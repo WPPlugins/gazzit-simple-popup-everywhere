@@ -170,6 +170,38 @@ class AdminClass
             </div>
 
             <div class="gazzit-simplepopup-field">
+                <label for="settings-gazzit-simplepopup-show-frequency">
+                    <span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+                    <?php esc_html_e( 'Show popup', 'gazzit-simple-popup-everywhere' ); ?>
+                </label>
+                <?php $show_frequency = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_show_frequency', true ); ?>
+                <select class="widefat" name="settings-gazzit-simplepopup-show-frequency" id="settings-gazzit-simplepopup-show-frequency">
+                    <option value="always" <?php selected( $show_frequency, 'always' ); ?>><?php esc_html_e( 'Every time (on every page load)', 'gazzit-simple-popup-everywhere' ); ?></option>
+                    <option value="once" <?php selected( $show_frequency, 'once' ); ?>><?php esc_html_e( 'Once per visitor', 'gazzit-simple-popup-everywhere' ); ?></option>
+                </select>
+                <p class="description"><?php esc_html_e( "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it.", 'gazzit-simple-popup-everywhere' ); ?></p>
+            </div>
+
+            <div class="gazzit-simplepopup-field gazzit-simplepopup-once-option" data-show-frequency="once">
+                <label for="settings-gazzit-simplepopup-show-once-duration">
+                    <span class="dashicons dashicons-backup" aria-hidden="true"></span>
+                    <?php esc_html_e( 'Remember for', 'gazzit-simple-popup-everywhere' ); ?>
+                </label>
+                <?php
+                $show_once_duration = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_show_once_duration', true );
+                $show_once_duration = $show_once_duration ? $show_once_duration : 'month';
+                ?>
+                <select class="widefat" name="settings-gazzit-simplepopup-show-once-duration" id="settings-gazzit-simplepopup-show-once-duration">
+                    <option value="day" <?php selected( $show_once_duration, 'day' ); ?>><?php esc_html_e( 'A day', 'gazzit-simple-popup-everywhere' ); ?></option>
+                    <option value="week" <?php selected( $show_once_duration, 'week' ); ?>><?php esc_html_e( 'A week', 'gazzit-simple-popup-everywhere' ); ?></option>
+                    <option value="month" <?php selected( $show_once_duration, 'month' ); ?>><?php esc_html_e( 'A month', 'gazzit-simple-popup-everywhere' ); ?></option>
+                    <option value="year" <?php selected( $show_once_duration, 'year' ); ?>><?php esc_html_e( 'A year', 'gazzit-simple-popup-everywhere' ); ?></option>
+                    <option value="forever" <?php selected( $show_once_duration, 'forever' ); ?>><?php esc_html_e( 'Forever', 'gazzit-simple-popup-everywhere' ); ?></option>
+                </select>
+                <p class="description"><?php esc_html_e( 'After this much time passes, the popup will be allowed to show again to the same visitor.', 'gazzit-simple-popup-everywhere' ); ?></p>
+            </div>
+
+            <div class="gazzit-simplepopup-field">
                 <label for="settings-gazzit-simplepopup-splash-close">
                     <span class="dashicons dashicons-dismiss" aria-hidden="true"></span>
                     <?php esc_html_e( 'Popup splash close', 'gazzit-simple-popup-everywhere' ); ?>
@@ -246,6 +278,8 @@ class AdminClass
         $page_settings_model   = $page_settings_manager->get_model( $post_id );
 
         $position     = $page_settings_model->get_settings( 'gazzit_simplepopup_position' );
+        $show_frequency = $page_settings_model->get_settings( 'gazzit_simplepopup_show_frequency' );
+        $show_once_duration = $page_settings_model->get_settings( 'gazzit_simplepopup_show_once_duration' );
         $splash_close = $page_settings_model->get_settings( 'gazzit_simplepopup_splash_close' );
         $delay        = $page_settings_model->get_settings( 'gazzit_simplepopup_delay' );
         $class        = $page_settings_model->get_settings( 'gazzit_simplepopup_class' );
@@ -258,6 +292,12 @@ class AdminClass
         // stay in sync regardless of which one was used most recently.
         if ( null !== $position ) {
             $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_position', sanitize_text_field( $position ) );
+        }
+        if ( null !== $show_frequency && in_array( $show_frequency, array( 'always', 'once' ), true ) ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_show_frequency', sanitize_key( $show_frequency ) );
+        }
+        if ( null !== $show_once_duration && in_array( $show_once_duration, array( 'day', 'week', 'month', 'year', 'forever' ), true ) ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_show_once_duration', sanitize_key( $show_once_duration ) );
         }
         if ( null !== $splash_close ) {
             $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_splash_close', absint( $splash_close ) );
@@ -309,6 +349,15 @@ class AdminClass
         $class        = sanitize_html_class(wp_unslash(isset($_POST['settings-gazzit-simplepopup-class']) ? $_POST['settings-gazzit-simplepopup-class'] : ''));
         $splash_close = absint(wp_unslash(isset($_POST['settings-gazzit-simplepopup-splash-close']) ? $_POST['settings-gazzit-simplepopup-splash-close'] : 0));
 
+        $show_frequency = sanitize_key(wp_unslash(isset($_POST['settings-gazzit-simplepopup-show-frequency']) ? $_POST['settings-gazzit-simplepopup-show-frequency'] : 'always'));
+        if ( ! in_array( $show_frequency, array( 'always', 'once' ), true ) ) {
+            $show_frequency = 'always';
+        }
+        $show_once_duration = sanitize_key(wp_unslash(isset($_POST['settings-gazzit-simplepopup-show-once-duration']) ? $_POST['settings-gazzit-simplepopup-show-once-duration'] : 'month'));
+        if ( ! in_array( $show_once_duration, array( 'day', 'week', 'month', 'year', 'forever' ), true ) ) {
+            $show_once_duration = 'month';
+        }
+
         $close_type = sanitize_key(wp_unslash(isset($_POST['settings-gazzit-simplepopup-close-type']) ? $_POST['settings-gazzit-simplepopup-close-type'] : 'text'));
         if ( ! in_array( $close_type, array( 'text', 'icon' ), true ) ) {
             $close_type = 'text';
@@ -324,6 +373,8 @@ class AdminClass
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_delay', $delay);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_class', $class);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_splash_close', $splash_close);
+        $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_show_frequency', $show_frequency);
+        $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_show_once_duration', $show_once_duration);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_type', $close_type);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_text', $close_text);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_icon', $close_icon);
@@ -532,7 +583,9 @@ class AdminClass
         // Behavior settings shared with the classic (Gutenberg) metabox.
         // Reading the current post meta as the control's default keeps
         // whatever was last set in the other editor visible here too.
-        $current_position     = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_position', true );
+        $current_position       = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_position', true );
+        $current_show_frequency = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_show_frequency', true );
+        $current_show_once_duration = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_show_once_duration', true );
         $current_splash_close = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_splash_close', true );
         $current_delay        = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_delay', true );
         $current_class        = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_class', true );
@@ -559,6 +612,37 @@ class AdminClass
                                 'website' => esc_html__( 'Through website', 'gazzit-simple-popup-everywhere' ),
                         ],
                         'default' => $current_position ? $current_position : 'default',
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_show_frequency',
+                [
+                        'label' => esc_html__( 'Show popup', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                        'options' => [
+                                'always' => esc_html__( 'Every time (on every page load)', 'gazzit-simple-popup-everywhere' ),
+                                'once'   => esc_html__( 'Once per visitor', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => $current_show_frequency ? $current_show_frequency : 'always',
+                        'description' => esc_html__( "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it.", 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_show_once_duration',
+                [
+                        'label' => esc_html__( 'Remember for', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                        'options' => [
+                                'day'     => esc_html__( 'A day', 'gazzit-simple-popup-everywhere' ),
+                                'week'    => esc_html__( 'A week', 'gazzit-simple-popup-everywhere' ),
+                                'month'   => esc_html__( 'A month', 'gazzit-simple-popup-everywhere' ),
+                                'year'    => esc_html__( 'A year', 'gazzit-simple-popup-everywhere' ),
+                                'forever' => esc_html__( 'Forever', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => $current_show_once_duration ? $current_show_once_duration : 'month',
+                        'condition' => [ 'gazzit_simplepopup_show_frequency' => 'once' ],
                 ]
         );
 

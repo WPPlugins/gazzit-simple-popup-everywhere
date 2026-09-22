@@ -3,17 +3,28 @@
  */
 document.addEventListener('DOMContentLoaded', function () {
     var closeTypeSelect = document.getElementById('settings-gazzit-simplepopup-close-type');
-    if (!closeTypeSelect) {
-        return;
+    if (closeTypeSelect) {
+        var toggleCloseOptions = function () {
+            var options = document.querySelectorAll('.gazzit-simplepopup-close-option');
+            options.forEach(function (el) {
+                el.style.display = (el.getAttribute('data-close-type') === closeTypeSelect.value) ? '' : 'none';
+            });
+        };
+
+        closeTypeSelect.addEventListener('change', toggleCloseOptions);
+        toggleCloseOptions();
     }
 
-    var toggleCloseOptions = function () {
-        var options = document.querySelectorAll('.gazzit-simplepopup-close-option');
-        options.forEach(function (el) {
-            el.style.display = (el.getAttribute('data-close-type') === closeTypeSelect.value) ? '' : 'none';
-        });
-    };
+    var showFrequencySelect = document.getElementById('settings-gazzit-simplepopup-show-frequency');
+    if (showFrequencySelect) {
+        var toggleOnceOptions = function () {
+            var options = document.querySelectorAll('.gazzit-simplepopup-once-option');
+            options.forEach(function (el) {
+                el.style.display = (el.getAttribute('data-show-frequency') === showFrequencySelect.value) ? '' : 'none';
+            });
+        };
 
-    closeTypeSelect.addEventListener('change', toggleCloseOptions);
-    toggleCloseOptions();
+        showFrequencySelect.addEventListener('change', toggleOnceOptions);
+        toggleOnceOptions();
+    }
 });
