@@ -1,298 +1,414 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#, fuzzy
+# Copyright (C) 2026 GazzIT
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: woo-business\n"
-"Report-Msgid-Bugs-To: BUG-EMAIL-ADDR <info@gazzit.nl>\n"
-"POT-Creation-Date: 2023-05-18 16:26+0200\n"
-"PO-Revision-Date: 2018-02-28 11:29+0200\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <info@gazzit.nl>\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
+"POT-Creation-Date: 2026-09-23 12:47+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.0.1\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __\n"
-"X-Poedit-SearchPath-0: .\n"
+"PO-Revision-Date: 2026-09-23 12:47+0000\n"
+"Last-Translator: GazzIT <info@gazzit.nl>\n"
+"Language-Team: GazzIT <info@gazzit.nl>\n"
+"X-Generator: manual-extraction\n"
+"X-Domain: gazzit-simple-popup-everywhere\n"
 
-#: admin/AdminClass.php:41 admin/AdminClass.php:42
-#: admin/view/settings.tpl.php:1
-msgid "Settings"
+
+#: AdminClass.php:107
+msgid "Simple popup settings"
+msgstr ""
+
+#: AdminClass.php:138
+msgid "Popup style"
+msgstr ""
+
+#: AdminClass.php:139
+msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
+msgstr ""
+
+#: AdminClass.php:143
+msgid "None (plugin default)"
+msgstr ""
+
+#: AdminClass.php:149
+msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
+msgstr ""
+
+#. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
+#: AdminClass.php:155
+msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
+msgstr ""
+
+#: AdminClass.php:168 AdminClass.php:634 PopupWidget.php:130
+msgid "Popup class"
+msgstr ""
+
+#: AdminClass.php:169 AdminClass.php:637
+msgid "Add a custom CSS class to target this popup with your own styles."
+msgstr ""
+
+#: AdminClass.php:173
+msgid "Optional extra CSS class for custom styling."
+msgstr ""
+
+#: AdminClass.php:181 AdminClass.php:644
+msgid "Popup position"
+msgstr ""
+
+#: AdminClass.php:182 AdminClass.php:651
+msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
+msgstr ""
+
+#: AdminClass.php:186 AdminClass.php:246 AdminClass.php:647
+msgid "Default"
+msgstr ""
+
+#: AdminClass.php:187 AdminClass.php:648
+msgid "Through website"
+msgstr ""
+
+#: AdminClass.php:194 AdminClass.php:658
+msgid "Show popup"
+msgstr ""
+
+#: AdminClass.php:195
+msgid "Control how often this popup is shown to the same visitor."
+msgstr ""
+
+#: AdminClass.php:199 AdminClass.php:661
+msgid "Every time (on every page load)"
+msgstr ""
+
+#: AdminClass.php:200 AdminClass.php:662
+msgid "Once per visitor"
+msgstr ""
+
+#: AdminClass.php:202
+msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
+msgstr ""
+
+#: AdminClass.php:208 AdminClass.php:672
+msgid "Remember for"
+msgstr ""
+
+#: AdminClass.php:209
+msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
+msgstr ""
+
+#: AdminClass.php:216 AdminClass.php:675
+msgid "A day"
+msgstr ""
+
+#: AdminClass.php:217 AdminClass.php:676
+msgid "A week"
+msgstr ""
+
+#: AdminClass.php:218 AdminClass.php:677
+msgid "A month"
+msgstr ""
+
+#: AdminClass.php:219 AdminClass.php:678
+msgid "A year"
+msgstr ""
+
+#: AdminClass.php:220 AdminClass.php:679
+msgid "Forever"
+msgstr ""
+
+#: AdminClass.php:222
+msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
+msgstr ""
+
+#: AdminClass.php:228 AdminClass.php:689 PopupWidget.php:102
+msgid "Popup splash close"
+msgstr ""
+
+#: AdminClass.php:229 AdminClass.php:696
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
+msgstr ""
+
+#: AdminClass.php:233 AdminClass.php:692 PopupWidget.php:106
+msgid "Yes"
+msgstr ""
+
+#: AdminClass.php:234 AdminClass.php:693 PopupWidget.php:107
+msgid "No"
+msgstr ""
+
+#: AdminClass.php:241 AdminClass.php:703 PopupWidget.php:118
+msgid "Popup show delay (seconds)"
+msgstr ""
+
+#: AdminClass.php:242
+msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
+msgstr ""
+
+#: AdminClass.php:258 AdminClass.php:716
+msgid "Close button"
+msgstr ""
+
+#: AdminClass.php:259 AdminClass.php:723
+msgid "Choose whether the close button shows text or an icon."
+msgstr ""
+
+#: AdminClass.php:263 AdminClass.php:719
+msgid "Text"
 msgstr ""
 
-#: admin/AdminClass.php:50 admin/AdminClass.php:51
-#: admin/view/product_by_user_role_edit.php:21
-msgid "Products by user role"
+#: AdminClass.php:264 AdminClass.php:720
+msgid "Icon"
 msgstr ""
 
-#: admin/AdminClass.php:59 admin/AdminClass.php:60
-#: admin/view/product_by_user_edit.php:21
-msgid "Products by user"
+#: AdminClass.php:270 AdminClass.php:730
+msgid "Close button text"
 msgstr ""
 
-#: admin/AdminClass.php:83
-msgid "Woo Business"
+#: AdminClass.php:271 AdminClass.php:735
+msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr ""
 
-#: admin/classes/AdminProductsByUser.php:71
-#: admin/classes/AdminProductsByUserRole.php:77
-msgid "Saved"
+#: AdminClass.php:275 AdminClass.php:732 popup.tpl.php:177 popup.tpl.php:180
+msgid "Close"
 msgstr ""
 
-#: admin/classes/lists/ProductByUserListAdmin.php:136
-#: admin/view/product_by_user_edit.php:25
-msgid "User"
+#: AdminClass.php:281 AdminClass.php:747
+msgid "Close button icon"
 msgstr ""
 
-#: admin/classes/lists/ProductByUserRoleListAdmin.php:131
-msgid "Role name"
+#: AdminClass.php:282 AdminClass.php:752
+msgid "Pick one of the built-in icons for the close button."
 msgstr ""
 
-#: admin/view/global.tpl.php:2
-msgid "Woo Busuness"
+#: AdminClass.php:460 AdminClass.php:461 PublicClass.php:48 PublicClass.php:49
+msgid "Add Simple Popup"
 msgstr ""
 
-#: admin/view/product_by_user_edit.php:44
-#: admin/view/product_by_user_role_edit.php:34
-msgid "All product (delete condition)"
+#: AdminClass.php:469 AdminClass.php:470 PublicClass.php:75 PublicClass.php:77
+msgid "Categories"
 msgstr ""
 
-#: admin/view/product_by_user_edit.php:48
-#: admin/view/product_by_user_role_edit.php:38
-msgid "Custom categories"
+#: AdminClass.php:519
+msgid "Popup settings"
 msgstr ""
 
-#: admin/view/product_by_user_list.php:1
-msgid "Products categories by user"
+#: AdminClass.php:527 PopupWidget.php:172
+msgid "Popup width"
 msgstr ""
 
-#: admin/view/product_by_user_list.php:2 admin/view/sites_list.php:3
-msgid "Add New"
+#: AdminClass.php:549
+msgid "Sets how wide the popup box appears."
 msgstr ""
 
-#: admin/view/product_by_user_role_edit.php:26
-msgid "User role"
+#: AdminClass.php:555 PopupWidget.php:196
+msgid "Popup background"
 msgstr ""
 
-#: admin/view/product_by_user_role_list.php:1
-msgid "Products categories by user role"
+#: AdminClass.php:560
+msgid "Background color of the popup box itself."
 msgstr ""
 
-#: admin/view/product_by_user_role_list.php:9
-msgid "If you can`t find the role, please check the \"Settings\""
+#: AdminClass.php:566 PopupWidget.php:209
+msgid "Popup background curtain"
 msgstr ""
 
-#: admin/view/settings.tpl.php:8
-msgid "User Role who can use \"Business order\""
+#: AdminClass.php:571
+msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr ""
 
-#: admin/view/settings.tpl.php:25
-msgid "Ask a sample settings"
+#: AdminClass.php:578 PopupWidget.php:222
+msgid "Popup margin"
 msgstr ""
 
-#: admin/view/settings.tpl.php:29
-msgid "Sample form URL"
+#: AdminClass.php:592
+msgid "Extra space around the outside of the popup box."
 msgstr ""
 
-#: admin/view/settings.tpl.php:34
-msgid "Sample form selector"
+#: AdminClass.php:599 PopupWidget.php:235
+msgid "Popup padding"
 msgstr ""
 
-#: admin/view/settings.tpl.php:39
-msgid "Sample form categories"
+#: AdminClass.php:614
+msgid "Space between the popup box's edge and its content."
 msgstr ""
 
-#: admin/view/settings.tpl.php:59
-msgid "Save"
+#: AdminClass.php:665
+msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr ""
 
-#: admin/view/sites_list.php:1
-msgid "Variants"
+#: AdminClass.php:709
+msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr ""
 
-#: admin/view/sites_list.php:12 admin/view/sites_list.php:13
-msgid "Search"
+#: AdminClass.php:768 AdminClass.php:768 PopupWidget.php:31 PublicClass.php:47
+msgid "Simple Popup"
 msgstr ""
 
-#: admin/view/welcome.php:9
-msgid "Welcome to WooCommerce Business"
+#: AdminClass.php:785
+msgid "Shortcode"
 msgstr ""
 
-#: admin/view/welcome.php:11
-msgid "This plugin build for extend WooCommerce functionality. This is special plugin extend business part"
+#: PopupWidget.php:72
+msgid "Popup"
 msgstr ""
 
-#: admin/view/welcome.php:25
-msgid "Developed by GazzIT."
+#: PopupWidget.php:80
+msgid "Select popup"
 msgstr ""
 
-#: classes/PublicClass.php:148 classes/PublicClass.php:161
-msgid "VAT number"
+#: PopupWidget.php:85
+msgid "Pick which popup this widget displays here."
 msgstr ""
 
-#: classes/PublicClass.php:232
-msgid "Payment method fee"
+#: PopupWidget.php:93
+msgid "The fields below start blank, meaning this placement uses whatever is saved on the popup itself. Fill one in to override it for this placement only - the popup's own settings stay untouched."
 msgstr ""
 
-#: classes/PublicClass.php:249
-msgid "Home"
+#: PopupWidget.php:105
+msgid "— Use the popup's own setting —"
 msgstr ""
 
-#: classes/PublicClass.php:250
-msgid "Add new order"
+#: PopupWidget.php:111
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it, for this placement only."
 msgstr ""
 
-#: classes/PublicClass.php:252
-msgid "Download invoice"
+#: PopupWidget.php:120 PopupWidget.php:132
+msgid "Use the popup's own setting"
 msgstr ""
 
-#: classes/PublicClass.php:339
-msgid "Will be determine by operator"
+#: PopupWidget.php:123
+msgid "Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup's own delay."
 msgstr ""
 
-#: classes/PublicClass.php:341
-msgid "Free"
+#: PopupWidget.php:135
+msgid "A custom CSS class to add just for this placement."
 msgstr ""
 
-#: classes/PublicClass.php:473 templates/default/view/download-center.tpl.php:8
-msgid "Download center"
+#: PopupWidget.php:144
+msgid "Popup visual settings"
 msgstr ""
 
-#: classes/PublicClass.php:476
-msgid "New Order"
+#: PopupWidget.php:154
+msgid "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay."
 msgstr ""
 
-#: classes/PublicClass.php:479
-msgid "Order history"
+#: PopupWidget.php:189
+msgid "Overrides how wide the popup box appears, just for this placement."
 msgstr ""
 
-#: classes/PublicClass.php:480 templates/default/view/message-center.tpl.php:8
-msgid "Message center"
+#: PopupWidget.php:202
+msgid "Overrides the background color of the popup box itself."
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:3
-msgid "Billing information"
+#: PopupWidget.php:215
+msgid "Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:5
-#: templates/default/view/shipping_info.tpl.php:4
-msgid "Name"
+#: PopupWidget.php:228
+msgid "Overrides the space around the outside of the popup box."
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:6
-#: templates/default/view/shipping_info.tpl.php:5
-msgid "Company"
+#: PopupWidget.php:241
+msgid "Overrides the space between the popup box's edge and its content."
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:7
-msgid "VAT"
+#: PopupWidget.php:256
+msgid "— Select a popup —"
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:8
-msgid "Email"
+#. translators: %d: popup ID
+#: PopupWidget.php:270 PublicClass.php:398
+msgid "Popup #%d"
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:9
-msgid "Phone"
+#: PopupWidget.php:286
+msgid "Please select a popup to display."
 msgstr ""
 
-#: templates/default/view/billing_info.tpl.php:10
-#: templates/default/view/shipping_info.tpl.php:6
-msgid "Address"
+#: PublicClass.php:46 PublicClass.php:440 global.tpl.php:5
+msgid "Simple Popups"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:8
-msgid "Business Order"
+#: PublicClass.php:50
+msgid "Edit Simple Popup"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:16
-#: templates/default/view/business_cart.tpl.php:23
-msgid "Product"
+#: PublicClass.php:51
+msgid "New Simple Popup"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:17
-#: templates/default/view/business-order.tpl.php:32
-msgid "SKU"
+#: PublicClass.php:52
+msgid "View Simple Popup"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:18
-#: templates/default/view/business-order.tpl.php:33
-msgid "Type"
+#: PublicClass.php:53
+msgid "Search Simple Popups"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:19
-#: templates/default/view/business-order.tpl.php:34
-#: templates/default/view/business_cart.tpl.php:24
-msgid "Price"
+#: PublicClass.php:54
+msgid "No simple popups found"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:35
-#: templates/default/view/business_cart.tpl.php:25
-msgid "Quantity"
+#: PublicClass.php:55
+msgid "No simple popups found in Trash"
 msgstr ""
 
-#: templates/default/view/business-order.tpl.php:156
-msgid "Add to order"
+#: PublicClass.php:56
+msgid "All Simple Popups"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:1
-msgid "Your cart"
+#: PublicClass.php:76
+msgid "Category"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:6
-msgid "Your cart is empty"
+#: PublicClass.php:78
+msgid "All Categories"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:26
-#: templates/default/view/business_cart.tpl.php:65
-msgid "Subtotal"
+#: PublicClass.php:79
+msgid "Edit Category"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:72
-msgid "Shipping"
+#: PublicClass.php:80
+msgid "Update Category"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:87
-msgid "VAT (included)"
+#: PublicClass.php:81
+msgid "Add Category"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:93
-msgid "Total"
+#: PublicClass.php:82
+msgid "New Category"
 msgstr ""
 
-#: templates/default/view/business_cart.tpl.php:118
-msgid "CheckOut"
+#: PublicClass.php:374
+msgid "Edit Simple Popups"
 msgstr ""
 
-#: templates/default/view/dashboard.tpl.php:93
-msgid "More orders"
+#: PublicClass.php:495
+msgid "Loading..."
 msgstr ""
 
-#: templates/default/view/dashboard.tpl.php:98
-msgid "Last messages"
+#: functions.php:30
+msgid "X (simple)"
 msgstr ""
 
-#: templates/default/view/dashboard.tpl.php:129
-msgid "More messages"
+#: functions.php:34
+msgid "X (bold)"
 msgstr ""
 
-#: templates/default/view/shipping_info.tpl.php:2
-msgid "Shipping information"
+#: functions.php:38
+msgid "X in circle"
 msgstr ""
 
-#: templates/default/view/thank-you-page.tpl.php:2
-msgid "Thank you"
+#: functions.php:42
+msgid "X in square"
 msgstr ""
 
-#: templates/default/view/thank-you-page.tpl.php:3
-msgid "The order successfully added."
+#: messager.tpl.php:8
+msgid "Errors"
 msgstr ""
 
-#: templates/default/view/thank-you-page.tpl.php:4
-msgid "Order detail"
+#: messager.tpl.php:25
+msgid "Messages"
 msgstr ""

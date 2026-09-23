@@ -9,9 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * powers the [gazzit-simplepopup] shortcode), so asset loading and markup
  * stay in a single place. Renders the real popup - not a placeholder - both
  * on the front end and inside the Elementor editor preview, so it's visible
- * while you work. Optionally overrides splash-close/delay/class/width/
- * background/background-curtain/margin/padding for this placement only,
- * without touching the popup's own saved settings.
+ * while you work.
+ *
+ * Two kinds of per-placement override, neither touching the popup's own
+ * saved settings:
+ * - splash-close/delay/class: resolved server-side in show_popup(), since
+ *   they affect behavior/content, not just CSS.
+ * - width/background/background-curtain/margin/padding: applied via
+ *   Elementor's native 'selectors' mechanism, purely client-side and with
+ *   no AJAX round-trip, so dragging e.g. the width slider stays instant.
  */
 class PopupWidget extends \Elementor\Widget_Base
 {
@@ -76,6 +82,7 @@ class PopupWidget extends \Elementor\Widget_Base
                 'options' => $this->get_popup_options(),
                 'default' => '',
                 'label_block' => true,
+                'description' => esc_html__( 'Pick which popup this widget displays here.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -101,17 +108,19 @@ class PopupWidget extends \Elementor\Widget_Base
                 ],
                 'default' => '',
                 'condition' => [ 'popup_id!' => '' ],
+                'description' => esc_html__( 'If "Yes", clicking the dark overlay behind the popup closes it, for this placement only.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
         $this->add_control(
             'popup_delay',
             [
-                'label' => esc_html__( 'Popup show delay(seconds)', 'gazzit-simple-popup-everywhere' ),
+                'label' => esc_html__( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ),
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'placeholder' => esc_html__( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ),
                 'default' => '',
                 'condition' => [ 'popup_id!' => '' ],
+                'description' => esc_html__( 'Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup\'s own delay.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -123,6 +132,7 @@ class PopupWidget extends \Elementor\Widget_Base
                 'placeholder' => esc_html__( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ),
                 'default' => '',
                 'condition' => [ 'popup_id!' => '' ],
+                'description' => esc_html__( 'A custom CSS class to add just for this placement.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -141,14 +151,21 @@ class PopupWidget extends \Elementor\Widget_Base
             'popup_style_overrides_notice',
             [
                 'type' => \Elementor\Controls_Manager::RAW_HTML,
-                'raw' => esc_html__( "Same rule as above: leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement.", 'gazzit-simple-popup-everywhere' ),
+                'raw' => esc_html__( "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay.", 'gazzit-simple-popup-everywhere' ),
                 'content_classes' => 'elementor-descriptor',
             ]
         );
 
-        // These five mirror AdminClass::register_document_controls() exactly
-        // (same control types/ranges), so the widget's override fields behave
-        // identically to the popup's own "Popup settings" panel.
+        // Unlike splash-close/delay/class above, these five are applied via
+        // Elementor's native 'selectors' mechanism (the same one virtually
+        // every built-in Elementor style control uses) instead of our own
+        // PHP override pipeline. That means the browser updates them
+        // instantly as you drag/type, with no AJAX round-trip to the server -
+        // dragging the width slider used to re-render the whole widget on
+        // every step, which is what was causing the lag. Elementor also
+        // already skips emitting a CSS rule when a field is left empty, which
+        // gives us the same "blank = inherit the popup's own setting" result
+        // for free.
         $this->add_control(
             'popup_width',
             [
@@ -166,6 +183,10 @@ class PopupWidget extends \Elementor\Widget_Base
                     ],
                 ],
                 'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+                'description' => esc_html__( 'Overrides how wide the popup box appears, just for this placement.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -175,6 +196,10 @@ class PopupWidget extends \Elementor\Widget_Base
                 'label' => esc_html__( 'Popup background', 'gazzit-simple-popup-everywhere' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '',
+                'selectors' => [
+                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'background-color: {{VALUE}};',
+                ],
+                'description' => esc_html__( 'Overrides the background color of the popup box itself.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -184,6 +209,10 @@ class PopupWidget extends \Elementor\Widget_Base
                 'label' => esc_html__( 'Popup background curtain', 'gazzit-simple-popup-everywhere' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '',
+                'selectors' => [
+                    '{{WRAPPER}} .gazzit_simplepopup .splash' => 'background-color: {{VALUE}};',
+                ],
+                'description' => esc_html__( 'Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -193,6 +222,10 @@ class PopupWidget extends \Elementor\Widget_Base
                 'label' => esc_html__( 'Popup margin', 'gazzit-simple-popup-everywhere' ),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+                'selectors' => [
+                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'description' => esc_html__( 'Overrides the space around the outside of the popup box.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -202,6 +235,10 @@ class PopupWidget extends \Elementor\Widget_Base
                 'label' => esc_html__( 'Popup padding', 'gazzit-simple-popup-everywhere' ),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+                'selectors' => [
+                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'description' => esc_html__( 'Overrides the space between the popup box\'s edge and its content.', 'gazzit-simple-popup-everywhere' ),
             ]
         );
 
@@ -266,33 +303,15 @@ class PopupWidget extends \Elementor\Widget_Base
         // Elementor editor preview. That's what makes it "appear" while
         // editing: the popup's own show/hide script runs inside the editor
         // iframe exactly like it would on the live page.
+        // Note: width/background/background_curtain/margin/padding are NOT
+        // passed here - those 5 controls apply via their own 'selectors'
+        // (see register_controls()) directly in the browser, not through
+        // this PHP render.
         echo $public_class->show_popup( [
             'id'                  => $popup_id,
             'delay'               => isset( $settings['popup_delay'] ) ? $settings['popup_delay'] : '',
             'splash_close'        => isset( $settings['popup_splash_close'] ) ? $settings['popup_splash_close'] : '',
             'class'               => isset( $settings['popup_class'] ) ? $settings['popup_class'] : '',
-            'width'               => $this->slider_setting_to_css( $settings['popup_width'] ?? null ),
-            'background'          => isset( $settings['popup_background'] ) ? $settings['popup_background'] : '',
-            'background_curtain'  => isset( $settings['popup_background_curtain'] ) ? $settings['popup_background_curtain'] : '',
-            'margin'              => gazzit_simplepopupDimensionsToCss( $settings['popup_margin'] ?? null ),
-            'padding'             => gazzit_simplepopupDimensionsToCss( $settings['popup_padding'] ?? null ),
         ] );
-    }
-
-    /**
-     * Convert an Elementor SLIDER control value (unit/size) into a plain CSS
-     * length string, e.g. "650px". Returns '' if no size was actually set,
-     * so the caller can treat that as "inherit the popup's own width".
-     *
-     * @param array|null $slider_setting
-     * @return string
-     */
-    protected function slider_setting_to_css( $slider_setting ) {
-        if ( empty( $slider_setting ) || ! is_array( $slider_setting ) || '' === $slider_setting['size'] ) {
-            return '';
-        }
-
-        $unit = isset( $slider_setting['unit'] ) ? $slider_setting['unit'] : 'px';
-        return $slider_setting['size'] . $unit;
     }
 }

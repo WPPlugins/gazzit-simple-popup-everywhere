@@ -1,30 +1,70 @@
 /**
  * Created by User2 on 16.12.2020.
  */
-document.addEventListener('DOMContentLoaded', function () {
-    var closeTypeSelect = document.getElementById('settings-gazzit-simplepopup-close-type');
-    if (closeTypeSelect) {
-        var toggleCloseOptions = function () {
-            var options = document.querySelectorAll('.gazzit-simplepopup-close-option');
-            options.forEach(function (el) {
-                el.style.display = (el.getAttribute('data-close-type') === closeTypeSelect.value) ? '' : 'none';
+(function () {
+    /**
+     * Wire up a select -> "show only the matching option block" toggle.
+     * Safe to call repeatedly - does nothing once a given select has
+     * already been bound (marked via a data attribute).
+     *
+     * @param {string} selectId
+     * @param {string} optionSelector
+     * @param {string} dataAttr
+     * @return {boolean} true if the select was found (and is now bound)
+     */
+    function setupToggle(selectId, optionSelector, dataAttr) {
+        var select = document.getElementById(selectId);
+        if (!select) {
+            return false;
+        }
+        if (select.dataset.gazzitToggleBound) {
+            return true;
+        }
+        select.dataset.gazzitToggleBound = '1';
+
+        var toggle = function () {
+            document.querySelectorAll(optionSelector).forEach(function (el) {
+                el.style.display = (el.getAttribute(dataAttr) === select.value) ? '' : 'none';
             });
         };
 
-        closeTypeSelect.addEventListener('change', toggleCloseOptions);
-        toggleCloseOptions();
+        select.addEventListener('change', toggle);
+        toggle();
+        return true;
     }
 
-    var showFrequencySelect = document.getElementById('settings-gazzit-simplepopup-show-frequency');
-    if (showFrequencySelect) {
-        var toggleOnceOptions = function () {
-            var options = document.querySelectorAll('.gazzit-simplepopup-once-option');
-            options.forEach(function (el) {
-                el.style.display = (el.getAttribute('data-show-frequency') === showFrequencySelect.value) ? '' : 'none';
-            });
-        };
-
-        showFrequencySelect.addEventListener('change', toggleOnceOptions);
-        toggleOnceOptions();
+    function setupAll() {
+        var closeTypeFound = setupToggle(
+            'settings-gazzit-simplepopup-close-type',
+            '.gazzit-simplepopup-close-option',
+            'data-close-type'
+        );
+        var showFrequencyFound = setupToggle(
+            'settings-gazzit-simplepopup-show-frequency',
+            '.gazzit-simplepopup-once-option',
+            'data-show-frequency'
+        );
+        return closeTypeFound && showFrequencyFound;
     }
-});
+
+    // Try immediately, in case the metabox is already in the DOM (classic
+    // editor, or this script happened to run after it).
+    if (setupAll()) {
+        return;
+    }
+
+    // Fallback for a normal page load where the script just ran a bit early.
+    document.addEventListener('DOMContentLoaded', setupAll);
+
+    // The block editor (Gutenberg) can inject classic meta boxes into the
+    // DOM after DOMContentLoaded has already fired - it mounts its own
+    // interface first, fetches data over the REST API, then renders the
+    // meta box area. Watch for that and bind as soon as the fields actually
+    // appear, then stop watching.
+    var observer = new MutationObserver(function () {
+        if (setupAll()) {
+            observer.disconnect();
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+})();

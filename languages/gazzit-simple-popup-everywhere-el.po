@@ -1,0 +1,413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
+"POT-Creation-Date: 2026-09-23 12:55+0000\n"
+"PO-Revision-Date: 2026-09-23 12:55+0000\n"
+"Last-Translator: GazzIT <info@gazzit.nl>\n"
+"Language-Team: Ελληνικά\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: manual-extraction\n"
+"X-Domain: gazzit-simple-popup-everywhere\n"
+
+#: AdminClass.php:107
+msgid "Simple popup settings"
+msgstr "Ρυθμίσεις Simple popup"
+
+#: AdminClass.php:138
+msgid "Popup style"
+msgstr "Στυλ αναδυόμενου παραθύρου"
+
+#: AdminClass.php:139
+msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
+msgstr "Επιλέξτε ένα έτοιμο οπτικό στυλ για αυτό το αναδυόμενο παράθυρο, ή προσθέστε το δικό σας μέσω του θέματός σας."
+
+#: AdminClass.php:143
+msgid "None (plugin default)"
+msgstr "Κανένα (προεπιλογή προσθέτου)"
+
+#: AdminClass.php:149
+msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
+msgstr "Επιλέξτε μια έτοιμη εμφάνιση, ή προσθέστε τη δική σας τοποθετώντας ένα αρχείο CSS στον φάκελο /gazzit-simplepopup/popup-styles/ του ενεργού θέματός σας."
+
+#. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
+#: AdminClass.php:155
+msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
+msgstr "Το όνομα του αρχείου γίνεται το slug του στυλ: ένα αρχείο με όνομα %1$s πρέπει να χρησιμοποιεί το %2$s ως πρόθεμα επιλογέα (στοχεύοντας τα .popup, .close ή/και .splash μέσα σε αυτό) - ένα εσφαλμένο πρόθεμα είναι ο πιο συνηθισμένος λόγος για τον οποίο ένα προσαρμοσμένο στυλ δεν κάνει τίποτα σιωπηλά."
+
+#: AdminClass.php:168 AdminClass.php:634 PopupWidget.php:130
+msgid "Popup class"
+msgstr "Κλάση αναδυόμενου παραθύρου"
+
+#: AdminClass.php:169 AdminClass.php:637
+msgid "Add a custom CSS class to target this popup with your own styles."
+msgstr "Προσθέστε μια προσαρμοσμένη κλάση CSS για να εφαρμόσετε τα δικά σας στυλ σε αυτό το αναδυόμενο παράθυρο."
+
+#: AdminClass.php:173
+msgid "Optional extra CSS class for custom styling."
+msgstr "Προαιρετική επιπλέον κλάση CSS για προσαρμοσμένη διαμόρφωση."
+
+#: AdminClass.php:181 AdminClass.php:644
+msgid "Popup position"
+msgstr "Θέση αναδυόμενου παραθύρου"
+
+#: AdminClass.php:182 AdminClass.php:651
+msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
+msgstr "Το «Προεπιλογή» εμφανίζει αυτό το παράθυρο μόνο εκεί όπου το τοποθετείτε (shortcode ή widget). Το «Σε όλο τον ιστότοπο» το εμφανίζει αυτόματα σε κάθε σελίδα."
+
+#: AdminClass.php:186 AdminClass.php:246 AdminClass.php:647
+msgid "Default"
+msgstr "Προεπιλογή"
+
+#: AdminClass.php:187 AdminClass.php:648
+msgid "Through website"
+msgstr "Σε όλο τον ιστότοπο"
+
+#: AdminClass.php:194 AdminClass.php:658
+msgid "Show popup"
+msgstr "Εμφάνιση αναδυόμενου παραθύρου"
+
+#: AdminClass.php:195
+msgid "Control how often this popup is shown to the same visitor."
+msgstr "Ελέγχει πόσο συχνά εμφανίζεται αυτό το παράθυρο στον ίδιο επισκέπτη."
+
+#: AdminClass.php:199 AdminClass.php:661
+msgid "Every time (on every page load)"
+msgstr "Κάθε φορά (σε κάθε φόρτωση σελίδας)"
+
+#: AdminClass.php:200 AdminClass.php:662
+msgid "Once per visitor"
+msgstr "Μία φορά ανά επισκέπτη"
+
+#: AdminClass.php:202
+msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
+msgstr "Το «Μία φορά ανά επισκέπτη» θυμάται στο πρόγραμμα περιήγησης του επισκέπτη (localStorage) ότι το έχει ήδη δει, οπότε δεν θα εμφανιστεί ξανά σε επόμενες επισκέψεις από το ίδιο πρόγραμμα περιήγησης. Η διαγραφή δεδομένων του προγράμματος περιήγησης επαναφέρει αυτό."
+
+#: AdminClass.php:208 AdminClass.php:672
+msgid "Remember for"
+msgstr "Απομνημόνευση για"
+
+#: AdminClass.php:209
+msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
+msgstr "Για πόσο χρόνο απομνημονεύεται το «Μία φορά ανά επισκέπτη» πριν το παράθυρο μπορέσει να εμφανιστεί ξανά."
+
+#: AdminClass.php:216 AdminClass.php:675
+msgid "A day"
+msgstr "Μία ημέρα"
+
+#: AdminClass.php:217 AdminClass.php:676
+msgid "A week"
+msgstr "Μία εβδομάδα"
+
+#: AdminClass.php:218 AdminClass.php:677
+msgid "A month"
+msgstr "Έναν μήνα"
+
+#: AdminClass.php:219 AdminClass.php:678
+msgid "A year"
+msgstr "Έναν χρόνο"
+
+#: AdminClass.php:220 AdminClass.php:679
+msgid "Forever"
+msgstr "Για πάντα"
+
+#: AdminClass.php:222
+msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
+msgstr "Αφού περάσει αυτός ο χρόνος, το παράθυρο θα μπορεί να εμφανιστεί ξανά στον ίδιο επισκέπτη."
+
+#: AdminClass.php:228 AdminClass.php:689 PopupWidget.php:102
+msgid "Popup splash close"
+msgstr "Κλείσιμο με κλικ στο φόντο"
+
+#: AdminClass.php:229 AdminClass.php:696
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
+msgstr "Εάν «Ναι», το κλικ στο σκούρο επίστρωμα πίσω από το παράθυρο το κλείνει."
+
+#: AdminClass.php:233 AdminClass.php:692 PopupWidget.php:106
+msgid "Yes"
+msgstr "Ναι"
+
+#: AdminClass.php:234 AdminClass.php:693 PopupWidget.php:107
+msgid "No"
+msgstr "Όχι"
+
+#: AdminClass.php:241 AdminClass.php:703 PopupWidget.php:118
+msgid "Popup show delay (seconds)"
+msgstr "Καθυστέρηση εμφάνισης παραθύρου (δευτερόλεπτα)"
+
+#: AdminClass.php:242
+msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
+msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση της σελίδας πριν την εμφάνιση του παραθύρου. Το «Προεπιλογή» το εμφανίζει αμέσως."
+
+#: AdminClass.php:258 AdminClass.php:716
+msgid "Close button"
+msgstr "Κουμπί κλεισίματος"
+
+#: AdminClass.php:259 AdminClass.php:723
+msgid "Choose whether the close button shows text or an icon."
+msgstr "Επιλέξτε αν το κουμπί κλεισίματος εμφανίζει κείμενο ή εικονίδιο."
+
+#: AdminClass.php:263 AdminClass.php:719
+msgid "Text"
+msgstr "Κείμενο"
+
+#: AdminClass.php:264 AdminClass.php:720
+msgid "Icon"
+msgstr "Εικονίδιο"
+
+#: AdminClass.php:270 AdminClass.php:730
+msgid "Close button text"
+msgstr "Κείμενο κουμπιού κλεισίματος"
+
+#: AdminClass.php:271 AdminClass.php:735
+msgid "Custom text for the close button. Leave empty to use \"Close\"."
+msgstr "Προσαρμοσμένο κείμενο για το κουμπί κλεισίματος. Αφήστε κενό για χρήση του «Close»."
+
+#: AdminClass.php:275 AdminClass.php:732 popup.tpl.php:177 popup.tpl.php:180
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: AdminClass.php:281 AdminClass.php:747
+msgid "Close button icon"
+msgstr "Εικονίδιο κουμπιού κλεισίματος"
+
+#: AdminClass.php:282 AdminClass.php:752
+msgid "Pick one of the built-in icons for the close button."
+msgstr "Επιλέξτε ένα από τα ενσωματωμένα εικονίδια για το κουμπί κλεισίματος."
+
+#: AdminClass.php:460 AdminClass.php:461 PublicClass.php:48 PublicClass.php:49
+msgid "Add Simple Popup"
+msgstr "Προσθήκη Simple Popup"
+
+#: AdminClass.php:469 AdminClass.php:470 PublicClass.php:75 PublicClass.php:77
+msgid "Categories"
+msgstr "Κατηγορίες"
+
+#: AdminClass.php:519
+msgid "Popup settings"
+msgstr "Ρυθμίσεις αναδυόμενου παραθύρου"
+
+#: AdminClass.php:527 PopupWidget.php:172
+msgid "Popup width"
+msgstr "Πλάτος αναδυόμενου παραθύρου"
+
+#: AdminClass.php:549
+msgid "Sets how wide the popup box appears."
+msgstr "Ορίζει πόσο πλατύ εμφανίζεται το πλαίσιο του παραθύρου."
+
+#: AdminClass.php:555 PopupWidget.php:196
+msgid "Popup background"
+msgstr "Φόντο αναδυόμενου παραθύρου"
+
+#: AdminClass.php:560
+msgid "Background color of the popup box itself."
+msgstr "Χρώμα φόντου του ίδιου του πλαισίου του παραθύρου."
+
+#: AdminClass.php:566 PopupWidget.php:209
+msgid "Popup background curtain"
+msgstr "Παρασκήνιο φόντου παραθύρου"
+
+#: AdminClass.php:571
+msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
+msgstr "Χρώμα του σκούρου επιστρώματος πίσω από το παράθυρο. Χρησιμοποιήστε τον ολισθητή αδιαφάνειας στην επιλογή χρώματος για ημιδιαφανές παρασκήνιο."
+
+#: AdminClass.php:578 PopupWidget.php:222
+msgid "Popup margin"
+msgstr "Εξωτερικό περιθώριο παραθύρου"
+
+#: AdminClass.php:592
+msgid "Extra space around the outside of the popup box."
+msgstr "Επιπλέον χώρος γύρω από το εξωτερικό του πλαισίου του παραθύρου."
+
+#: AdminClass.php:599 PopupWidget.php:235
+msgid "Popup padding"
+msgstr "Εσωτερική απόσταση παραθύρου"
+
+#: AdminClass.php:614
+msgid "Space between the popup box's edge and its content."
+msgstr "Χώρος μεταξύ της άκρης του πλαισίου του παραθύρου και του περιεχομένου του."
+
+#: AdminClass.php:665
+msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
+msgstr "Το «Μία φορά ανά επισκέπτη» χρησιμοποιεί την αποθήκευση του προγράμματος περιήγησης του επισκέπτη για να θυμάται ότι το έχει ήδη δει."
+
+#: AdminClass.php:709
+msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
+msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση της σελίδας πριν την εμφάνιση του παραθύρου. Το 0 το εμφανίζει αμέσως."
+
+#: AdminClass.php:768 AdminClass.php:768 PopupWidget.php:31 PublicClass.php:47
+msgid "Simple Popup"
+msgstr "Simple Popup"
+
+#: AdminClass.php:785
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: PopupWidget.php:72
+msgid "Popup"
+msgstr "Αναδυόμενο παράθυρο"
+
+#: PopupWidget.php:80
+msgid "Select popup"
+msgstr "Επιλογή παραθύρου"
+
+#: PopupWidget.php:85
+msgid "Pick which popup this widget displays here."
+msgstr "Επιλέξτε ποιο παράθυρο εμφανίζει αυτό το widget εδώ."
+
+#: PopupWidget.php:93
+msgid "The fields below start blank, meaning this placement uses whatever is saved on the popup itself. Fill one in to override it for this placement only - the popup's own settings stay untouched."
+msgstr "Τα παρακάτω πεδία ξεκινούν κενά, που σημαίνει ότι αυτή η τοποθέτηση χρησιμοποιεί ό,τι είναι αποθηκευμένο στο ίδιο το παράθυρο. Συμπληρώστε ένα για να το αντικαταστήσετε μόνο για αυτή την τοποθέτηση - οι δικές του ρυθμίσεις του παραθύρου παραμένουν ανέπαφες."
+
+#: PopupWidget.php:105
+msgid "— Use the popup's own setting —"
+msgstr "— Χρήση της δικής του ρύθμισης του παραθύρου —"
+
+#: PopupWidget.php:111
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it, for this placement only."
+msgstr "Εάν «Ναι», το κλικ στο σκούρο επίστρωμα πίσω από το παράθυρο το κλείνει, μόνο για αυτή την τοποθέτηση."
+
+#: PopupWidget.php:120 PopupWidget.php:132
+msgid "Use the popup's own setting"
+msgstr "Χρήση της δικής του ρύθμισης του παραθύρου"
+
+#: PopupWidget.php:123
+msgid "Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup's own delay."
+msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση της σελίδας πριν την εμφάνιση του παραθύρου εδώ. Αφήστε κενό για χρήση της δικής του καθυστέρησης του παραθύρου."
+
+#: PopupWidget.php:135
+msgid "A custom CSS class to add just for this placement."
+msgstr "Μια προσαρμοσμένη κλάση CSS που προστίθεται μόνο για αυτή την τοποθέτηση."
+
+#: PopupWidget.php:144
+msgid "Popup visual settings"
+msgstr "Οπτικές ρυθμίσεις παραθύρου"
+
+#: PopupWidget.php:154
+msgid "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay."
+msgstr "Αφήστε ένα πεδίο στην προεπιλεγμένη/κενή κατάσταση για να χρησιμοποιηθούν οι δικές του οπτικές ρυθμίσεις του παραθύρου· συμπληρώστε το για να αντικαταστήσετε μόνο αυτή την τοποθέτηση. Αυτές οι αλλαγές εφαρμόζονται άμεσα κατά την επεξεργασία, χωρίς καθυστέρηση."
+
+#: PopupWidget.php:189
+msgid "Overrides how wide the popup box appears, just for this placement."
+msgstr "Αντικαθιστά πόσο πλατύ εμφανίζεται το πλαίσιο του παραθύρου, μόνο για αυτή την τοποθέτηση."
+
+#: PopupWidget.php:202
+msgid "Overrides the background color of the popup box itself."
+msgstr "Αντικαθιστά το χρώμα φόντου του ίδιου του πλαισίου του παραθύρου."
+
+#: PopupWidget.php:215
+msgid "Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
+msgstr "Αντικαθιστά το χρώμα του σκούρου επιστρώματος πίσω από το παράθυρο. Χρησιμοποιήστε τον ολισθητή αδιαφάνειας στην επιλογή χρώματος για ημιδιαφανές παρασκήνιο."
+
+#: PopupWidget.php:228
+msgid "Overrides the space around the outside of the popup box."
+msgstr "Αντικαθιστά τον χώρο γύρω από το εξωτερικό του πλαισίου του παραθύρου."
+
+#: PopupWidget.php:241
+msgid "Overrides the space between the popup box's edge and its content."
+msgstr "Αντικαθιστά τον χώρο μεταξύ της άκρης του πλαισίου του παραθύρου και του περιεχομένου του."
+
+#: PopupWidget.php:256
+msgid "— Select a popup —"
+msgstr "— Επιλογή παραθύρου —"
+
+#. translators: %d: popup ID
+#: PopupWidget.php:270 PublicClass.php:398
+msgid "Popup #%d"
+msgstr "Παράθυρο #%d"
+
+#: PopupWidget.php:286
+msgid "Please select a popup to display."
+msgstr "Παρακαλούμε επιλέξτε ένα παράθυρο για εμφάνιση."
+
+#: PublicClass.php:46 PublicClass.php:440 global.tpl.php:5
+msgid "Simple Popups"
+msgstr "Simple Popups"
+
+#: PublicClass.php:50
+msgid "Edit Simple Popup"
+msgstr "Επεξεργασία Simple Popup"
+
+#: PublicClass.php:51
+msgid "New Simple Popup"
+msgstr "Νέο Simple Popup"
+
+#: PublicClass.php:52
+msgid "View Simple Popup"
+msgstr "Προβολή Simple Popup"
+
+#: PublicClass.php:53
+msgid "Search Simple Popups"
+msgstr "Αναζήτηση Simple Popups"
+
+#: PublicClass.php:54
+msgid "No simple popups found"
+msgstr "Δεν βρέθηκαν Simple Popups"
+
+#: PublicClass.php:55
+msgid "No simple popups found in Trash"
+msgstr "Δεν βρέθηκαν Simple Popups στον κάδο απορριμμάτων"
+
+#: PublicClass.php:56
+msgid "All Simple Popups"
+msgstr "Όλα τα Simple Popups"
+
+#: PublicClass.php:76
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: PublicClass.php:78
+msgid "All Categories"
+msgstr "Όλες οι κατηγορίες"
+
+#: PublicClass.php:79
+msgid "Edit Category"
+msgstr "Επεξεργασία κατηγορίας"
+
+#: PublicClass.php:80
+msgid "Update Category"
+msgstr "Ενημέρωση κατηγορίας"
+
+#: PublicClass.php:81
+msgid "Add Category"
+msgstr "Προσθήκη κατηγορίας"
+
+#: PublicClass.php:82
+msgid "New Category"
+msgstr "Νέα κατηγορία"
+
+#: PublicClass.php:374
+msgid "Edit Simple Popups"
+msgstr "Επεξεργασία Simple Popups"
+
+#: PublicClass.php:495
+msgid "Loading..."
+msgstr "Φόρτωση..."
+
+#: functions.php:30
+msgid "X (simple)"
+msgstr "X (απλό)"
+
+#: functions.php:34
+msgid "X (bold)"
+msgstr "X (έντονο)"
+
+#: functions.php:38
+msgid "X in circle"
+msgstr "X σε κύκλο"
+
+#: functions.php:42
+msgid "X in square"
+msgstr "X σε τετράγωνο"
+
+#: messager.tpl.php:8
+msgid "Errors"
+msgstr "Σφάλματα"
+
+#: messager.tpl.php:25
+msgid "Messages"
+msgstr "Μηνύματα"

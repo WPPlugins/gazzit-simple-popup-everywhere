@@ -2,9 +2,9 @@
 Contributors: gazzit
 Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,7 @@ Most popup plugins load heavy external scripts, slow down core web vitals, or lo
 * **Popup Block Included:** Use the dedicated native Gutenberg **popup block** to quickly select and render popups directly inside your page templates.
 * **Flexible Triggers & Display:** Take control over when your popups appear—trigger on page loads, button clicks, or specific page targets to maximize conversion rates.
 * **Visitor-Friendly Frequency Control:** Show a popup every page load, or just once per visitor for a set period (a day, week, month, year, or forever) so you don't annoy repeat visitors.
+* **Translation Ready:** Ships with translations for 16 languages out of the box, and is fully ready for you to add more.
 
 === Who is this Plugin for? ===
 * **Agencies & Developers:** Offer your clients a seamless solution that works with both Gutenberg and Elementor workflows.
@@ -35,10 +36,26 @@ Most popup plugins load heavy external scripts, slow down core web vitals, or lo
 * **E-commerce Stores:** Display flash sales, offer promo codes, and reduce cart abandonment with clean modal popups.
 
 === How to Use GazzIT Simple Popup Everywhere ===
-1. Create a new popup item from the **Simple Popup** admin menu.
-2. Build your popup layout using either the **WordPress Block Editor** or **Elementor**.
-3. Copy the generated **popup shortcode** (e.g., `[simple_popup id="123"]`).
-4. Paste the shortcode into any page, post, or widget area where you want the popup to display!
+
+**1. Create your popup**
+Go to the **Simple Popup** admin menu and add a new popup item.
+
+**2. Design it**
+Build the popup's content using either the **WordPress Block Editor** or **Elementor** - whichever you're already using for the rest of your site.
+
+**3. Configure its behavior**
+In the "Simple popup settings" panel (Block Editor) or the popup's own Style tab (Elementor), you can set:
+* **Position** - show it only where you place it, or automatically on every page
+* **Show popup** - every page load, or just once per visitor for a chosen period (a day, week, month, year, or forever)
+* **Popup show delay** and **splash close** behavior
+* **Close button** as text or one of the built-in icons
+* A ready-made **popup style**, or your own via your theme
+
+**4. Display it**
+* **Shortcode:** copy the generated shortcode (e.g., `[gazzit-simplepopup id="123"]`) into any page, post, or widget area.
+* **Elementor widget:** if you're building with Elementor, drag the **Simple Popup** widget onto any page instead and pick a popup from the dropdown - no shortcode needed, and you can override that popup's visuals or timing just for this one placement without changing the popup itself.
+
+**Tip:** while browsing your site as an admin, look for the **Edit Simple Popups** link in the admin toolbar on any page that's currently showing one - it takes you straight to editing that popup.
 
 === Support & Feedback ===
 Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review on WordPress.org to help us continue adding awesome features!
@@ -64,6 +81,23 @@ Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review
 4. Front-end preview of a Gutenberg-created popup modal triggered via shortcode on a live page.
 
 == Changelog ==
+
+= 1.3.0 =
+**Translations**
+* The plugin is now fully translation-ready and ships with translations for 16 languages: English, German, Spanish, Polish, French, Dutch, Italian, Portuguese, Ukrainian, Russian, Czech, Bulgarian, Romanian, Greek, Slovenian, and Croatian.
+* Fixed translations not loading at all - the loader call was present in the code but had been left disabled.
+* Regenerated the translation template (.pot) to include every translatable string added across recent versions; it previously only covered a small, outdated subset.
+
+**Bug fixes**
+* Fixed the admin stylesheet and script (admin.css, admin.js) not loading on the popup edit screen due to an incorrect asset URL - the "Simple popup settings" metabox and its interactive fields (the text/icon toggle, the once-per-visitor duration field) could silently fail to work correctly as a result.
+* Fixed the same class of incorrect-URL issue for the Elementor canvas preview stylesheet.
+* Renamed the post list's "Add Post" button (and related admin labels) to properly say "Add Simple Popup" - they previously fell back to WordPress's generic defaults instead of the plugin's own naming.
+* Corrected a wrong shortcode example in this readme's usage instructions ([simple_popup] was never a real shortcode - the correct one is [gazzit-simplepopup]).
+* Fixed a handful of small text inconsistencies and a typo across the settings screens.
+
+**Usability**
+* Added short help tooltips next to every field in the "Simple popup settings" metabox.
+* Added matching field-level descriptions to every control in the Elementor document panel and the "Simple Popup" widget's panel.
 
 = 1.2.0 =
 * Added a "Show popup" setting: display it every page load (previous, still default, behavior) or only once per visitor.

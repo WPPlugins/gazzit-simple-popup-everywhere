@@ -59,7 +59,8 @@ window.gazzitSimplePopupHideAll = function () {
             }
         };
         self.setLoader = function(element){
-            element.prepend('<div class="splash"><div class="loader">Loading...</div></div>')
+            var loadingText = (typeof gazzitSimplePopupL10n !== 'undefined' && gazzitSimplePopupL10n.loading) ? gazzitSimplePopupL10n.loading : 'Loading...';
+            element.prepend('<div class="splash"><div class="loader">' + loadingText + '</div></div>')
         };
 
         self.getPopup = function(){

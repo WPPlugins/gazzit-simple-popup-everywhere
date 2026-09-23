@@ -43,8 +43,17 @@ class PublicClass extends abstractPublic
         register_post_type( 'gazzit-simplepopup',
                 array(
                         'labels' => array(
-                                'name' => __( 'Simple Popups' , 'gazzit-simple-popup-everywhere'),
-                                'singular_name' => __( 'Simple Popup' , 'gazzit-simple-popup-everywhere')
+                                'name'               => __( 'Simple Popups', 'gazzit-simple-popup-everywhere' ),
+                                'singular_name'      => __( 'Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'add_new'            => __( 'Add Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'add_new_item'       => __( 'Add Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'edit_item'          => __( 'Edit Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'new_item'           => __( 'New Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'view_item'          => __( 'View Simple Popup', 'gazzit-simple-popup-everywhere' ),
+                                'search_items'       => __( 'Search Simple Popups', 'gazzit-simple-popup-everywhere' ),
+                                'not_found'          => __( 'No simple popups found', 'gazzit-simple-popup-everywhere' ),
+                                'not_found_in_trash' => __( 'No simple popups found in Trash', 'gazzit-simple-popup-everywhere' ),
+                                'all_items'          => __( 'All Simple Popups', 'gazzit-simple-popup-everywhere' ),
                         ),
                         'public' => true,
                         'show_in_rest' => true,
@@ -154,7 +163,13 @@ class PublicClass extends abstractPublic
 
     function elementorPreviewStyles(){
         if($this->isElemetorPreview()) {
-            wp_enqueue_style('gazzit_simplepopup_elementor_preview', plugins_url('admin/assets/css/elementor_preview.css', dirname(__FILE__)),[],GAZZIT_POPUP_VERSION);
+            // GAZZIT_POPUP_PLUGIN_URL (the plugin's own root URL) is used
+            // directly here rather than plugins_url() + __FILE__/dirname(),
+            // since this file (classes/PublicClass.php) and the target CSS
+            // (admin/assets/css/elementor_preview.css) sit in different
+            // subfolders - there's no single dirname() trick that resolves
+            // correctly for both at once without being fragile.
+            wp_enqueue_style('gazzit_simplepopup_elementor_preview', GAZZIT_POPUP_PLUGIN_URL . 'admin/assets/css/elementor_preview.css',[],GAZZIT_POPUP_VERSION);
         }
     }
 
@@ -227,16 +242,17 @@ class PublicClass extends abstractPublic
      * modify the popup's own saved settings. Leaving an override empty means
      * "use whatever is saved on the popup".
      *
+     * Note: visual settings (width/background/background_curtain/margin/
+     * padding) are NOT handled here - PopupWidget applies those itself via
+     * Elementor's native 'selectors' mechanism, entirely client-side with no
+     * AJAX round-trip, since routing them through a full PHP re-render on
+     * every drag/keystroke was what made the live preview feel sluggish.
+     *
      * @param array $atts {
-     *     @type int    $id                  Popup post ID. Required.
-     *     @type string $delay               Optional override, in seconds.
-     *     @type string $splash_close        Optional override, '1' or '0'.
-     *     @type string $class               Optional override, a CSS class.
-     *     @type string $width               Optional override, a CSS length e.g. '650px'.
-     *     @type string $background          Optional override, a CSS color.
-     *     @type string $background_curtain  Optional override, a CSS color.
-     *     @type string $margin              Optional override, CSS shorthand e.g. '0px 0px 0px 0px'.
-     *     @type string $padding             Optional override, CSS shorthand e.g. '0px 0px 0px 0px'.
+     *     @type int    $id           Popup post ID. Required.
+     *     @type string $delay        Optional override, in seconds.
+     *     @type string $splash_close Optional override, '1' or '0'.
+     *     @type string $class        Optional override, a CSS class.
      * }
      */
     function show_popup($atts){
@@ -244,15 +260,10 @@ class PublicClass extends abstractPublic
 
         $atts = shortcode_atts(
                 [
-                        'id'                  => 0,
-                        'delay'               => '',
-                        'splash_close'        => '',
-                        'class'               => '',
-                        'width'               => '',
-                        'background'          => '',
-                        'background_curtain'  => '',
-                        'margin'              => '',
-                        'padding'             => '',
+                        'id'           => 0,
+                        'delay'        => '',
+                        'splash_close' => '',
+                        'class'        => '',
                 ],
                 $atts,
                 GAZZIT_POPUP_SHORTCODE
@@ -270,14 +281,9 @@ class PublicClass extends abstractPublic
         $this->setPostAssets($post);
         $this->view->post = $post;
         $this->view->overrides = [
-                'delay'               => '' !== $atts['delay'] ? absint( $atts['delay'] ) : '',
-                'splash_close'        => '' !== $atts['splash_close'] ? (string) absint( $atts['splash_close'] ) : '',
-                'class'               => '' !== $atts['class'] ? sanitize_html_class( $atts['class'] ) : '',
-                'width'               => '' !== $atts['width'] ? $this->sanitize_css_value( $atts['width'] ) : '',
-                'background'          => '' !== $atts['background'] ? sanitize_text_field( $atts['background'] ) : '',
-                'background_curtain'  => '' !== $atts['background_curtain'] ? sanitize_text_field( $atts['background_curtain'] ) : '',
-                'margin'              => '' !== $atts['margin'] ? $this->sanitize_css_value( $atts['margin'] ) : '',
-                'padding'             => '' !== $atts['padding'] ? $this->sanitize_css_value( $atts['padding'] ) : '',
+                'delay'        => '' !== $atts['delay'] ? absint( $atts['delay'] ) : '',
+                'splash_close' => '' !== $atts['splash_close'] ? (string) absint( $atts['splash_close'] ) : '',
+                'class'        => '' !== $atts['class'] ? sanitize_html_class( $atts['class'] ) : '',
         ];
         $this->displayed_popup_ids[ $post_id ] = $post_id;
         // Not wrapped in wp_kses_post() here: the template embeds its own
@@ -287,18 +293,6 @@ class PublicClass extends abstractPublic
         // popup's own post_content / Elementor builder content) are already
         // sanitized individually inside the template.
         return $this->view->render('popup.tpl.php');
-    }
-
-    /**
-     * Whitelist-strip a raw CSS value (length/shorthand) down to digits,
-     * letters (units), '%', '.', '-' and whitespace, so an override value
-     * can never break out of the generated CSS rule it's placed into.
-     *
-     * @param string $value
-     * @return string
-     */
-    protected function sanitize_css_value( $value ) {
-        return trim( preg_replace( '/[^0-9a-zA-Z%\.\-\s]/', '', (string) $value ) );
     }
 
     /**
@@ -488,7 +482,19 @@ class PublicClass extends abstractPublic
     public function loadAssets() {
         wp_enqueue_script("jquery");
         wp_enqueue_script("jquery-serialize-object");
-        $this->view->loadScripts('public_global.js');
+        $gazzit_simplepopup_script_handle = $this->view->loadScripts('public_global.js');
+        if ( $gazzit_simplepopup_script_handle ) {
+            // Note: like wp_add_inline_script(), this only actually prints
+            // during a normal wp_head()/wp_footer() page load - it would
+            // NOT survive being reached only via Elementor's render_widget
+            // AJAX call (see popup.tpl.php for why). Not an issue today
+            // since setLoader() - the only place this string is used - is
+            // currently dead code, but worth knowing if it's ever wired up
+            // from a context that can be AJAX-only.
+            wp_localize_script( $gazzit_simplepopup_script_handle, 'gazzitSimplePopupL10n', array(
+                    'loading' => __( 'Loading...', 'gazzit-simple-popup-everywhere' ),
+            ) );
+        }
         $this->view->loadStyles('public_global.css');
 
     }

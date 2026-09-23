@@ -1,0 +1,413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
+"POT-Creation-Date: 2026-09-23 12:55+0000\n"
+"PO-Revision-Date: 2026-09-23 12:55+0000\n"
+"Last-Translator: GazzIT <info@gazzit.nl>\n"
+"Language-Team: Português\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: manual-extraction\n"
+"X-Domain: gazzit-simple-popup-everywhere\n"
+
+#: AdminClass.php:107
+msgid "Simple popup settings"
+msgstr "Definições do Simple popup"
+
+#: AdminClass.php:138
+msgid "Popup style"
+msgstr "Estilo do popup"
+
+#: AdminClass.php:139
+msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
+msgstr "Escolha um estilo visual pronto para este popup, ou adicione o seu próprio através do seu tema."
+
+#: AdminClass.php:143
+msgid "None (plugin default)"
+msgstr "Nenhum (padrão do plugin)"
+
+#: AdminClass.php:149
+msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
+msgstr "Escolha um visual pronto, ou adicione o seu próprio colocando um ficheiro CSS na pasta /gazzit-simplepopup/popup-styles/ do seu tema ativo."
+
+#. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
+#: AdminClass.php:155
+msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
+msgstr "O nome do ficheiro torna-se o slug do estilo: um ficheiro chamado %1$s deve usar %2$s como prefixo do seletor (visando .popup, .close e/ou .splash dentro dele) - um prefixo incorreto é a razão mais comum para um estilo personalizado não fazer nada silenciosamente."
+
+#: AdminClass.php:168 AdminClass.php:634 PopupWidget.php:130
+msgid "Popup class"
+msgstr "Classe do popup"
+
+#: AdminClass.php:169 AdminClass.php:637
+msgid "Add a custom CSS class to target this popup with your own styles."
+msgstr "Adicione uma classe CSS personalizada para aplicar os seus próprios estilos a este popup."
+
+#: AdminClass.php:173
+msgid "Optional extra CSS class for custom styling."
+msgstr "Classe CSS adicional opcional para estilo personalizado."
+
+#: AdminClass.php:181 AdminClass.php:644
+msgid "Popup position"
+msgstr "Posição do popup"
+
+#: AdminClass.php:182 AdminClass.php:651
+msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
+msgstr "«Padrão» mostra este popup apenas onde o colocar (shortcode ou widget). «Em todo o site» faz com que apareça automaticamente em cada página."
+
+#: AdminClass.php:186 AdminClass.php:246 AdminClass.php:647
+msgid "Default"
+msgstr "Padrão"
+
+#: AdminClass.php:187 AdminClass.php:648
+msgid "Through website"
+msgstr "Em todo o site"
+
+#: AdminClass.php:194 AdminClass.php:658
+msgid "Show popup"
+msgstr "Mostrar popup"
+
+#: AdminClass.php:195
+msgid "Control how often this popup is shown to the same visitor."
+msgstr "Controla com que frequência este popup é mostrado ao mesmo visitante."
+
+#: AdminClass.php:199 AdminClass.php:661
+msgid "Every time (on every page load)"
+msgstr "Sempre (em cada carregamento de página)"
+
+#: AdminClass.php:200 AdminClass.php:662
+msgid "Once per visitor"
+msgstr "Uma vez por visitante"
+
+#: AdminClass.php:202
+msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
+msgstr "«Uma vez por visitante» memoriza no navegador do visitante (localStorage) que já o viu, para que não volte a ser mostrado em visitas posteriores a partir do mesmo navegador. Limpar os dados do navegador repõe isto."
+
+#: AdminClass.php:208 AdminClass.php:672
+msgid "Remember for"
+msgstr "Lembrar durante"
+
+#: AdminClass.php:209
+msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
+msgstr "Durante quanto tempo «Uma vez por visitante» é memorizado antes de o popup poder ser mostrado novamente."
+
+#: AdminClass.php:216 AdminClass.php:675
+msgid "A day"
+msgstr "Um dia"
+
+#: AdminClass.php:217 AdminClass.php:676
+msgid "A week"
+msgstr "Uma semana"
+
+#: AdminClass.php:218 AdminClass.php:677
+msgid "A month"
+msgstr "Um mês"
+
+#: AdminClass.php:219 AdminClass.php:678
+msgid "A year"
+msgstr "Um ano"
+
+#: AdminClass.php:220 AdminClass.php:679
+msgid "Forever"
+msgstr "Para sempre"
+
+#: AdminClass.php:222
+msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
+msgstr "Depois de decorrido este tempo, o popup poderá voltar a ser mostrado ao mesmo visitante."
+
+#: AdminClass.php:228 AdminClass.php:689 PopupWidget.php:102
+msgid "Popup splash close"
+msgstr "Fechar ao clicar no fundo"
+
+#: AdminClass.php:229 AdminClass.php:696
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
+msgstr "Se «Sim», clicar na sobreposição escura atrás do popup fecha-o."
+
+#: AdminClass.php:233 AdminClass.php:692 PopupWidget.php:106
+msgid "Yes"
+msgstr "Sim"
+
+#: AdminClass.php:234 AdminClass.php:693 PopupWidget.php:107
+msgid "No"
+msgstr "Não"
+
+#: AdminClass.php:241 AdminClass.php:703 PopupWidget.php:118
+msgid "Popup show delay (seconds)"
+msgstr "Atraso de exibição do popup (segundos)"
+
+#: AdminClass.php:242
+msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
+msgstr "Segundos a aguardar após o carregamento da página antes de mostrar o popup. «Padrão» mostra-o imediatamente."
+
+#: AdminClass.php:258 AdminClass.php:716
+msgid "Close button"
+msgstr "Botão de fechar"
+
+#: AdminClass.php:259 AdminClass.php:723
+msgid "Choose whether the close button shows text or an icon."
+msgstr "Escolha se o botão de fechar mostra texto ou um ícone."
+
+#: AdminClass.php:263 AdminClass.php:719
+msgid "Text"
+msgstr "Texto"
+
+#: AdminClass.php:264 AdminClass.php:720
+msgid "Icon"
+msgstr "Ícone"
+
+#: AdminClass.php:270 AdminClass.php:730
+msgid "Close button text"
+msgstr "Texto do botão de fechar"
+
+#: AdminClass.php:271 AdminClass.php:735
+msgid "Custom text for the close button. Leave empty to use \"Close\"."
+msgstr "Texto personalizado para o botão de fechar. Deixe vazio para usar «Close»."
+
+#: AdminClass.php:275 AdminClass.php:732 popup.tpl.php:177 popup.tpl.php:180
+msgid "Close"
+msgstr "Fechar"
+
+#: AdminClass.php:281 AdminClass.php:747
+msgid "Close button icon"
+msgstr "Ícone do botão de fechar"
+
+#: AdminClass.php:282 AdminClass.php:752
+msgid "Pick one of the built-in icons for the close button."
+msgstr "Escolha um dos ícones incorporados para o botão de fechar."
+
+#: AdminClass.php:460 AdminClass.php:461 PublicClass.php:48 PublicClass.php:49
+msgid "Add Simple Popup"
+msgstr "Adicionar Simple Popup"
+
+#: AdminClass.php:469 AdminClass.php:470 PublicClass.php:75 PublicClass.php:77
+msgid "Categories"
+msgstr "Categorias"
+
+#: AdminClass.php:519
+msgid "Popup settings"
+msgstr "Definições do popup"
+
+#: AdminClass.php:527 PopupWidget.php:172
+msgid "Popup width"
+msgstr "Largura do popup"
+
+#: AdminClass.php:549
+msgid "Sets how wide the popup box appears."
+msgstr "Define a largura com que a caixa do popup aparece."
+
+#: AdminClass.php:555 PopupWidget.php:196
+msgid "Popup background"
+msgstr "Fundo do popup"
+
+#: AdminClass.php:560
+msgid "Background color of the popup box itself."
+msgstr "Cor de fundo da própria caixa do popup."
+
+#: AdminClass.php:566 PopupWidget.php:209
+msgid "Popup background curtain"
+msgstr "Cortina de fundo do popup"
+
+#: AdminClass.php:571
+msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
+msgstr "Cor da sobreposição escura atrás do popup. Use o controlo de opacidade no seletor de cores para uma cortina semitransparente."
+
+#: AdminClass.php:578 PopupWidget.php:222
+msgid "Popup margin"
+msgstr "Margem do popup"
+
+#: AdminClass.php:592
+msgid "Extra space around the outside of the popup box."
+msgstr "Espaço extra à volta do exterior da caixa do popup."
+
+#: AdminClass.php:599 PopupWidget.php:235
+msgid "Popup padding"
+msgstr "Preenchimento do popup"
+
+#: AdminClass.php:614
+msgid "Space between the popup box's edge and its content."
+msgstr "Espaço entre a margem da caixa do popup e o seu conteúdo."
+
+#: AdminClass.php:665
+msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
+msgstr "«Uma vez por visitante» usa o armazenamento do navegador do visitante para se lembrar de que já o viu."
+
+#: AdminClass.php:709
+msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
+msgstr "Segundos a aguardar após o carregamento da página antes de mostrar o popup. 0 mostra-o imediatamente."
+
+#: AdminClass.php:768 AdminClass.php:768 PopupWidget.php:31 PublicClass.php:47
+msgid "Simple Popup"
+msgstr "Simple Popup"
+
+#: AdminClass.php:785
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: PopupWidget.php:72
+msgid "Popup"
+msgstr "Popup"
+
+#: PopupWidget.php:80
+msgid "Select popup"
+msgstr "Selecionar popup"
+
+#: PopupWidget.php:85
+msgid "Pick which popup this widget displays here."
+msgstr "Escolha qual popup este widget mostra aqui."
+
+#: PopupWidget.php:93
+msgid "The fields below start blank, meaning this placement uses whatever is saved on the popup itself. Fill one in to override it for this placement only - the popup's own settings stay untouched."
+msgstr "Os campos abaixo começam vazios, o que significa que esta colocação usa o que estiver guardado no próprio popup. Preencha um para o substituir apenas nesta colocação - as definições próprias do popup permanecem intactas."
+
+#: PopupWidget.php:105
+msgid "— Use the popup's own setting —"
+msgstr "— Usar a definição própria do popup —"
+
+#: PopupWidget.php:111
+msgid "If \"Yes\", clicking the dark overlay behind the popup closes it, for this placement only."
+msgstr "Se «Sim», clicar na sobreposição escura atrás do popup fecha-o, apenas para esta colocação."
+
+#: PopupWidget.php:120 PopupWidget.php:132
+msgid "Use the popup's own setting"
+msgstr "Usar a definição própria do popup"
+
+#: PopupWidget.php:123
+msgid "Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup's own delay."
+msgstr "Segundos a aguardar após o carregamento da página antes de mostrar o popup aqui. Deixe vazio para usar o atraso próprio do popup."
+
+#: PopupWidget.php:135
+msgid "A custom CSS class to add just for this placement."
+msgstr "Uma classe CSS personalizada a adicionar apenas para esta colocação."
+
+#: PopupWidget.php:144
+msgid "Popup visual settings"
+msgstr "Definições visuais do popup"
+
+#: PopupWidget.php:154
+msgid "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay."
+msgstr "Deixe um campo no seu estado padrão/vazio para usar as definições visuais próprias do popup; preencha-o para substituir apenas esta colocação. Estas alterações aplicam-se instantaneamente durante a edição, sem atraso."
+
+#: PopupWidget.php:189
+msgid "Overrides how wide the popup box appears, just for this placement."
+msgstr "Substitui a largura com que a caixa do popup aparece, apenas para esta colocação."
+
+#: PopupWidget.php:202
+msgid "Overrides the background color of the popup box itself."
+msgstr "Substitui a cor de fundo da própria caixa do popup."
+
+#: PopupWidget.php:215
+msgid "Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
+msgstr "Substitui a cor da sobreposição escura atrás do popup. Use o controlo de opacidade no seletor de cores para uma cortina semitransparente."
+
+#: PopupWidget.php:228
+msgid "Overrides the space around the outside of the popup box."
+msgstr "Substitui o espaço à volta do exterior da caixa do popup."
+
+#: PopupWidget.php:241
+msgid "Overrides the space between the popup box's edge and its content."
+msgstr "Substitui o espaço entre a margem da caixa do popup e o seu conteúdo."
+
+#: PopupWidget.php:256
+msgid "— Select a popup —"
+msgstr "— Selecionar popup —"
+
+#. translators: %d: popup ID
+#: PopupWidget.php:270 PublicClass.php:398
+msgid "Popup #%d"
+msgstr "Popup n.º %d"
+
+#: PopupWidget.php:286
+msgid "Please select a popup to display."
+msgstr "Selecione um popup para mostrar."
+
+#: PublicClass.php:46 PublicClass.php:440 global.tpl.php:5
+msgid "Simple Popups"
+msgstr "Simple Popups"
+
+#: PublicClass.php:50
+msgid "Edit Simple Popup"
+msgstr "Editar Simple Popup"
+
+#: PublicClass.php:51
+msgid "New Simple Popup"
+msgstr "Novo Simple Popup"
+
+#: PublicClass.php:52
+msgid "View Simple Popup"
+msgstr "Ver Simple Popup"
+
+#: PublicClass.php:53
+msgid "Search Simple Popups"
+msgstr "Pesquisar Simple Popups"
+
+#: PublicClass.php:54
+msgid "No simple popups found"
+msgstr "Nenhum Simple Popup encontrado"
+
+#: PublicClass.php:55
+msgid "No simple popups found in Trash"
+msgstr "Nenhum Simple Popup encontrado no lixo"
+
+#: PublicClass.php:56
+msgid "All Simple Popups"
+msgstr "Todos os Simple Popups"
+
+#: PublicClass.php:76
+msgid "Category"
+msgstr "Categoria"
+
+#: PublicClass.php:78
+msgid "All Categories"
+msgstr "Todas as categorias"
+
+#: PublicClass.php:79
+msgid "Edit Category"
+msgstr "Editar categoria"
+
+#: PublicClass.php:80
+msgid "Update Category"
+msgstr "Atualizar categoria"
+
+#: PublicClass.php:81
+msgid "Add Category"
+msgstr "Adicionar categoria"
+
+#: PublicClass.php:82
+msgid "New Category"
+msgstr "Nova categoria"
+
+#: PublicClass.php:374
+msgid "Edit Simple Popups"
+msgstr "Editar Simple Popups"
+
+#: PublicClass.php:495
+msgid "Loading..."
+msgstr "A carregar..."
+
+#: functions.php:30
+msgid "X (simple)"
+msgstr "X (simples)"
+
+#: functions.php:34
+msgid "X (bold)"
+msgstr "X (negrito)"
+
+#: functions.php:38
+msgid "X in circle"
+msgstr "X em círculo"
+
+#: functions.php:42
+msgid "X in square"
+msgstr "X em quadrado"
+
+#: messager.tpl.php:8
+msgid "Errors"
+msgstr "Erros"
+
+#: messager.tpl.php:25
+msgid "Messages"
+msgstr "Mensagens"

@@ -51,8 +51,11 @@ class AdminClass
             return;
         }
 
-        wp_enqueue_style( 'gazzit_simplepopup_admin', plugins_url( 'assets/css/admin.css', dirname( __FILE__ ) ), array(), GAZZIT_POPUP_VERSION );
-        wp_enqueue_script( 'gazzit_simplepopup_admin', plugins_url( 'assets/js/admin.js', dirname( __FILE__ ) ), array(), GAZZIT_POPUP_VERSION, true );
+        // plugins_url() already applies dirname() internally to its second
+        // argument, so __FILE__ (not dirname(__FILE__)) is what correctly
+        // resolves to this file's own "admin/" folder.
+        wp_enqueue_style( 'gazzit_simplepopup_admin', plugins_url( 'assets/css/admin.css', __FILE__ ), array(), GAZZIT_POPUP_VERSION );
+        wp_enqueue_script( 'gazzit_simplepopup_admin', plugins_url( 'assets/js/admin.js', __FILE__ ), array(), GAZZIT_POPUP_VERSION, true );
     }
 
 
@@ -109,6 +112,19 @@ class AdminClass
         );
     }
 
+    /**
+     * Output a small "?" help badge with a CSS-only hover/focus tooltip.
+     * Meant to sit right after a field's label text.
+     *
+     * @param string $text
+     */
+    private function tooltip( $text ) {
+        printf(
+                '<span class="gazzit-simplepopup-tooltip" tabindex="0" data-tooltip="%s">?</span>',
+                esc_attr( $text )
+        );
+    }
+
     function settings_post_class_meta_box($post)
     { ?>
 
@@ -120,6 +136,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-style">
                     <span class="dashicons dashicons-admin-appearance" aria-hidden="true"></span>
                     <?php esc_html_e( 'Popup style', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Choose a ready-made visual style for this popup, or add your own via your theme.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $style = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_style', true ); ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-style" id="settings-gazzit-simplepopup-style">
@@ -149,10 +166,11 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-class">
                     <span class="dashicons dashicons-tag" aria-hidden="true"></span>
                     <?php esc_html_e( 'Popup class', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Add a custom CSS class to target this popup with your own styles.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <input class="widefat" type="text" name="settings-gazzit-simplepopup-class" id="settings-gazzit-simplepopup-class"
                        value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_class', true ) ); ?>"/>
-                <p class="description"><?php esc_html_e( 'Optional extra CSS class, for further custom styling.', 'gazzit-simple-popup-everywhere' ); ?></p>
+                <p class="description"><?php esc_html_e( 'Optional extra CSS class for custom styling.', 'gazzit-simple-popup-everywhere' ); ?></p>
             </div>
 
             <hr class="gazzit-simplepopup-divider"/>
@@ -161,6 +179,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-position">
                     <span class="dashicons dashicons-align-center" aria-hidden="true"></span>
                     <?php esc_html_e( 'Popup position', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $position = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_position', true ) ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-position" id="settings-gazzit-simplepopup-position">
@@ -173,6 +192,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-show-frequency">
                     <span class="dashicons dashicons-visibility" aria-hidden="true"></span>
                     <?php esc_html_e( 'Show popup', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Control how often this popup is shown to the same visitor.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $show_frequency = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_show_frequency', true ); ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-show-frequency" id="settings-gazzit-simplepopup-show-frequency">
@@ -186,6 +206,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-show-once-duration">
                     <span class="dashicons dashicons-backup" aria-hidden="true"></span>
                     <?php esc_html_e( 'Remember for', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'How long "Once per visitor" is remembered before the popup is allowed to show again.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php
                 $show_once_duration = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_show_once_duration', true );
@@ -205,6 +226,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-splash-close">
                     <span class="dashicons dashicons-dismiss" aria-hidden="true"></span>
                     <?php esc_html_e( 'Popup splash close', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'If "Yes", clicking the dark overlay behind the popup closes it.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $splash_close = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_splash_close', true ) ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-splash-close" id="settings-gazzit-simplepopup-splash-close">
@@ -216,7 +238,8 @@ class AdminClass
             <div class="gazzit-simplepopup-field">
                 <label for="settings-gazzit-simplepopup-delay">
                     <span class="dashicons dashicons-clock" aria-hidden="true"></span>
-                    <?php esc_html_e( 'Popup show delay(seconds)', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php esc_html_e( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Seconds to wait after the page loads before showing the popup. "Default" shows it immediately.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $delay = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_delay', true ) ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-delay" id="settings-gazzit-simplepopup-delay">
@@ -233,6 +256,7 @@ class AdminClass
                 <label for="settings-gazzit-simplepopup-close-type">
                     <span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
                     <?php esc_html_e( 'Close button', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Choose whether the close button shows text or an icon.', 'gazzit-simple-popup-everywhere' ) ); ?>
                 </label>
                 <?php $close_type = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_type', true ); ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-close-type" id="settings-gazzit-simplepopup-close-type">
@@ -242,7 +266,10 @@ class AdminClass
             </div>
 
             <div class="gazzit-simplepopup-field gazzit-simplepopup-close-option" data-close-type="text">
-                <label for="settings-gazzit-simplepopup-close-text"><?php esc_html_e( 'Close button text', 'gazzit-simple-popup-everywhere' ); ?></label>
+                <label for="settings-gazzit-simplepopup-close-text">
+                    <?php esc_html_e( 'Close button text', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Custom text for the close button. Leave empty to use "Close".', 'gazzit-simple-popup-everywhere' ) ); ?>
+                </label>
                 <?php $close_text = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_text', true ); ?>
                 <input class="widefat" type="text" name="settings-gazzit-simplepopup-close-text" id="settings-gazzit-simplepopup-close-text"
                        placeholder="<?php esc_attr_e( 'Close', 'gazzit-simple-popup-everywhere' ); ?>"
@@ -250,7 +277,10 @@ class AdminClass
             </div>
 
             <div class="gazzit-simplepopup-field gazzit-simplepopup-close-option" data-close-type="icon">
-                <label for="settings-gazzit-simplepopup-close-icon"><?php esc_html_e( 'Close button icon', 'gazzit-simple-popup-everywhere' ); ?></label>
+                <label for="settings-gazzit-simplepopup-close-icon">
+                    <?php esc_html_e( 'Close button icon', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Pick one of the built-in icons for the close button.', 'gazzit-simple-popup-everywhere' ) ); ?>
+                </label>
                 <?php $close_icon = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_icon', true ); ?>
                 <select class="widefat" name="settings-gazzit-simplepopup-close-icon" id="settings-gazzit-simplepopup-close-icon">
                     <?php foreach ( gazzit_simplepopupGetCloseIcons() as $gazzit_simplepopup_icon_slug => $gazzit_simplepopup_icon ) : ?>
@@ -427,8 +457,8 @@ class AdminClass
                 'icon' => 'separator',
             ),*/
                 array(
-                        'page_title' => __('Add popup', 'gazzit-simple-popup-everywhere'),
-                        'menu_title' => __('Add popup', 'gazzit-simple-popup-everywhere'),
+                        'page_title' => __('Add Simple Popup', 'gazzit-simple-popup-everywhere'),
+                        'menu_title' => __('Add Simple Popup', 'gazzit-simple-popup-everywhere'),
                         'menu_slug' => 'post-new.php?post_type=gazzit-simplepopup',
                         'function' => false,
                         'icon' => 'admin-new',
@@ -516,6 +546,7 @@ class AdminClass
                         'selectors' => [
                                 '{{WRAPPER}} div.elementor-edit-area' => 'width: {{SIZE}}{{UNIT}}',
                         ],
+                        'description' => esc_html__( 'Sets how wide the popup box appears.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
         $document->add_control(
@@ -526,6 +557,7 @@ class AdminClass
                         'selectors' => [
                                 '{{WRAPPER}} div.elementor-edit-area' => 'background-color: {{VALUE}}',
                         ],
+                        'description' => esc_html__( 'Background color of the popup box itself.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
         $document->add_control(
@@ -536,6 +568,7 @@ class AdminClass
                         'selectors' => [
                                 '{{WRAPPER}}' => 'background-color: {{VALUE}}',
                         ],
+                        'description' => esc_html__( 'Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -556,6 +589,7 @@ class AdminClass
                         'selectors' => [
                                 '{{WRAPPER}} div.elementor-edit-area' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                         ],
+                        'description' => esc_html__( 'Extra space around the outside of the popup box.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -577,6 +611,7 @@ class AdminClass
                         'selectors' => [
                                 '{{WRAPPER}} div.elementor-edit-area' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                         ],
+                        'description' => esc_html__( 'Space between the popup box\'s edge and its content.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -599,6 +634,7 @@ class AdminClass
                         'label' => esc_html__( 'Popup class', 'gazzit-simple-popup-everywhere' ),
                         'type' => \Elementor\Controls_Manager::TEXT,
                         'default' => $current_class ? $current_class : '',
+                        'description' => esc_html__( 'Add a custom CSS class to target this popup with your own styles.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -612,6 +648,7 @@ class AdminClass
                                 'website' => esc_html__( 'Through website', 'gazzit-simple-popup-everywhere' ),
                         ],
                         'default' => $current_position ? $current_position : 'default',
+                        'description' => esc_html__( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -656,18 +693,20 @@ class AdminClass
                                 '0' => esc_html__( 'No', 'gazzit-simple-popup-everywhere' ),
                         ],
                         'default' => ( '' !== $current_splash_close ) ? (string) absint( $current_splash_close ) : '1',
+                        'description' => esc_html__( 'If "Yes", clicking the dark overlay behind the popup closes it.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
         $document->add_control(
                 'gazzit_simplepopup_delay',
                 [
-                        'label' => esc_html__( 'Popup show delay(seconds)', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ),
                         'type' => \Elementor\Controls_Manager::NUMBER,
                         'min' => 0,
                         'max' => 99,
                         'step' => 1,
                         'default' => ( '' !== $current_delay ) ? absint( $current_delay ) : 0,
+                        'description' => esc_html__( 'Seconds to wait after the page loads before showing the popup. 0 shows it immediately.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -681,6 +720,7 @@ class AdminClass
                                 'icon' => esc_html__( 'Icon', 'gazzit-simple-popup-everywhere' ),
                         ],
                         'default' => $current_close_type ? $current_close_type : 'text',
+                        'description' => esc_html__( 'Choose whether the close button shows text or an icon.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -692,6 +732,7 @@ class AdminClass
                         'placeholder' => esc_html__( 'Close', 'gazzit-simple-popup-everywhere' ),
                         'default' => $current_close_text ? $current_close_text : '',
                         'condition' => [ 'gazzit_simplepopup_close_type' => 'text' ],
+                        'description' => esc_html__( 'Custom text for the close button. Leave empty to use "Close".', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
@@ -708,6 +749,7 @@ class AdminClass
                         'options' => $gazzit_simplepopup_close_icon_options,
                         'default' => $current_close_icon ? $current_close_icon : '',
                         'condition' => [ 'gazzit_simplepopup_close_type' => 'icon' ],
+                        'description' => esc_html__( 'Pick one of the built-in icons for the close button.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
