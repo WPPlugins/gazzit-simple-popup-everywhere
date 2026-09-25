@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review
 11. Close button visual settings in Elementor.
 
 == Changelog ==
+
+= 1.4.1 =
+* Updated the screenshot descriptions in this readme for accuracy.
 
 = 1.4.0 =
 **New: Full close button customization**
