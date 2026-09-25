@@ -27,6 +27,23 @@ $gazzit_simplepopup_close_type = get_post_meta( $gazzit_simplepopup_id, 'setting
 $gazzit_simplepopup_close_type = $gazzit_simplepopup_close_type ? $gazzit_simplepopup_close_type : 'text';
 $gazzit_simplepopup_close_text = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_text', true );
 $gazzit_simplepopup_close_icon = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_icon', true );
+$gazzit_simplepopup_close_text_color = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_text_color', true );
+$gazzit_simplepopup_close_bg_color   = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_bg_color', true );
+$gazzit_simplepopup_close_border_radius = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_border_radius', true );
+$gazzit_simplepopup_close_hover_text_color = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_text_color', true );
+$gazzit_simplepopup_close_hover_bg_color   = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_bg_color', true );
+$gazzit_simplepopup_close_hover_border_radius = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_border_radius', true );
+$gazzit_simplepopup_close_border_type = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_border_type', true );
+$gazzit_simplepopup_close_border_width = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_border_width', true );
+$gazzit_simplepopup_close_border_color = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_border_color', true );
+$gazzit_simplepopup_close_hover_border_type = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_border_type', true );
+$gazzit_simplepopup_close_hover_border_width = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_border_width', true );
+$gazzit_simplepopup_close_hover_border_color = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_hover_border_color', true );
+$gazzit_simplepopup_close_position = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_position', true );
+$gazzit_simplepopup_close_position = ( 'left' === $gazzit_simplepopup_close_position ) ? 'left' : 'right';
+$gazzit_simplepopup_close_offset_v = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_offset_vertical', true );
+$gazzit_simplepopup_close_offset_h = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_offset_horizontal', true );
+$gazzit_simplepopup_close_font_size = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_close_font_size', true );
 
 $gazzit_simplepopup_style_slug  = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_style', true );
 $gazzit_simplepopup_style_class = '';
@@ -59,12 +76,20 @@ if ( gazzit_simplepopupIsElementorActive() && \Elementor\Plugin::$instance->docu
     // only ever styled Elementor's own editing canvas, never the real popup.
     $gazzit_simplepopup_margin  = gazzit_simplepopupDimensionsToCss( $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_margin' ) );
     $gazzit_simplepopup_padding = gazzit_simplepopupDimensionsToCss( $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_padding' ) );
+    $gazzit_simplepopup_border_type   = $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_type' );
+    $gazzit_simplepopup_border_width  = gazzit_simplepopupDimensionsToCss( $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_width' ) );
+    $gazzit_simplepopup_border_color  = $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_color' );
+    $gazzit_simplepopup_border_radius_box = gazzit_simplepopupDimensionsToCss( $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_radius' ) );
 } else {
     $gazzit_simplepopup_background_curtain = '';
     $gazzit_simplepopup_background         = '';
     $gazzit_simplepopup_width              = '';
     $gazzit_simplepopup_margin             = '';
     $gazzit_simplepopup_padding            = '';
+    $gazzit_simplepopup_border_type        = '';
+    $gazzit_simplepopup_border_width       = '';
+    $gazzit_simplepopup_border_color       = '';
+    $gazzit_simplepopup_border_radius_box  = '';
 }
 
 // Width/background/background_curtain/margin/padding here are always the
@@ -86,6 +111,72 @@ if ( ! empty( $gazzit_simplepopup_margin ) ) {
 }
 if ( ! empty( $gazzit_simplepopup_padding ) ) {
     $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { padding: " . esc_attr( $gazzit_simplepopup_padding ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_border_type ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-style: " . esc_attr( $gazzit_simplepopup_border_type ) . "; }";
+    if ( ! empty( $gazzit_simplepopup_border_width ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-width: " . esc_attr( $gazzit_simplepopup_border_width ) . "; }";
+    }
+    if ( ! empty( $gazzit_simplepopup_border_color ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-color: " . esc_attr( $gazzit_simplepopup_border_color ) . "; }";
+    }
+}
+if ( ! empty( $gazzit_simplepopup_border_radius_box ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-radius: " . esc_attr( $gazzit_simplepopup_border_radius_box ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_text_color ) ) {
+    // Sets color on .close itself (not just text) so the icon SVGs, which
+    // use stroke="currentColor", pick up the same color automatically.
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { color: " . esc_attr( $gazzit_simplepopup_close_text_color ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_bg_color ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { background: " . esc_attr( $gazzit_simplepopup_close_bg_color ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_border_radius ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-radius: " . esc_attr( $gazzit_simplepopup_close_border_radius ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_border_type ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-style: " . esc_attr( $gazzit_simplepopup_close_border_type ) . "; }";
+    if ( ! empty( $gazzit_simplepopup_close_border_width ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-width: " . esc_attr( $gazzit_simplepopup_close_border_width ) . "; }";
+    }
+    if ( ! empty( $gazzit_simplepopup_close_border_color ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-color: " . esc_attr( $gazzit_simplepopup_close_border_color ) . "; }";
+    }
+}
+if ( ! empty( $gazzit_simplepopup_close_hover_text_color ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { color: " . esc_attr( $gazzit_simplepopup_close_hover_text_color ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_hover_bg_color ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { background: " . esc_attr( $gazzit_simplepopup_close_hover_bg_color ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_hover_border_radius ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-radius: " . esc_attr( $gazzit_simplepopup_close_hover_border_radius ) . "; }";
+}
+if ( ! empty( $gazzit_simplepopup_close_hover_border_type ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-style: " . esc_attr( $gazzit_simplepopup_close_hover_border_type ) . "; }";
+    if ( ! empty( $gazzit_simplepopup_close_hover_border_width ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-width: " . esc_attr( $gazzit_simplepopup_close_hover_border_width ) . "; }";
+    }
+    if ( ! empty( $gazzit_simplepopup_close_hover_border_color ) ) {
+        $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-color: " . esc_attr( $gazzit_simplepopup_close_hover_border_color ) . "; }";
+    }
+}
+// Position (left/right) + offsets. Resolved server-side directly to the
+// correct CSS property (no CSS-variable trick needed here - that's only
+// used for the Elementor editor's live preview, which can't know server
+// state ahead of a save).
+$gazzit_simplepopup_close_offset_v_css = ( '' !== $gazzit_simplepopup_close_offset_v ) ? absint( $gazzit_simplepopup_close_offset_v ) : 10;
+$gazzit_simplepopup_close_offset_h_css = ( '' !== $gazzit_simplepopup_close_offset_h ) ? absint( $gazzit_simplepopup_close_offset_h ) : 10;
+$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { top: {$gazzit_simplepopup_close_offset_v_css}px; ";
+if ( 'left' === $gazzit_simplepopup_close_position ) {
+    $gazzit_simplepopup_dynamic_css .= "left: {$gazzit_simplepopup_close_offset_h_css}px; right: auto;";
+} else {
+    $gazzit_simplepopup_dynamic_css .= "right: {$gazzit_simplepopup_close_offset_h_css}px; left: auto;";
+}
+$gazzit_simplepopup_dynamic_css .= " }";
+if ( ! empty( $gazzit_simplepopup_close_font_size ) ) {
+    $gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { font-size: " . absint( $gazzit_simplepopup_close_font_size ) . "px; }";
 }
 // Inside the Elementor editor (or its preview mode), the popup shouldn't
 // auto-appear on load via its normal appearDelay timer - it should only

@@ -137,112 +137,6 @@ class PopupWidget extends \Elementor\Widget_Base
         );
 
         $this->end_controls_section();
-
-        $this->start_controls_section(
-            'gazzit_simplepopup_widget_style',
-            [
-                'label' => esc_html__( 'Popup visual settings', 'gazzit-simple-popup-everywhere' ),
-                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-                'condition' => [ 'popup_id!' => '' ],
-            ]
-        );
-
-        $this->add_control(
-            'popup_style_overrides_notice',
-            [
-                'type' => \Elementor\Controls_Manager::RAW_HTML,
-                'raw' => esc_html__( "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay.", 'gazzit-simple-popup-everywhere' ),
-                'content_classes' => 'elementor-descriptor',
-            ]
-        );
-
-        // Unlike splash-close/delay/class above, these five are applied via
-        // Elementor's native 'selectors' mechanism (the same one virtually
-        // every built-in Elementor style control uses) instead of our own
-        // PHP override pipeline. That means the browser updates them
-        // instantly as you drag/type, with no AJAX round-trip to the server -
-        // dragging the width slider used to re-render the whole widget on
-        // every step, which is what was causing the lag. Elementor also
-        // already skips emitting a CSS rule when a field is left empty, which
-        // gives us the same "blank = inherit the popup's own setting" result
-        // for free.
-        $this->add_control(
-            'popup_width',
-            [
-                'label' => esc_html__( 'Popup width', 'gazzit-simple-popup-everywhere' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 300,
-                        'max' => 2000,
-                        'step' => 5,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'width: {{SIZE}}{{UNIT}};',
-                ],
-                'description' => esc_html__( 'Overrides how wide the popup box appears, just for this placement.', 'gazzit-simple-popup-everywhere' ),
-            ]
-        );
-
-        $this->add_control(
-            'popup_background',
-            [
-                'label' => esc_html__( 'Popup background', 'gazzit-simple-popup-everywhere' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '',
-                'selectors' => [
-                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'background-color: {{VALUE}};',
-                ],
-                'description' => esc_html__( 'Overrides the background color of the popup box itself.', 'gazzit-simple-popup-everywhere' ),
-            ]
-        );
-
-        $this->add_control(
-            'popup_background_curtain',
-            [
-                'label' => esc_html__( 'Popup background curtain', 'gazzit-simple-popup-everywhere' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '',
-                'selectors' => [
-                    '{{WRAPPER}} .gazzit_simplepopup .splash' => 'background-color: {{VALUE}};',
-                ],
-                'description' => esc_html__( 'Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain.', 'gazzit-simple-popup-everywhere' ),
-            ]
-        );
-
-        $this->add_control(
-            'popup_margin',
-            [
-                'label' => esc_html__( 'Popup margin', 'gazzit-simple-popup-everywhere' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-                'selectors' => [
-                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'description' => esc_html__( 'Overrides the space around the outside of the popup box.', 'gazzit-simple-popup-everywhere' ),
-            ]
-        );
-
-        $this->add_control(
-            'popup_padding',
-            [
-                'label' => esc_html__( 'Popup padding', 'gazzit-simple-popup-everywhere' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-                'selectors' => [
-                    '{{WRAPPER}} .gazzit_simplepopup .popup' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'description' => esc_html__( 'Overrides the space between the popup box\'s edge and its content.', 'gazzit-simple-popup-everywhere' ),
-            ]
-        );
-
-        $this->end_controls_section();
     }
 
     /**
@@ -279,12 +173,26 @@ class PopupWidget extends \Elementor\Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $popup_id = isset( $settings['popup_id'] ) ? absint( $settings['popup_id'] ) : 0;
+        $is_edit_mode = gazzit_simplepopupIsElementorActive() && \Elementor\Plugin::$instance->editor->is_edit_mode();
 
         if ( ! $popup_id ) {
-            $is_edit_mode = gazzit_simplepopupIsElementorActive() && \Elementor\Plugin::$instance->editor->is_edit_mode();
             if ( $is_edit_mode ) {
                 echo '<div class="elementor-alert elementor-alert-info">' . esc_html__( 'Please select a popup to display.', 'gazzit-simple-popup-everywhere' ) . '</div>';
             }
+            return;
+        }
+
+        // On the real front end, only show this widget's popup when the
+        // current request is actually viewing a single post/page directly -
+        // not when it's rendered as part of a multi-post loop (e.g. this
+        // widget sits inside one specific post's own content, and the blog
+        // listing page loops through several posts to show previews, which
+        // would otherwise fire this widget once per post shown there - the
+        // same issue the [gazzit-simplepopup] shortcode has via
+        // show_popup_shortcode()). Skipped entirely while actively editing
+        // in Elementor so the widget still previews normally no matter what
+        // you're editing.
+        if ( ! $is_edit_mode && ! is_singular() ) {
             return;
         }
 

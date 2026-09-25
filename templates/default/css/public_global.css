@@ -123,21 +123,34 @@
 }
 .gazzit_simplepopup .popup .close{
     position: absolute;
-    right: 5px;
-    top: 5px;
+    right: 10px;
+    top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 10px;
+    box-sizing: border-box;
     cursor: pointer;
-    border: 1px #ccc solid;
-    padding: 0 5px;
-    border-radius: 3px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #000000;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
     z-index: 10;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 .gazzit_simplepopup .popup .close:hover{
-    border-color: #000;
+    background: rgba(0, 0, 0, 0.08);
 }
 .gazzit_simplepopup .popup .close svg{
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 1.1em;
+    height: 1.1em;
 }
 
 

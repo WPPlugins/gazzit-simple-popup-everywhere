@@ -51,11 +51,13 @@ class AdminClass
             return;
         }
 
+        wp_enqueue_style( 'wp-color-picker' );
+
         // plugins_url() already applies dirname() internally to its second
         // argument, so __FILE__ (not dirname(__FILE__)) is what correctly
         // resolves to this file's own "admin/" folder.
         wp_enqueue_style( 'gazzit_simplepopup_admin', plugins_url( 'assets/css/admin.css', __FILE__ ), array(), GAZZIT_POPUP_VERSION );
-        wp_enqueue_script( 'gazzit_simplepopup_admin', plugins_url( 'assets/js/admin.js', __FILE__ ), array(), GAZZIT_POPUP_VERSION, true );
+        wp_enqueue_script( 'gazzit_simplepopup_admin', plugins_url( 'assets/js/admin.js', __FILE__ ), array( 'wp-color-picker' ), GAZZIT_POPUP_VERSION, true );
     }
 
 
@@ -123,6 +125,94 @@ class AdminClass
                 '<span class="gazzit-simplepopup-tooltip" tabindex="0" data-tooltip="%s">?</span>',
                 esc_attr( $text )
         );
+    }
+
+    /**
+     * Sanitize a color value that may be a plain hex color OR an
+     * rgb()/rgba() string. sanitize_hex_color() alone only accepts hex and
+     * silently returns '' for anything else - but Elementor's COLOR control
+     * has an opacity/alpha picker enabled by default, so it commonly hands
+     * back "rgba(0,0,0,0.5)" rather than a hex value. Using only
+     * sanitize_hex_color() here would quietly drop every semi-transparent
+     * color a user picks.
+     *
+     * @param string $value
+     * @return string
+     */
+    private function sanitize_css_color( $value ) {
+        $value = trim( (string) $value );
+        if ( '' === $value ) {
+            return '';
+        }
+        // Standard 3/6-digit hex - the common, already-well-tested case.
+        $hex = sanitize_hex_color( $value );
+        if ( $hex ) {
+            return $hex;
+        }
+        // 4-digit (#rgba) or 8-digit (#rrggbbaa) hex-with-alpha - another
+        // format Elementor's alpha-enabled color picker can output, which
+        // sanitize_hex_color() above doesn't recognize at all (WP core only
+        // accepts plain 3/6-digit hex, no alpha digits).
+        if ( preg_match( '/^#(?:[0-9a-fA-F]{4}|[0-9a-fA-F]{8})$/', $value ) ) {
+            return $value;
+        }
+        if ( preg_match( '/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+)\s*)?\)$/i', $value ) ) {
+            return $value;
+        }
+        return '';
+    }
+
+    /**
+     * Resolve an Elementor Global Color reference to its actual color
+     * value. When a COLOR control is set to one of the site's Global
+     * Colors (the little globe icon in the color picker) instead of a
+     * literal color, Elementor doesn't store a value under the control's
+     * own key at all - it stores a reference like
+     * "globals/colors?id=secondary" under a separate '__globals__' key,
+     * and the literal color lives in the active Kit's global color
+     * palette. This looks that up so we can still mirror an actual usable
+     * color value into our own (non-Elementor-aware) post meta.
+     *
+     * @param string $globals_ref e.g. "globals/colors?id=secondary"
+     * @return string The resolved color, or '' if it couldn't be resolved.
+     */
+    private function resolve_elementor_global_color( $globals_ref ) {
+        if ( ! is_string( $globals_ref ) || '' === $globals_ref || ! gazzit_simplepopupIsElementorActive() ) {
+            return '';
+        }
+
+        $query = wp_parse_url( $globals_ref, PHP_URL_QUERY );
+        if ( ! $query ) {
+            return '';
+        }
+        parse_str( $query, $params );
+        $id = isset( $params['id'] ) ? $params['id'] : '';
+        if ( '' === $id ) {
+            return '';
+        }
+
+        if ( ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->kits_manager ) ) {
+            return '';
+        }
+
+        $kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
+        if ( ! $kit ) {
+            return '';
+        }
+
+        foreach ( array( 'system_colors', 'custom_colors' ) as $group ) {
+            $colors = $kit->get_settings( $group );
+            if ( ! is_array( $colors ) ) {
+                continue;
+            }
+            foreach ( $colors as $color_item ) {
+                if ( isset( $color_item['_id'], $color_item['color'] ) && $color_item['_id'] === $id ) {
+                    return $color_item['color'];
+                }
+            }
+        }
+
+        return '';
     }
 
     function settings_post_class_meta_box($post)
@@ -289,6 +379,39 @@ class AdminClass
                 </select>
             </div>
 
+            <div class="gazzit-simplepopup-field">
+                <label for="settings-gazzit-simplepopup-close-text-color">
+                    <?php esc_html_e( 'Close button text color', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Applies to the close button label, and to the icon if "Icon" is selected above.', 'gazzit-simple-popup-everywhere' ) ); ?>
+                </label>
+                <?php $close_text_color = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_text_color', true ); ?>
+                <input type="text" class="gazzit-simplepopup-color-field" name="settings-gazzit-simplepopup-close-text-color" id="settings-gazzit-simplepopup-close-text-color"
+                       value="<?php echo esc_attr( $close_text_color ); ?>" data-default-color="#000000"/>
+                <p class="description"><?php esc_html_e( 'Default: black.', 'gazzit-simple-popup-everywhere' ); ?></p>
+            </div>
+
+            <div class="gazzit-simplepopup-field">
+                <label for="settings-gazzit-simplepopup-close-bg-color">
+                    <?php esc_html_e( 'Close button background color', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Background of the close button. Applies whether the close button shows text or an icon.', 'gazzit-simple-popup-everywhere' ) ); ?>
+                </label>
+                <?php $close_bg_color = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_bg_color', true ); ?>
+                <input type="text" class="gazzit-simplepopup-color-field" name="settings-gazzit-simplepopup-close-bg-color" id="settings-gazzit-simplepopup-close-bg-color"
+                       value="<?php echo esc_attr( $close_bg_color ); ?>" data-default-color=""/>
+                <p class="description"><?php esc_html_e( 'Default: transparent.', 'gazzit-simple-popup-everywhere' ); ?></p>
+            </div>
+
+            <div class="gazzit-simplepopup-field">
+                <label for="settings-gazzit-simplepopup-close-border-radius">
+                    <?php esc_html_e( 'Close button border radius', 'gazzit-simple-popup-everywhere' ); ?>
+                    <?php $this->tooltip( __( 'Corner rounding of the close button, in pixels. Applies whether it shows text or an icon.', 'gazzit-simple-popup-everywhere' ) ); ?>
+                </label>
+                <?php $close_border_radius = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_close_border_radius', true ); ?>
+                <input type="number" min="0" max="50" step="1" name="settings-gazzit-simplepopup-close-border-radius" id="settings-gazzit-simplepopup-close-border-radius"
+                       value="<?php echo esc_attr( $close_border_radius ); ?>" placeholder="5"/>
+                <p class="description"><?php esc_html_e( 'Default: 5px.', 'gazzit-simple-popup-everywhere' ); ?></p>
+            </div>
+
         </div>
     <?php }
 
@@ -304,18 +427,108 @@ class AdminClass
             return;
         }
 
-        $page_settings_manager = \Elementor\Core\Settings\Manager::get_settings_managers( 'page' );
-        $page_settings_model   = $page_settings_manager->get_model( $post_id );
+        // Read directly from the raw post meta rather than through
+        // \Elementor\Core\Settings\Manager's page-settings model. That
+        // model can be instantiated earlier in the same request (e.g.
+        // while register_document_controls() reads current values for
+        // control defaults) and caches whatever it read at that point -
+        // if this save hook then asks the SAME cached model instance for
+        // settings, it can hand back that stale pre-save snapshot even
+        // though the real save to the database has already finished.
+        // Reading the meta key directly sidesteps that entirely.
+        $page_settings = get_post_meta( $post_id, '_elementor_page_settings', true );
+        if ( ! is_array( $page_settings ) ) {
+            $page_settings = array();
+        }
 
-        $position     = $page_settings_model->get_settings( 'gazzit_simplepopup_position' );
-        $show_frequency = $page_settings_model->get_settings( 'gazzit_simplepopup_show_frequency' );
-        $show_once_duration = $page_settings_model->get_settings( 'gazzit_simplepopup_show_once_duration' );
-        $splash_close = $page_settings_model->get_settings( 'gazzit_simplepopup_splash_close' );
-        $delay        = $page_settings_model->get_settings( 'gazzit_simplepopup_delay' );
-        $class        = $page_settings_model->get_settings( 'gazzit_simplepopup_class' );
-        $close_type   = $page_settings_model->get_settings( 'gazzit_simplepopup_close_type' );
-        $close_text   = $page_settings_model->get_settings( 'gazzit_simplepopup_close_text' );
-        $close_icon   = $page_settings_model->get_settings( 'gazzit_simplepopup_close_icon' );
+        $position           = array_key_exists( 'gazzit_simplepopup_position', $page_settings ) ? $page_settings['gazzit_simplepopup_position'] : null;
+        $show_frequency     = array_key_exists( 'gazzit_simplepopup_show_frequency', $page_settings ) ? $page_settings['gazzit_simplepopup_show_frequency'] : null;
+        $show_once_duration = array_key_exists( 'gazzit_simplepopup_show_once_duration', $page_settings ) ? $page_settings['gazzit_simplepopup_show_once_duration'] : null;
+        $splash_close       = array_key_exists( 'gazzit_simplepopup_splash_close', $page_settings ) ? $page_settings['gazzit_simplepopup_splash_close'] : null;
+        $delay              = array_key_exists( 'gazzit_simplepopup_delay', $page_settings ) ? $page_settings['gazzit_simplepopup_delay'] : null;
+        $class              = array_key_exists( 'gazzit_simplepopup_class', $page_settings ) ? $page_settings['gazzit_simplepopup_class'] : null;
+        $close_type         = array_key_exists( 'gazzit_simplepopup_close_type', $page_settings ) ? $page_settings['gazzit_simplepopup_close_type'] : null;
+        $close_text         = array_key_exists( 'gazzit_simplepopup_close_text', $page_settings ) ? $page_settings['gazzit_simplepopup_close_text'] : null;
+        $close_icon         = array_key_exists( 'gazzit_simplepopup_close_icon', $page_settings ) ? $page_settings['gazzit_simplepopup_close_icon'] : null;
+        $close_border_radius_raw = array_key_exists( 'gazzit_simplepopup_close_border_radius', $page_settings ) ? $page_settings['gazzit_simplepopup_close_border_radius'] : null;
+        $close_hover_border_radius_raw = array_key_exists( 'gazzit_simplepopup_close_hover_border_radius', $page_settings ) ? $page_settings['gazzit_simplepopup_close_hover_border_radius'] : null;
+        $close_border_type = array_key_exists( 'gazzit_simplepopup_close_border_type', $page_settings ) ? $page_settings['gazzit_simplepopup_close_border_type'] : null;
+        $close_border_width_raw = array_key_exists( 'gazzit_simplepopup_close_border_width', $page_settings ) ? $page_settings['gazzit_simplepopup_close_border_width'] : null;
+        $close_hover_border_type = array_key_exists( 'gazzit_simplepopup_close_hover_border_type', $page_settings ) ? $page_settings['gazzit_simplepopup_close_hover_border_type'] : null;
+        $close_hover_border_width_raw = array_key_exists( 'gazzit_simplepopup_close_hover_border_width', $page_settings ) ? $page_settings['gazzit_simplepopup_close_hover_border_width'] : null;
+        $close_position     = array_key_exists( 'gazzit_simplepopup_close_position', $page_settings ) ? $page_settings['gazzit_simplepopup_close_position'] : null;
+        $close_offset_v_raw = array_key_exists( 'gazzit_simplepopup_close_offset_vertical', $page_settings ) ? $page_settings['gazzit_simplepopup_close_offset_vertical'] : null;
+        $close_offset_h_raw = array_key_exists( 'gazzit_simplepopup_close_offset_horizontal', $page_settings ) ? $page_settings['gazzit_simplepopup_close_offset_horizontal'] : null;
+        $close_font_size_raw = array_key_exists( 'gazzit_simplepopup_close_font_size', $page_settings ) ? $page_settings['gazzit_simplepopup_close_font_size'] : null;
+
+        // A COLOR control set to one of the site's Global Colors (the globe
+        // icon in the picker) doesn't get a literal value under its own key
+        // at all - Elementor stores a reference like
+        // "globals/colors?id=secondary" under a separate '__globals__' key
+        // instead. Prefer a literal value if present; otherwise resolve the
+        // Global Color reference via the active Kit; otherwise leave it
+        // null (untouched), same as any other field with nothing to sync.
+        $gazzit_simplepopup_globals = isset( $page_settings['__globals__'] ) && is_array( $page_settings['__globals__'] ) ? $page_settings['__globals__'] : array();
+
+        $close_text_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_text_color', $page_settings ) ) {
+            $close_text_color = $page_settings['gazzit_simplepopup_close_text_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_text_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_text_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_text_color = $gazzit_simplepopup_resolved;
+            }
+        }
+
+        $close_bg_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_bg_color', $page_settings ) ) {
+            $close_bg_color = $page_settings['gazzit_simplepopup_close_bg_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_bg_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_bg_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_bg_color = $gazzit_simplepopup_resolved;
+            }
+        }
+
+        $close_hover_text_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_hover_text_color', $page_settings ) ) {
+            $close_hover_text_color = $page_settings['gazzit_simplepopup_close_hover_text_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_text_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_text_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_hover_text_color = $gazzit_simplepopup_resolved;
+            }
+        }
+
+        $close_hover_bg_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_hover_bg_color', $page_settings ) ) {
+            $close_hover_bg_color = $page_settings['gazzit_simplepopup_close_hover_bg_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_bg_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_bg_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_hover_bg_color = $gazzit_simplepopup_resolved;
+            }
+        }
+
+        $close_border_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_border_color', $page_settings ) ) {
+            $close_border_color = $page_settings['gazzit_simplepopup_close_border_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_border_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_border_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_border_color = $gazzit_simplepopup_resolved;
+            }
+        }
+
+        $close_hover_border_color = null;
+        if ( array_key_exists( 'gazzit_simplepopup_close_hover_border_color', $page_settings ) ) {
+            $close_hover_border_color = $page_settings['gazzit_simplepopup_close_hover_border_color'];
+        } elseif ( ! empty( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_border_color'] ) ) {
+            $gazzit_simplepopup_resolved = $this->resolve_elementor_global_color( $gazzit_simplepopup_globals['gazzit_simplepopup_close_hover_border_color'] );
+            if ( '' !== $gazzit_simplepopup_resolved ) {
+                $close_hover_border_color = $gazzit_simplepopup_resolved;
+            }
+        }
 
         // Mirror the Elementor panel values into the same post meta keys used
         // by the classic metabox and read by popup_tpl.php, so both editors
@@ -346,6 +559,57 @@ class AdminClass
         }
         if ( null !== $close_icon && ( '' === $close_icon || array_key_exists( $close_icon, gazzit_simplepopupGetCloseIcons() ) ) ) {
             $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_icon', sanitize_key( $close_icon ) );
+        }
+        if ( null !== $close_text_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_text_color', $this->sanitize_css_color( $close_text_color ) );
+        }
+        if ( null !== $close_bg_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_bg_color', $this->sanitize_css_color( $close_bg_color ) );
+        }
+        if ( null !== $close_hover_text_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_text_color', $this->sanitize_css_color( $close_hover_text_color ) );
+        }
+        if ( null !== $close_hover_bg_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_bg_color', $this->sanitize_css_color( $close_hover_bg_color ) );
+        }
+        if ( null !== $close_border_radius_raw ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_border_radius', gazzit_simplepopupDimensionsToCss( $close_border_radius_raw ) );
+        }
+        if ( null !== $close_hover_border_radius_raw ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_border_radius', gazzit_simplepopupDimensionsToCss( $close_hover_border_radius_raw ) );
+        }
+        if ( null !== $close_border_type && in_array( $close_border_type, array( '', 'solid', 'double', 'dotted', 'dashed', 'groove' ), true ) ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_border_type', sanitize_key( $close_border_type ) );
+        }
+        if ( null !== $close_border_width_raw ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_border_width', gazzit_simplepopupDimensionsToCss( $close_border_width_raw ) );
+        }
+        if ( null !== $close_border_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_border_color', $this->sanitize_css_color( $close_border_color ) );
+        }
+        if ( null !== $close_hover_border_type && in_array( $close_hover_border_type, array( '', 'solid', 'double', 'dotted', 'dashed', 'groove' ), true ) ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_border_type', sanitize_key( $close_hover_border_type ) );
+        }
+        if ( null !== $close_hover_border_width_raw ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_border_width', gazzit_simplepopupDimensionsToCss( $close_hover_border_width_raw ) );
+        }
+        if ( null !== $close_hover_border_color ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_hover_border_color', $this->sanitize_css_color( $close_hover_border_color ) );
+        }
+        if ( null !== $close_position && in_array( $close_position, array( 'left', 'right' ), true ) ) {
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_position', sanitize_key( $close_position ) );
+        }
+        if ( null !== $close_offset_v_raw ) {
+            $gazzit_simplepopup_offset_v = ( is_array( $close_offset_v_raw ) && isset( $close_offset_v_raw['size'] ) && '' !== $close_offset_v_raw['size'] ) ? absint( $close_offset_v_raw['size'] ) : '';
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_offset_vertical', $gazzit_simplepopup_offset_v );
+        }
+        if ( null !== $close_offset_h_raw ) {
+            $gazzit_simplepopup_offset_h = ( is_array( $close_offset_h_raw ) && isset( $close_offset_h_raw['size'] ) && '' !== $close_offset_h_raw['size'] ) ? absint( $close_offset_h_raw['size'] ) : '';
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_offset_horizontal', $gazzit_simplepopup_offset_h );
+        }
+        if ( null !== $close_font_size_raw ) {
+            $gazzit_simplepopup_font_size = ( is_array( $close_font_size_raw ) && isset( $close_font_size_raw['size'] ) && '' !== $close_font_size_raw['size'] ) ? absint( $close_font_size_raw['size'] ) : '';
+            $this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_font_size', $gazzit_simplepopup_font_size );
         }
     }
 
@@ -397,6 +661,19 @@ class AdminClass
         if ( '' !== $close_icon && ! array_key_exists( $close_icon, gazzit_simplepopupGetCloseIcons() ) ) {
             $close_icon = '';
         }
+        $close_text_color = $this->sanitize_css_color(wp_unslash(isset($_POST['settings-gazzit-simplepopup-close-text-color']) ? $_POST['settings-gazzit-simplepopup-close-text-color'] : ''));
+        $close_text_color = $close_text_color ? $close_text_color : '';
+        $close_bg_color = $this->sanitize_css_color(wp_unslash(isset($_POST['settings-gazzit-simplepopup-close-bg-color']) ? $_POST['settings-gazzit-simplepopup-close-bg-color'] : ''));
+        $close_bg_color = $close_bg_color ? $close_bg_color : '';
+        $close_border_radius_number = wp_unslash( isset( $_POST['settings-gazzit-simplepopup-close-border-radius'] ) ? $_POST['settings-gazzit-simplepopup-close-border-radius'] : '' );
+        $close_border_radius_number = ( '' !== $close_border_radius_number && is_numeric( $close_border_radius_number ) ) ? min( 50, max( 0, absint( $close_border_radius_number ) ) ) : '';
+        // Stored as a CSS shorthand string (e.g. "5px 5px 5px 5px"), same
+        // format Elementor's own 4-corner DIMENSIONS control produces, so
+        // popup_tpl.php only ever has one shape to deal with regardless of
+        // which editor last saved it.
+        $close_border_radius = ( '' !== $close_border_radius_number )
+                ? "{$close_border_radius_number}px {$close_border_radius_number}px {$close_border_radius_number}px {$close_border_radius_number}px"
+                : '';
 
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_style', $style);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_position', $position);
@@ -408,6 +685,52 @@ class AdminClass
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_type', $close_type);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_text', $close_text);
         $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_icon', $close_icon);
+        $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_text_color', $close_text_color);
+        $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_bg_color', $close_bg_color);
+        $this->saveMetaFromPost($post_id, 'settings_gazzit_simplepopup_close_border_radius', $close_border_radius);
+
+        // Also mirror these values directly into Elementor's OWN settings
+        // storage (_elementor_page_settings), not just our own meta keys.
+        // Without this, a popup that was only ever configured via this
+        // classic metabox would show blank fields the first time someone
+        // opens it in Elementor - our document controls no longer read
+        // post meta for their 'default' (that dynamic-default approach is
+        // exactly what caused values to silently fail to save on a second
+        // in-session edit - see register_document_controls()), so without
+        // an explicit entry here, Elementor has genuinely nothing to show.
+        // Writing it directly here keeps both editors showing the same
+        // values from the very first time either one is opened.
+        if ( gazzit_simplepopupIsElementorActive() ) {
+            $elementor_page_settings = get_post_meta( $post_id, '_elementor_page_settings', true );
+            if ( ! is_array( $elementor_page_settings ) ) {
+                $elementor_page_settings = array();
+            }
+
+            $elementor_page_settings['gazzit_simplepopup_position']           = $position;
+            $elementor_page_settings['gazzit_simplepopup_show_frequency']     = $show_frequency;
+            $elementor_page_settings['gazzit_simplepopup_show_once_duration'] = $show_once_duration;
+            $elementor_page_settings['gazzit_simplepopup_splash_close']       = (string) $splash_close;
+            $elementor_page_settings['gazzit_simplepopup_delay']              = $delay;
+            $elementor_page_settings['gazzit_simplepopup_class']              = $class;
+            $elementor_page_settings['gazzit_simplepopup_close_type']         = $close_type;
+            $elementor_page_settings['gazzit_simplepopup_close_text']         = $close_text;
+            $elementor_page_settings['gazzit_simplepopup_close_icon']         = $close_icon;
+            $elementor_page_settings['gazzit_simplepopup_close_text_color']   = $close_text_color;
+            $elementor_page_settings['gazzit_simplepopup_close_bg_color']     = $close_bg_color;
+            // Elementor's DIMENSIONS control expects an array shape (one
+            // value per corner) rather than the single shorthand string our
+            // own meta uses - apply the same number to all four corners.
+            $elementor_page_settings['gazzit_simplepopup_close_border_radius'] = ( '' !== $close_border_radius_number ) ? array(
+                    'unit' => 'px',
+                    'top' => $close_border_radius_number,
+                    'right' => $close_border_radius_number,
+                    'bottom' => $close_border_radius_number,
+                    'left' => $close_border_radius_number,
+                    'isLinked' => true,
+            ) : '';
+
+            update_post_meta( $post_id, '_elementor_page_settings', $elementor_page_settings );
+        }
     }
 
     function saveMetaFromPost($post_id, $meta_key, $post_value) {
@@ -514,6 +837,193 @@ class AdminClass
         }
 
         $document->start_controls_section(
+                'gazzit_simplepopup_general_settings',
+                [
+                        'label' => esc_html__( 'Popup settings', 'gazzit-simple-popup-everywhere' ),
+                        'tab' => \Elementor\Controls_Manager::TAB_SETTINGS,
+                ]
+        );
+
+        // Behavior settings shared with the classic (Gutenberg) metabox.
+        //
+        // IMPORTANT: these defaults are intentionally FIXED, not read from
+        // post meta. Elementor's editor caches "what counts as the default"
+        // in the browser once, when the panel first loads, and on every
+        // save it omits sending a value that matches that cached default
+        // (an optimization - no need to explicitly store what's already
+        // the default). If the default were computed from post meta (as it
+        // used to be here), it would shift on every save - so a value that
+        // legitimately differed from last session's default could exactly
+        // match THIS session's (now-different) default and silently never
+        // get sent to the server at all, even though the user explicitly
+        // picked it. Concretely: set to "once", save (fine, since it
+        // differs from the original default) -> our sync hook writes
+        // "once" into post meta -> without reloading, set back to
+        // "always" -> but by now the *server* computes default="once"
+        // (from that very meta write), while the *browser* is still using
+        // its original page-load default="always" - so "always" LOOKS
+        // like "back to default" to the browser and never gets sent,
+        // leaving the stale "once" in place. A fixed default never moves,
+        // so client and server always agree on the same baseline for the
+        // whole session and no legitimately-picked value is ever mistaken
+        // for "unchanged from default".
+        //
+        // The classic metabox's save handler mirrors these values directly
+        // into _elementor_page_settings (see settings_save_post_class_meta()),
+        // so a popup configured there shows correctly here too, on first
+        // open - without needing to lean on the control's own 'default' for
+        // that, which is what caused the original bug.
+        $document->add_control(
+                'gazzit_simplepopup_class',
+                [
+                        'label' => esc_html__( 'Popup class', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::TEXT,
+                        'default' => '',
+                        'description' => esc_html__( 'Add a custom CSS class to target this popup with your own styles.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_position',
+                [
+                        'label' => esc_html__( 'Popup position', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                        'options' => [
+                                'default' => esc_html__( 'Default', 'gazzit-simple-popup-everywhere' ),
+                                'website' => esc_html__( 'Through website', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'description' => esc_html__( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_show_frequency',
+                [
+                        'label' => esc_html__( 'Show popup', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                    // 'once' listed first so it shows as the visually-selected
+                    // option when untouched (default stays '' - see the note
+                    // above).
+                        'options' => [
+                                'once'   => esc_html__( 'Once per visitor', 'gazzit-simple-popup-everywhere' ),
+                                'always' => esc_html__( 'Every time (on every page load)', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'description' => esc_html__( "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it.", 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_show_once_duration',
+                [
+                        'label' => esc_html__( 'Remember for', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                    // 'month' listed first for the same reason as above.
+                        'options' => [
+                                'month'   => esc_html__( 'A month', 'gazzit-simple-popup-everywhere' ),
+                                'day'     => esc_html__( 'A day', 'gazzit-simple-popup-everywhere' ),
+                                'week'    => esc_html__( 'A week', 'gazzit-simple-popup-everywhere' ),
+                                'year'    => esc_html__( 'A year', 'gazzit-simple-popup-everywhere' ),
+                                'forever' => esc_html__( 'Forever', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'condition' => [ 'gazzit_simplepopup_show_frequency' => 'once' ],
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_splash_close',
+                [
+                        'label' => esc_html__( 'Popup splash close', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                        'options' => [
+                                '1' => esc_html__( 'Yes', 'gazzit-simple-popup-everywhere' ),
+                                '0' => esc_html__( 'No', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'description' => esc_html__( 'If "Yes", clicking the dark overlay behind the popup closes it.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_delay',
+                [
+                        'label' => esc_html__( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::NUMBER,
+                        'min' => 0,
+                        'max' => 99,
+                        'step' => 1,
+                    // NUMBER controls have no options list to reorder (unlike
+                    // the SELECT fields above), so this is a real default value,
+                    // not a safe sentinel. Setting delay to exactly 3 twice in a
+                    // row without reloading the editor could theoretically hit
+                    // the same "matches default, Elementor won't resend it"
+                    // omission bug described above - narrow and unlikely, but
+                    // real. Flag if this is ever hit in practice.
+                        'default' => 3,
+                        'description' => esc_html__( 'Seconds to wait after the page loads before showing the popup. 0 shows it immediately.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_type',
+                [
+                        'label' => esc_html__( 'Close button', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                    // 'icon' listed first for the same reason as show_frequency above.
+                        'options' => [
+                                'icon' => esc_html__( 'Icon', 'gazzit-simple-popup-everywhere' ),
+                                'text' => esc_html__( 'Text', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'description' => esc_html__( 'Choose whether the close button shows text or an icon.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_text',
+                [
+                        'label' => esc_html__( 'Close button text', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::TEXT,
+                        'placeholder' => esc_html__( 'Close', 'gazzit-simple-popup-everywhere' ),
+                        'default' => '',
+                        'condition' => [ 'gazzit_simplepopup_close_type' => 'text' ],
+                        'description' => esc_html__( 'Custom text for the close button. Leave empty to use "Close".', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        // Build the icon options with 'circle-x' (X in circle) moved to the
+        // front, so it's the visually-selected option by default - same
+        // first-option trick as the other SELECT fields above.
+        $gazzit_simplepopup_close_icon_options = [];
+        $gazzit_simplepopup_all_close_icons = gazzit_simplepopupGetCloseIcons();
+        if ( isset( $gazzit_simplepopup_all_close_icons['circle-x'] ) ) {
+            $gazzit_simplepopup_close_icon_options['circle-x'] = $gazzit_simplepopup_all_close_icons['circle-x']['label'];
+        }
+        foreach ( $gazzit_simplepopup_all_close_icons as $gazzit_simplepopup_icon_slug => $gazzit_simplepopup_icon ) {
+            if ( 'circle-x' === $gazzit_simplepopup_icon_slug ) {
+                continue;
+            }
+            $gazzit_simplepopup_close_icon_options[ $gazzit_simplepopup_icon_slug ] = $gazzit_simplepopup_icon['label'];
+        }
+
+        $document->add_control(
+                'gazzit_simplepopup_close_icon',
+                [
+                        'label' => esc_html__( 'Close button icon', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                        'options' => $gazzit_simplepopup_close_icon_options,
+                        'default' => '',
+                        'condition' => [ 'gazzit_simplepopup_close_type' => 'icon' ],
+                        'description' => esc_html__( 'Pick one of the built-in icons for the close button.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->end_controls_section();
+
+        // Visual settings (width/background/margin/padding) below.
+        $document->start_controls_section(
                 'gazzit_simplepopup_settings',
                 [
                         'label' => esc_html__( 'Popup settings', 'gazzit-simple-popup-everywhere' ),
@@ -615,143 +1125,332 @@ class AdminClass
                 ]
         );
 
-        // Behavior settings shared with the classic (Gutenberg) metabox.
-        // Reading the current post meta as the control's default keeps
-        // whatever was last set in the other editor visible here too.
-        $current_position       = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_position', true );
-        $current_show_frequency = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_show_frequency', true );
-        $current_show_once_duration = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_show_once_duration', true );
-        $current_splash_close = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_splash_close', true );
-        $current_delay        = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_delay', true );
-        $current_class        = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_class', true );
-        $current_close_type   = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_close_type', true );
-        $current_close_text   = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_close_text', true );
-        $current_close_icon   = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_close_icon', true );
-
         $document->add_control(
-                'gazzit_simplepopup_class',
+                'gazzit_simplepopup_border_type',
                 [
-                        'label' => esc_html__( 'Popup class', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::TEXT,
-                        'default' => $current_class ? $current_class : '',
-                        'description' => esc_html__( 'Add a custom CSS class to target this popup with your own styles.', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Type', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SELECT,
+                    // 'none' is a real, distinct option value (not the empty
+                    // string) so explicitly choosing it is never mistaken for
+                    // "field untouched" - see the note on the behavior controls
+                    // above about why a value matching the control's own fixed
+                    // default can silently fail to save.
+                        'options' => [
+                                'none'   => esc_html__( 'None', 'gazzit-simple-popup-everywhere' ),
+                                'solid'  => esc_html__( 'Solid', 'gazzit-simple-popup-everywhere' ),
+                                'double' => esc_html__( 'Double', 'gazzit-simple-popup-everywhere' ),
+                                'dotted' => esc_html__( 'Dotted', 'gazzit-simple-popup-everywhere' ),
+                                'dashed' => esc_html__( 'Dashed', 'gazzit-simple-popup-everywhere' ),
+                                'groove' => esc_html__( 'Groove', 'gazzit-simple-popup-everywhere' ),
+                        ],
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} div.elementor-edit-area' => 'border-style: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Border style around the popup box. Leave unset to keep the plugin\'s own default border.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
         $document->add_control(
-                'gazzit_simplepopup_position',
+                'gazzit_simplepopup_border_width',
                 [
-                        'label' => esc_html__( 'Popup position', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Width', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', 'em', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} div.elementor-edit-area' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                        'condition' => [ 'gazzit_simplepopup_border_type' => [ 'solid', 'double', 'dotted', 'dashed', 'groove' ] ],
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_border_color',
+                [
+                        'label' => esc_html__( 'Border Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} div.elementor-edit-area' => 'border-color: {{VALUE}};',
+                        ],
+                        'condition' => [ 'gazzit_simplepopup_border_type' => [ 'solid', 'double', 'dotted', 'dashed', 'groove' ] ],
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_border_radius',
+                [
+                        'label' => esc_html__( 'Border Radius', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} div.elementor-edit-area' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Corner rounding of the popup box itself.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->end_controls_section();
+
+        // Close button appearance (position, offset, colors, border radius
+        // for Normal and Hover) lives under the Style tab - it's presentation,
+        // not content/behavior, so it belongs alongside the other visual
+        // controls rather than in the General section above.
+        $document->start_controls_section(
+                'gazzit_simplepopup_close_button_style',
+                [
+                        'label' => esc_html__( 'Close button style', 'gazzit-simple-popup-everywhere' ),
+                        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_position',
+                [
+                        'label' => esc_html__( 'Close button position', 'gazzit-simple-popup-everywhere' ),
                         'type' => \Elementor\Controls_Manager::SELECT,
                         'options' => [
-                                'default' => esc_html__( 'Default', 'gazzit-simple-popup-everywhere' ),
-                                'website' => esc_html__( 'Through website', 'gazzit-simple-popup-everywhere' ),
+                                'right' => esc_html__( 'Right', 'gazzit-simple-popup-everywhere' ),
+                                'left'  => esc_html__( 'Left', 'gazzit-simple-popup-everywhere' ),
                         ],
-                        'default' => $current_position ? $current_position : 'default',
-                        'description' => esc_html__( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ),
+                        'default' => '',
+                        'description' => esc_html__( 'Which side of the popup the close button sits on. Default: right.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
         $document->add_control(
-                'gazzit_simplepopup_show_frequency',
+                'gazzit_simplepopup_close_offset_vertical',
                 [
-                        'label' => esc_html__( 'Show popup', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Vertical offset', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => [ 'px' ],
+                        'range' => [ 'px' => [ 'min' => 0, 'max' => 100, 'step' => 1 ] ],
+                        'default' => [ 'unit' => 'px', 'size' => 10 ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'top: {{SIZE}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Distance from the top edge. Default: 10px.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_offset_horizontal',
+                [
+                        'label' => esc_html__( 'Horizontal offset', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => [ 'px' ],
+                        'range' => [ 'px' => [ 'min' => 0, 'max' => 100, 'step' => 1 ] ],
+                        'default' => [ 'unit' => 'px', 'size' => 10 ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => '--gsp-close-h: {{SIZE}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Distance from the left/right edge (whichever side is chosen above). Default: 10px.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_font_size',
+                [
+                        'label' => esc_html__( 'Font size', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::SLIDER,
+                        'size_units' => [ 'px' ],
+                        'range' => [ 'px' => [ 'min' => 8, 'max' => 40, 'step' => 1 ] ],
+                        'default' => [ 'unit' => 'px', 'size' => 13 ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'font-size: {{SIZE}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Size of the close button text. Default: 13px.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->start_controls_tabs( 'gazzit_simplepopup_close_style_tabs' );
+
+        $document->start_controls_tab(
+                'gazzit_simplepopup_close_style_normal',
+                [ 'label' => esc_html__( 'Normal', 'gazzit-simple-popup-everywhere' ) ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_text_color',
+                [
+                        'label' => esc_html__( 'Text Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'color: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Applies to the label, and to the icon if "Icon" is selected in Popup settings. Default: black.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_bg_color',
+                [
+                        'label' => esc_html__( 'Background Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'background-color: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Default: transparent.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_border_type',
+                [
+                        'label' => esc_html__( 'Border Type', 'gazzit-simple-popup-everywhere' ),
                         'type' => \Elementor\Controls_Manager::SELECT,
                         'options' => [
-                                'always' => esc_html__( 'Every time (on every page load)', 'gazzit-simple-popup-everywhere' ),
-                                'once'   => esc_html__( 'Once per visitor', 'gazzit-simple-popup-everywhere' ),
+                                ''       => esc_html__( 'None', 'gazzit-simple-popup-everywhere' ),
+                                'solid'  => esc_html__( 'Solid', 'gazzit-simple-popup-everywhere' ),
+                                'double' => esc_html__( 'Double', 'gazzit-simple-popup-everywhere' ),
+                                'dotted' => esc_html__( 'Dotted', 'gazzit-simple-popup-everywhere' ),
+                                'dashed' => esc_html__( 'Dashed', 'gazzit-simple-popup-everywhere' ),
+                                'groove' => esc_html__( 'Groove', 'gazzit-simple-popup-everywhere' ),
                         ],
-                        'default' => $current_show_frequency ? $current_show_frequency : 'always',
-                        'description' => esc_html__( "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it.", 'gazzit-simple-popup-everywhere' ),
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'border-style: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Default: none.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
         $document->add_control(
-                'gazzit_simplepopup_show_once_duration',
+                'gazzit_simplepopup_close_border_width',
                 [
-                        'label' => esc_html__( 'Remember for', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Width', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', 'em', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                        'condition' => [ 'gazzit_simplepopup_close_border_type!' => '' ],
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_border_color',
+                [
+                        'label' => esc_html__( 'Border Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'border-color: {{VALUE}};',
+                        ],
+                        'condition' => [ 'gazzit_simplepopup_close_border_type!' => '' ],
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_border_radius',
+                [
+                        'label' => esc_html__( 'Border Radius', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Default: 5px on every corner.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->end_controls_tab();
+
+        $document->start_controls_tab(
+                'gazzit_simplepopup_close_style_hover',
+                [ 'label' => esc_html__( 'Hover', 'gazzit-simple-popup-everywhere' ) ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_hover_text_color',
+                [
+                        'label' => esc_html__( 'Text Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'color: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Leave empty to keep the Normal-state color on hover.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_hover_bg_color',
+                [
+                        'label' => esc_html__( 'Background Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'background-color: {{VALUE}};',
+                        ],
+                        'description' => esc_html__( 'Leave empty to keep the Normal-state background on hover.', 'gazzit-simple-popup-everywhere' ),
+                ]
+        );
+
+        $document->add_control(
+                'gazzit_simplepopup_close_hover_border_type',
+                [
+                        'label' => esc_html__( 'Border Type', 'gazzit-simple-popup-everywhere' ),
                         'type' => \Elementor\Controls_Manager::SELECT,
                         'options' => [
-                                'day'     => esc_html__( 'A day', 'gazzit-simple-popup-everywhere' ),
-                                'week'    => esc_html__( 'A week', 'gazzit-simple-popup-everywhere' ),
-                                'month'   => esc_html__( 'A month', 'gazzit-simple-popup-everywhere' ),
-                                'year'    => esc_html__( 'A year', 'gazzit-simple-popup-everywhere' ),
-                                'forever' => esc_html__( 'Forever', 'gazzit-simple-popup-everywhere' ),
+                                ''       => esc_html__( 'None', 'gazzit-simple-popup-everywhere' ),
+                                'solid'  => esc_html__( 'Solid', 'gazzit-simple-popup-everywhere' ),
+                                'double' => esc_html__( 'Double', 'gazzit-simple-popup-everywhere' ),
+                                'dotted' => esc_html__( 'Dotted', 'gazzit-simple-popup-everywhere' ),
+                                'dashed' => esc_html__( 'Dashed', 'gazzit-simple-popup-everywhere' ),
+                                'groove' => esc_html__( 'Groove', 'gazzit-simple-popup-everywhere' ),
                         ],
-                        'default' => $current_show_once_duration ? $current_show_once_duration : 'month',
-                        'condition' => [ 'gazzit_simplepopup_show_frequency' => 'once' ],
-                ]
-        );
-
-        $document->add_control(
-                'gazzit_simplepopup_splash_close',
-                [
-                        'label' => esc_html__( 'Popup splash close', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::SELECT,
-                        'options' => [
-                                '1' => esc_html__( 'Yes', 'gazzit-simple-popup-everywhere' ),
-                                '0' => esc_html__( 'No', 'gazzit-simple-popup-everywhere' ),
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'border-style: {{VALUE}};',
                         ],
-                        'default' => ( '' !== $current_splash_close ) ? (string) absint( $current_splash_close ) : '1',
-                        'description' => esc_html__( 'If "Yes", clicking the dark overlay behind the popup closes it.', 'gazzit-simple-popup-everywhere' ),
+                        'description' => esc_html__( 'Leave unset to keep the Normal-state border type on hover.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
 
         $document->add_control(
-                'gazzit_simplepopup_delay',
+                'gazzit_simplepopup_close_hover_border_width',
                 [
-                        'label' => esc_html__( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::NUMBER,
-                        'min' => 0,
-                        'max' => 99,
-                        'step' => 1,
-                        'default' => ( '' !== $current_delay ) ? absint( $current_delay ) : 0,
-                        'description' => esc_html__( 'Seconds to wait after the page loads before showing the popup. 0 shows it immediately.', 'gazzit-simple-popup-everywhere' ),
-                ]
-        );
-
-        $document->add_control(
-                'gazzit_simplepopup_close_type',
-                [
-                        'label' => esc_html__( 'Close button', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::SELECT,
-                        'options' => [
-                                'text' => esc_html__( 'Text', 'gazzit-simple-popup-everywhere' ),
-                                'icon' => esc_html__( 'Icon', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Width', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', 'em', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                         ],
-                        'default' => $current_close_type ? $current_close_type : 'text',
-                        'description' => esc_html__( 'Choose whether the close button shows text or an icon.', 'gazzit-simple-popup-everywhere' ),
+                        'condition' => [ 'gazzit_simplepopup_close_hover_border_type!' => '' ],
                 ]
         );
 
         $document->add_control(
-                'gazzit_simplepopup_close_text',
+                'gazzit_simplepopup_close_hover_border_color',
                 [
-                        'label' => esc_html__( 'Close button text', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::TEXT,
-                        'placeholder' => esc_html__( 'Close', 'gazzit-simple-popup-everywhere' ),
-                        'default' => $current_close_text ? $current_close_text : '',
-                        'condition' => [ 'gazzit_simplepopup_close_type' => 'text' ],
-                        'description' => esc_html__( 'Custom text for the close button. Leave empty to use "Close".', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Color', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'default' => '',
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'border-color: {{VALUE}};',
+                        ],
+                        'condition' => [ 'gazzit_simplepopup_close_hover_border_type!' => '' ],
                 ]
         );
-
-        $gazzit_simplepopup_close_icon_options = [];
-        foreach ( gazzit_simplepopupGetCloseIcons() as $gazzit_simplepopup_icon_slug => $gazzit_simplepopup_icon ) {
-            $gazzit_simplepopup_close_icon_options[ $gazzit_simplepopup_icon_slug ] = $gazzit_simplepopup_icon['label'];
-        }
 
         $document->add_control(
-                'gazzit_simplepopup_close_icon',
+                'gazzit_simplepopup_close_hover_border_radius',
                 [
-                        'label' => esc_html__( 'Close button icon', 'gazzit-simple-popup-everywhere' ),
-                        'type' => \Elementor\Controls_Manager::SELECT,
-                        'options' => $gazzit_simplepopup_close_icon_options,
-                        'default' => $current_close_icon ? $current_close_icon : '',
-                        'condition' => [ 'gazzit_simplepopup_close_type' => 'icon' ],
-                        'description' => esc_html__( 'Pick one of the built-in icons for the close button.', 'gazzit-simple-popup-everywhere' ),
+                        'label' => esc_html__( 'Border Radius', 'gazzit-simple-popup-everywhere' ),
+                        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                        'size_units' => [ 'px', '%' ],
+                        'selectors' => [
+                                '{{WRAPPER}} .gazzit-simplepopup-close-preview:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        ],
+                        'description' => esc_html__( 'Leave empty to keep the Normal-state radius on hover.', 'gazzit-simple-popup-everywhere' ),
                 ]
         );
+
+        $document->end_controls_tab();
+        $document->end_controls_tabs();
 
         $document->end_controls_section();
         $document->remove_control('template');

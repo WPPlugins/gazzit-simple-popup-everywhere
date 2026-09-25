@@ -101,10 +101,11 @@ class PublicClass extends abstractPublic
         add_action( 'wp_enqueue_scripts', [$this, 'elementorPreviewStyles'], 99 );
         add_action( 'wp_enqueue_scripts', [$this , 'preview_hook_css'], 100);
         add_action( 'wp_enqueue_scripts', [$this, 'loadAssets'] );
+        add_action( 'wp_footer', [$this, 'render_close_button_preview'] );
         add_action( 'wp_footer', [$this, 'footer_popup']);
         add_action( 'admin_bar_menu', [$this, 'add_admin_bar_popup_links'], 100 );
 
-        add_shortcode(GAZZIT_POPUP_SHORTCODE, [$this, 'show_popup']);
+        add_shortcode(GAZZIT_POPUP_SHORTCODE, [$this, 'show_popup_shortcode']);
 
         add_action( 'elementor/elements/categories_registered', [$this, 'register_elementor_category'] );
         add_action( 'elementor/widgets/register', [$this, 'register_elementor_widget'] );
@@ -217,6 +218,96 @@ class PublicClass extends abstractPublic
         wp_add_inline_style( 'gazzit_simplepopup_elementor_preview', $custom_css );
     }
 
+    /**
+     * While editing a popup directly in Elementor, its close button never
+     * actually renders on the canvas - popup.tpl.php (which builds the real
+     * .close button) only runs when the popup is displayed somewhere via
+     * show_popup()/footer_popup(), never when you're just editing the
+     * popup's own post. This injects a preview-only close button into the
+     * canvas so you can see and style it while working, with every text/
+     * icon variant pre-rendered but hidden - switching between them (and
+     * updating colors) is handled entirely via CSS classes/selectors, not
+     * by rebuilding the HTML, so it can update live without a reload (see
+     * elementor-editor.js and window.gazzitSimplePopupUpdateClosePreview()
+     * in public_global.js).
+     */
+    function render_close_button_preview() {
+        if ( ! $this->isElemetorPreview() ) {
+            return;
+        }
+
+        $post_id = get_the_ID();
+        if ( ! $post_id || 'gazzit-simplepopup' !== get_post_type( $post_id ) ) {
+            return;
+        }
+
+        $close_type = get_post_meta( $post_id, 'settings_gazzit_simplepopup_close_type', true );
+        $close_type = $close_type ? $close_type : 'text';
+        $close_text = get_post_meta( $post_id, 'settings_gazzit_simplepopup_close_text', true );
+        $close_text = $close_text ? $close_text : __( 'Close', 'gazzit-simple-popup-everywhere' );
+        $close_icon = get_post_meta( $post_id, 'settings_gazzit_simplepopup_close_icon', true );
+        $close_position = get_post_meta( $post_id, 'settings_gazzit_simplepopup_close_position', true );
+        $close_position = $close_position ? $close_position : 'right';
+
+        $gazzit_simplepopup_close_icons = gazzit_simplepopupGetCloseIcons();
+        $icon_class = ( 'icon' === $close_type && $close_icon && isset( $gazzit_simplepopup_close_icons[ $close_icon ] ) )
+                ? ' gsp-icon-' . sanitize_html_class( $close_icon )
+                : '';
+
+        // Per-icon "show the matching one" rules, generated here rather than
+        // hardcoded in a stylesheet, since the icon set is filterable
+        // (gazzit_simplepopup_close_icons) and can't be known in advance.
+        $icon_css = '';
+        foreach ( $gazzit_simplepopup_close_icons as $slug => $icon ) {
+            $safe_slug = sanitize_html_class( $slug );
+            $icon_css .= ".gazzit-simplepopup-close-preview.gsp-icon-{$safe_slug} .gsp-close-icon[data-icon=\"{$safe_slug}\"] { display: inline-flex; }";
+        }
+        ?>
+        <style>
+            .gazzit-simplepopup-close-preview {
+                position: absolute;
+                top: 10px;
+                right: var(--gsp-close-h, 10px);
+                z-index: 999999;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 26px;
+                height: 26px;
+                padding: 0 10px;
+                box-sizing: border-box;
+                border-radius: 5px;
+                background: transparent;
+                color: #000000;
+                font-family: sans-serif;
+                font-size: 13px;
+                font-weight: 500;
+                line-height: 1;
+                pointer-events: none;
+                transition: background-color 0.15s ease, color 0.15s ease;
+            }
+            /* Position: left swaps which edge the horizontal-offset
+               variable applies to. Toggled live by elementor-editor.js
+               whenever the "Close button position" field changes. */
+            .gazzit-simplepopup-close-preview[data-close-position="left"] {
+                right: auto;
+                left: var(--gsp-close-h, 10px);
+            }
+            .gazzit-simplepopup-close-preview .gsp-close-text { display: none; }
+            .gazzit-simplepopup-close-preview[data-close-type="text"] .gsp-close-text { display: inline; }
+            .gazzit-simplepopup-close-preview .gsp-close-icon { display: none; }
+            .gazzit-simplepopup-close-preview .gsp-close-icon svg { display: block; width: 1.1em; height: 1.1em; }
+            <?php echo $icon_css; ?>
+        </style>
+        <div class="gazzit-simplepopup-close-preview<?php echo esc_attr( $icon_class ); ?>" data-close-type="<?php echo esc_attr( $close_type ); ?>" data-close-position="<?php echo esc_attr( $close_position ); ?>">
+            <span class="gsp-close-text"><?php echo esc_html( $close_text ); ?></span>
+            <?php foreach ( $gazzit_simplepopup_close_icons as $slug => $icon ) : ?>
+                <span class="gsp-close-icon" data-icon="<?php echo esc_attr( $slug ); ?>"><?php echo $icon['svg']; ?></span>
+            <?php endforeach; ?>
+        </div>
+        <?php
+    }
+
 
     function addExtraBodyClasses( $classes ) {
         global $post;
@@ -255,6 +346,32 @@ class PublicClass extends abstractPublic
      *     @type string $class        Optional override, a CSS class.
      * }
      */
+    /**
+     * Shortcode callback for [gazzit-simplepopup]. A shortcode dropped into
+     * a post's own content runs through the_content() filter processing
+     * for THAT post - which many themes also call in a loop on archive/blog
+     * listing pages to show previews of multiple posts at once (rather
+     * than the_excerpt(), which doesn't process shortcodes). Without this
+     * check, a popup embedded in one post's content would fire once per
+     * post shown on the listing page, not just when actually viewing that
+     * post.
+     *
+     * is_singular() is true only when viewing an actual single post/page
+     * directly, so this only suppresses the SHORTCODE path on listing/
+     * archive pages. It deliberately does NOT gate show_popup() itself -
+     * the "Simple Popup" Elementor widget calls that directly (see
+     * PopupWidget::render()), so dropping the widget into an Elementor
+     * Theme Builder archive/loop-item template still shows it there, since
+     * that's an explicit placement rather than content being looped as an
+     * excerpt.
+     */
+    function show_popup_shortcode($atts){
+        if ( ! is_singular() ) {
+            return '';
+        }
+        return $this->show_popup($atts);
+    }
+
     function show_popup($atts){
         $this->loadAssets();
 

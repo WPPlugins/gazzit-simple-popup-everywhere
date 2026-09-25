@@ -4,6 +4,52 @@
 var gazzitPopupGlobalObj = [];
 
 /**
+ * While editing a popup directly in Elementor, PublicClass::
+ * render_close_button_preview() appends the close-button preview to the end
+ * of <body> (since it's just echoed on wp_footer). That leaves it fixed to
+ * the viewport, disconnected from the actual popup box being previewed
+ * (div.elementor-edit-area, the same container Elementor already uses to
+ * preview the popup's own width/background). Move it inside that container
+ * so it's positioned relative to the popup box itself, like the real close
+ * button would be. Retries via MutationObserver since div.elementor-edit-area
+ * can render after this script runs.
+ */
+(function () {
+    function moveClosePreviewIntoEditArea() {
+        var preview = document.querySelector('.gazzit-simplepopup-close-preview');
+        var editArea = document.querySelector('div.elementor-edit-area');
+        if (!preview || !editArea) {
+            return false;
+        }
+        if (preview.parentNode !== editArea) {
+            editArea.appendChild(preview);
+        }
+        return true;
+    }
+
+    if (moveClosePreviewIntoEditArea()) {
+        return;
+    }
+
+    document.addEventListener('DOMContentLoaded', moveClosePreviewIntoEditArea);
+
+    var gazzitClosePreviewObserver = new MutationObserver(function () {
+        if (moveClosePreviewIntoEditArea()) {
+            gazzitClosePreviewObserver.disconnect();
+        }
+    });
+    if (document.body) {
+        gazzitClosePreviewObserver.observe(document.body, { childList: true, subtree: true });
+        // On a normal front-end page (not the Elementor editor), the
+        // preview element never exists at all, so this would otherwise
+        // watch the whole document forever for nothing. Give up after 15s.
+        setTimeout( function () {
+            gazzitClosePreviewObserver.disconnect();
+        }, 15000 );
+    }
+})();
+
+/**
  * Force a specific popup to become visible right now, regardless of its
  * appearDelay/closed state. Exposed on window so it can be called from
  * outside this iframe - specifically, from the Elementor editor's own JS
@@ -30,6 +76,39 @@ window.gazzitSimplePopupShow = function (popupId) {
  */
 window.gazzitSimplePopupHideAll = function () {
     jQuery('.gazzit_simplepopup').hide();
+};
+
+/**
+ * Update the close-button preview injected by
+ * PublicClass::render_close_button_preview() while editing a popup directly
+ * in Elementor. Only toggles CSS classes/attributes/text content on the
+ * pre-rendered preview element (every icon variant already exists in the
+ * DOM, hidden) - never rebuilds HTML, so there's no need to duplicate the
+ * icon SVG markup here.
+ *
+ * @param {Object} settings {type: 'text'|'icon', text: string, icon: string, position: 'left'|'right'}
+ */
+window.gazzitSimplePopupUpdateClosePreview = function (settings) {
+    var el = document.querySelector('.gazzit-simplepopup-close-preview');
+    if (!el || !settings) {
+        return;
+    }
+
+    var type = 'icon' === settings.type ? 'icon' : 'text';
+    el.setAttribute('data-close-type', type);
+    el.setAttribute('data-close-position', 'left' === settings.position ? 'left' : 'right');
+
+    var textEl = el.querySelector('.gsp-close-text');
+    if (textEl) {
+        textEl.textContent = settings.text || 'Close';
+    }
+
+    // Drop any previously-applied icon-selection class before (maybe)
+    // adding the current one.
+    el.className = el.className.replace(/\bgsp-icon-[a-z0-9-]+\b/g, '').trim();
+    if (type === 'icon' && settings.icon) {
+        el.classList.add('gsp-icon-' + settings.icon);
+    }
 };
 
 (function($) {
@@ -125,6 +204,13 @@ window.gazzitSimplePopupHideAll = function () {
                 }
             } catch (e) {}
         };
+        self.clearShownState = function(){
+            try {
+                if (window.localStorage) {
+                    window.localStorage.removeItem(self.getStorageKey());
+                }
+            } catch (e) {}
+        };
         self.bindAppers = function(){
             if (self.getOption('isEditorPreview')) {
                 // Inside the Elementor editor, don't auto-show on load - only
@@ -133,11 +219,20 @@ window.gazzitSimplePopupHideAll = function () {
                 // elementor-editor.js).
                 return;
             }
-            if (self.getOption('showOnce') && self.wasAlreadyShown()) {
-                // "Once per visitor": this browser has already seen this
-                // popup before (tracked via localStorage), so skip it this
-                // time. A cleared browser/private mode resets this.
-                return;
+            if (self.getOption('showOnce')) {
+                if (self.wasAlreadyShown()) {
+                    // "Once per visitor": this browser has already seen this
+                    // popup before (tracked via localStorage), so skip it
+                    // this time. A cleared browser/private mode resets this.
+                    return;
+                }
+            } else {
+                // "Every time": proactively clear any leftover "already
+                // shown" timestamp from an earlier "Once per visitor"
+                // period, so that if this popup is switched back to "once"
+                // later, visitors get a fresh start instead of an old,
+                // stale timestamp silently making them skip it again.
+                self.clearShownState();
             }
             var doShow = function(){
                 self.getPopup().show();

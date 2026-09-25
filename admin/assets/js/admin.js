@@ -33,6 +33,28 @@
         return true;
     }
 
+    /**
+     * Initialize WordPress's built-in color picker on our color fields.
+     * Safe to call repeatedly - skips fields already initialized.
+     *
+     * @return {boolean} true once at least the picker library was ready
+     *                    (even if there were no fields to initialize yet).
+     */
+    function setupColorPickers() {
+        if (typeof jQuery === 'undefined' || !jQuery.fn || !jQuery.fn.wpColorPicker) {
+            return false;
+        }
+        jQuery('.gazzit-simplepopup-color-field').each(function () {
+            var $field = jQuery(this);
+            if ($field.data('gazzitColorPickerBound')) {
+                return;
+            }
+            $field.data('gazzitColorPickerBound', true);
+            $field.wpColorPicker();
+        });
+        return true;
+    }
+
     function setupAll() {
         var closeTypeFound = setupToggle(
             'settings-gazzit-simplepopup-close-type',
@@ -44,7 +66,8 @@
             '.gazzit-simplepopup-once-option',
             'data-show-frequency'
         );
-        return closeTypeFound && showFrequencyFound;
+        var colorPickersReady = setupColorPickers();
+        return closeTypeFound && showFrequencyFound && colorPickersReady;
     }
 
     // Try immediately, in case the metabox is already in the DOM (classic

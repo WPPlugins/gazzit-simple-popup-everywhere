@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,8 @@ Most popup plugins load heavy external scripts, slow down core web vitals, or lo
 * **Popup Block Included:** Use the dedicated native Gutenberg **popup block** to quickly select and render popups directly inside your page templates.
 * **Flexible Triggers & Display:** Take control over when your popups appear—trigger on page loads, button clicks, or specific page targets to maximize conversion rates.
 * **Visitor-Friendly Frequency Control:** Show a popup every page load, or just once per visitor for a set period (a day, week, month, year, or forever) so you don't annoy repeat visitors.
+* **Fully Customizable Close Button:** Position it on either side of the popup, set its font size, and style its text, background, and border independently for Normal and Hover states.
+* **Popup Border Styling:** Add a border type, width, color, and per-corner radius to the popup box itself, right alongside its width, background, and spacing settings.
 * **Translation Ready:** Ships with translations for 16 languages out of the box, and is fully ready for you to add more.
 
 === Who is this Plugin for? ===
@@ -75,12 +77,40 @@ Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a 5-star review
 3. Select the `.zip` file, click **Install Now**, and then click **Activate Plugin**.
 
 == Screenshots ==
-1. Customizing popup dimensions, background, and curtain style settings directly in the Elementor editor panel.
-2. Front-end display of an Elementor-designed popup modal with an overlay backdrop and close button.
-3. Designing popup content using the native WordPress Block Editor (Gutenberg) with standard elements and widgets.
-4. Front-end preview of a Gutenberg-created popup modal triggered via shortcode on a live page.
+1. Creating a popup using Elementor - popup settings shown.
+2. The popup created via Elementor, rendered on the front end.
+3. Another popup, showing its visual settings.
+4. That popup, created via Elementor, rendered on the front end.
+5. Creating a popup using the Gutenberg Editor - popup settings shown.
+6. The popup created via the Gutenberg Editor, rendered on the front end.
+7. The "Simple Popup" Elementor widget.
+8. Widget settings in Elementor.
+9. Popup settings in Elementor.
+10. Popup visual settings in Elementor.
+11. Close button visual settings in Elementor.
 
 == Changelog ==
+
+= 1.4.0 =
+**New: Full close button customization**
+* Added a complete style panel for the popup's close button, with a live preview directly inside the Elementor editor while you edit the popup itself.
+* Position: choose which side of the popup the close button sits on (left or right), with its own vertical and horizontal offset.
+* Font size, with the icon scaling proportionally alongside it when "Icon" is selected.
+* Text color and background color, each with independent Normal and Hover states.
+* Border type, width, color, and per-corner radius, also with independent Normal and Hover states.
+* "Popup settings" in the Elementor panel is now split into a "General" section (behavior: position, show frequency, close button type/text/icon) and a "Close button style" section under the Style tab, so appearance and behavior aren't mixed together in one long list.
+
+**New: Border styling for the popup box**
+* Added Border Type, Border Width, Border Color, and Border Radius to the popup's own visual settings (Style tab), matching the same field group as the close button above.
+
+**Bug fixes**
+* Fixed a popup embedded directly in a post's own content (via the shortcode or the "Simple Popup" widget) incorrectly showing up on blog listing/archive pages too, not just the post's own page - many themes render full post content (not just an excerpt) in the post list, which was triggering the popup once per post shown there.
+* Fixed Elementor page settings that could silently fail to save when changed a second time in the same editing session without reloading the page first (most commonly noticed on the "Show popup" field) - caused by Elementor's editor comparing against a default value that itself shifted between saves; defaults are now fixed instead of computed from existing settings.
+* Fixed the close button's text/background color losing their value entirely when set to a color with transparency (an alpha channel) or to one of the site's Global Colors, instead of just a plain hex color.
+* Fixed the classic close-button style (plain grey box) and replaced it with a cleaner default: transparent background, black text, 5px corner rounding.
+
+**Removed**
+* Removed the "Simple Popup" widget's own width/background/margin/padding override fields. They only duplicated settings that already exist on the popup itself and caused confusion about which one actually took effect; all visual styling for a popup now lives in one place - on the popup - regardless of where it's displayed.
 
 = 1.3.0 =
 **Translations**
