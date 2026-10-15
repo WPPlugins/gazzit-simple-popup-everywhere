@@ -1,19 +1,243 @@
 <?php
-if (!defined('ABSPATH')) exit;
-function gazzit_simplepopupPluginLoadClass($className){
-    require_once(GAZZIT_POPUP_CLASSES_DIR . $className);
+/**
+ * Helper functions.
+ *
+ * @package GazzIT_Simple_Popup_Everywhere
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-function gazzit_simplepopupPluginLoadAdminClass($className){
-    require_once(GAZZIT_POPUP_CLASSES_ADMIN_DIR.$className);
+/**
+ * Load a file from the plugin's classes/ folder.
+ *
+ * @param string $class_name File name, e.g. "PopupWidget.php".
+ */
+function gazzit_simplepopupPluginLoadClass( $class_name ) {
+	require_once GAZZIT_POPUP_CLASSES_DIR . basename( $class_name );
 }
 
-function gazzit_simplepopupPluginLoadInclude($include){
-    require_once(GAZZIT_POPUP_INCLUDES_DIR.$include);
+/**
+ * Whether Elementor is loaded.
+ *
+ * @return bool
+ */
+function gazzit_simplepopupIsElementorActive() {
+	return (bool) did_action( 'elementor/loaded' );
 }
 
-function gazzit_simplepopupIsElementorActive(){
-    return did_action('elementor/loaded');
+/**
+ * Whether the current request is the Elementor editor or its preview iframe.
+ *
+ * @return bool
+ */
+function gazzit_simplepopupIsElementorEditorContext() {
+	if ( ! gazzit_simplepopupIsElementorActive() || ! class_exists( '\Elementor\Plugin' ) ) {
+		return false;
+	}
+	$elementor = \Elementor\Plugin::$instance;
+
+	return ( isset( $elementor->editor ) && $elementor->editor && $elementor->editor->is_edit_mode() )
+		|| ( isset( $elementor->preview ) && $elementor->preview && $elementor->preview->is_preview_mode() );
+}
+
+/**
+ * Whether a popup is built with Elementor.
+ *
+ * @param int $popup_id Popup post ID.
+ * @return bool
+ */
+function gazzit_simplepopupIsBuiltWithElementor( $popup_id ) {
+	if ( ! gazzit_simplepopupIsElementorActive() || ! class_exists( '\Elementor\Plugin' ) ) {
+		return false;
+	}
+	$document = \Elementor\Plugin::$instance->documents->get( absint( $popup_id ) );
+
+	return $document && $document->is_built_with_elementor();
+}
+
+/**
+ * Render a non-Elementor popup's content the same way core renders
+ * the_content (blocks, shortcodes, paragraphs, responsive images), without
+ * running third-party the_content callbacks (share buttons, related posts
+ * and similar) that don't belong inside a popup.
+ *
+ * @param WP_Post $post Popup post.
+ * @return string
+ */
+function gazzit_simplepopupRenderContent( $post ) {
+	$content = (string) $post->post_content;
+
+	if ( has_blocks( $content ) ) {
+		$content = do_blocks( $content );
+	} else {
+		$content = wpautop( $content );
+	}
+
+	$content = shortcode_unautop( $content );
+	$content = do_shortcode( $content );
+	$content = wp_filter_content_tags( $content, 'gazzit_simplepopup' );
+
+	/**
+	 * Filter the rendered content of a (non-Elementor) popup.
+	 *
+	 * @param string  $content Rendered HTML.
+	 * @param WP_Post $post    Popup post.
+	 */
+	return (string) apply_filters( 'gazzit_simplepopup_content', $content, $post );
+}
+
+/**
+ * Attach CSS to the plugin's front-end stylesheet so it prints through the
+ * normal enqueue system. Falls back to returning a <style> tag only when the
+ * enqueue system can no longer print it: during AJAX/REST renders (Elementor's
+ * live widget preview returns a raw HTML fragment) or after footer styles
+ * have already been printed.
+ *
+ * @param string $css Raw CSS.
+ * @return string Markup to output ('' when the CSS was enqueued).
+ */
+function gazzit_simplepopupInlineCss( $css ) {
+	$css = trim( wp_strip_all_tags( (string) $css ) );
+	if ( '' === $css ) {
+		return '';
+	}
+
+	static $index = 0;
+
+	$can_queue = ! wp_doing_ajax()
+		&& ! ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+		&& ! did_action( 'wp_print_footer_scripts' );
+
+	if ( $can_queue ) {
+		// Source-less handles holding only inline CSS. Once one has been
+		// printed (e.g. in <head>, since block themes render content before
+		// wp_head), the next one prints with the late (footer) styles.
+		$handle = 'gazzit-simplepopup-dynamic' . ( $index ? '-' . $index : '' );
+		if ( wp_style_is( $handle, 'done' ) ) {
+			++$index;
+			$handle = 'gazzit-simplepopup-dynamic-' . $index;
+		}
+		if ( ! wp_style_is( $handle, 'registered' ) ) {
+			wp_register_style( $handle, false, array(), GAZZIT_POPUP_VERSION );
+		}
+		wp_enqueue_style( $handle );
+		wp_add_inline_style( $handle, $css );
+		return '';
+	}
+
+	return '<style id="gazzit-simplepopup-inline-' . esc_attr( wp_unique_id() ) . '">' . $css . '</style>';
+}
+
+/**
+ * Allowed markup for the plugin's inline SVG icons.
+ *
+ * @return array
+ */
+function gazzit_simplepopupSvgAllowedHtml() {
+	$common = array(
+		'fill'            => true,
+		'stroke'          => true,
+		'stroke-width'    => true,
+		'stroke-linecap'  => true,
+		'stroke-linejoin' => true,
+		'class'           => true,
+		'style'           => true,
+	);
+
+	return array(
+		'svg'      => array_merge(
+			$common,
+			array(
+				'xmlns'       => true,
+				'viewbox'     => true,
+				'width'       => true,
+				'height'      => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+				'role'        => true,
+			)
+		),
+		'g'        => $common,
+		'path'     => array_merge( $common, array( 'd' => true ) ),
+		'line'     => array_merge(
+			$common,
+			array(
+				'x1' => true,
+				'y1' => true,
+				'x2' => true,
+				'y2' => true,
+			)
+		),
+		'circle'   => array_merge(
+			$common,
+			array(
+				'cx' => true,
+				'cy' => true,
+				'r'  => true,
+			)
+		),
+		'rect'     => array_merge(
+			$common,
+			array(
+				'x'      => true,
+				'y'      => true,
+				'width'  => true,
+				'height' => true,
+				'rx'     => true,
+				'ry'     => true,
+			)
+		),
+		'polyline' => array_merge( $common, array( 'points' => true ) ),
+		'polygon'  => array_merge( $common, array( 'points' => true ) ),
+	);
+}
+
+/**
+ * Escape an inline SVG icon for output.
+ *
+ * @param string $svg SVG markup.
+ * @return string
+ */
+function gazzit_simplepopupKsesSvg( $svg ) {
+	return wp_kses( (string) $svg, gazzit_simplepopupSvgAllowedHtml() );
+}
+
+/**
+ * Central gate deciding whether a popup should display right now, for a
+ * given visitor request. This is the single place show_popup() and
+ * footer_popup() check before rendering a popup's markup at all - if
+ * anything says "no", the popup doesn't render, so there's nothing for
+ * the front-end JS to even consider showing.
+ *
+ * It's built as a filter specifically so new display conditions can be
+ * added later WITHOUT modifying this function, show_popup(), or
+ * footer_popup() - just register another callback on the same filter.
+ * The Pro add-on's date/time schedule feature is the first real consumer
+ * of this filter, registered entirely from its own plugin file.
+ *
+ * A callback receives ($should_display, $popup_id) and returns a
+ * (possibly changed) boolean. Once anything returns false, later
+ * callbacks still run (filters always run every registered callback), so
+ * a callback should leave an already-false value alone rather than
+ * overriding it back to true:
+ *
+ *     add_filter( 'gazzit_simplepopup_should_display', function( $should_display, $popup_id ) {
+ *         if ( ! $should_display ) {
+ *             return false; // respect an earlier condition's result
+ *         }
+ *         if ( is_user_logged_in() ) {
+ *             return false; // e.g. never show this popup to logged-in users
+ *         }
+ *         return $should_display;
+ *     }, 10, 2 );
+ *
+ * @param int $popup_id
+ * @return bool
+ */
+function gazzit_simplepopupShouldDisplay( $popup_id ) {
+	return (bool) apply_filters( 'gazzit_simplepopup_should_display', true, absint( $popup_id ) );
 }
 
 /**
@@ -25,31 +249,31 @@ function gazzit_simplepopupIsElementorActive(){
  * @return array<string, array{label: string, svg: string}> Keyed by icon slug.
  */
 function gazzit_simplepopupGetCloseIcons() {
-    $icons = array(
-        'x' => array(
-            'label' => __( 'X (simple)', 'gazzit-simple-popup-everywhere' ),
-            'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"></line><line x1="16" y1="4" x2="4" y2="16"></line></svg>',
-        ),
-        'x-bold' => array(
-            'label' => __( 'X (bold)', 'gazzit-simple-popup-everywhere' ),
-            'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"></line><line x1="16" y1="4" x2="4" y2="16"></line></svg>',
-        ),
-        'circle-x' => array(
-            'label' => __( 'X in circle', 'gazzit-simple-popup-everywhere' ),
-            'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"></circle><line x1="7" y1="7" x2="13" y2="13"></line><line x1="13" y1="7" x2="7" y2="13"></line></svg>',
-        ),
-        'square-x' => array(
-            'label' => __( 'X in square', 'gazzit-simple-popup-everywhere' ),
-            'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="3"></rect><line x1="7" y1="7" x2="13" y2="13"></line><line x1="13" y1="7" x2="7" y2="13"></line></svg>',
-        ),
-    );
+	$icons = array(
+		'x'        => array(
+			'label' => __( 'X (simple)', 'gazzit-simple-popup-everywhere' ),
+			'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"></line><line x1="16" y1="4" x2="4" y2="16"></line></svg>',
+		),
+		'x-bold'   => array(
+			'label' => __( 'X (bold)', 'gazzit-simple-popup-everywhere' ),
+			'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"></line><line x1="16" y1="4" x2="4" y2="16"></line></svg>',
+		),
+		'circle-x' => array(
+			'label' => __( 'X in circle', 'gazzit-simple-popup-everywhere' ),
+			'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"></circle><line x1="7" y1="7" x2="13" y2="13"></line><line x1="13" y1="7" x2="7" y2="13"></line></svg>',
+		),
+		'square-x' => array(
+			'label' => __( 'X in square', 'gazzit-simple-popup-everywhere' ),
+			'svg'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="3"></rect><line x1="7" y1="7" x2="13" y2="13"></line><line x1="13" y1="7" x2="7" y2="13"></line></svg>',
+		),
+	);
 
-    /**
-     * Filter the available close-button icon choices.
-     *
-     * @param array $icons Keyed by icon slug, each with 'label' and 'svg'.
-     */
-    return apply_filters( 'gazzit_simplepopup_close_icons', $icons );
+	/**
+	 * Filter the available close-button icon choices.
+	 *
+	 * @param array $icons Keyed by icon slug, each with 'label' and 'svg'.
+	 */
+	return apply_filters( 'gazzit_simplepopup_close_icons', $icons );
 }
 
 /**
@@ -60,48 +284,49 @@ function gazzit_simplepopupGetCloseIcons() {
  * A theme file with the same slug (filename) as a bundled one overrides it,
  * the same way WordPress lets a theme override a plugin's own templates.
  *
- * @return array<string, array{label: string, path: string}> Keyed by style slug.
+ * @return array<string, array{label: string, path: string, url: string}> Keyed by style slug.
  */
 function gazzit_simplepopupGetStylePresets() {
-    static $presets = null;
+	static $presets = null;
 
-    if ( null !== $presets ) {
-        return $presets;
-    }
+	if ( null !== $presets ) {
+		return $presets;
+	}
 
-    $presets = array();
+	$presets = array();
 
-    $sources = array(
-        GAZZIT_POPUP_PLUGIN_MAIN_PATH . 'templates/default/css/popup-styles/',
-        trailingslashit( get_stylesheet_directory() ) . 'gazzit-simplepopup/popup-styles/',
-    );
+	$sources = array(
+		GAZZIT_POPUP_PLUGIN_MAIN_PATH . 'templates/default/css/popup-styles/' => GAZZIT_POPUP_PLUGIN_URL . 'templates/default/css/popup-styles/',
+		trailingslashit( get_stylesheet_directory() ) . 'gazzit-simplepopup/popup-styles/' => trailingslashit( get_stylesheet_directory_uri() ) . 'gazzit-simplepopup/popup-styles/',
+	);
 
-    foreach ( $sources as $dir ) {
-        if ( ! is_dir( $dir ) ) {
-            continue;
-        }
+	foreach ( $sources as $dir => $url ) {
+		if ( ! is_dir( $dir ) ) {
+			continue;
+		}
 
-        $files = glob( trailingslashit( $dir ) . '*.css' );
-        if ( ! $files ) {
-            continue;
-        }
+		$files = glob( trailingslashit( $dir ) . '*.css' );
+		if ( ! $files ) {
+			continue;
+		}
 
-        foreach ( $files as $file ) {
-            $slug = sanitize_key( basename( $file, '.css' ) );
-            if ( '' === $slug ) {
-                continue;
-            }
+		foreach ( $files as $file ) {
+			$slug = sanitize_key( basename( $file, '.css' ) );
+			if ( '' === $slug ) {
+				continue;
+			}
 
-            // A later source (the theme folder) overrides an earlier one
-            // (the plugin's bundled presets) when the slug matches.
-            $presets[ $slug ] = array(
-                'label' => gazzit_simplepopupGetStyleLabel( $file, $slug ),
-                'path'  => $file,
-            );
-        }
-    }
+			// A later source (the theme folder) overrides an earlier one
+			// (the plugin's bundled presets) when the slug matches.
+			$presets[ $slug ] = array(
+				'label' => gazzit_simplepopupGetStyleLabel( $file, $slug ),
+				'path'  => $file,
+				'url'   => $url . rawurlencode( basename( $file ) ),
+			);
+		}
+	}
 
-    return $presets;
+	return $presets;
 }
 
 /**
@@ -109,29 +334,16 @@ function gazzit_simplepopupGetStylePresets() {
  * file - the same idea as a theme's style.css header - for a nicer dropdown
  * label. Falls back to a title-cased version of the file's slug.
  *
- * @param string $file
- * @param string $slug
+ * @param string $file Absolute path to the CSS file.
+ * @param string $slug Style slug.
  * @return string
  */
 function gazzit_simplepopupGetStyleLabel( $file, $slug ) {
-    $fallback = ucwords( str_replace( array( '-', '_' ), ' ', $slug ) );
+	$fallback = ucwords( str_replace( array( '-', '_' ), ' ', $slug ) );
+	$headers  = get_file_data( $file, array( 'name' => 'Style Name' ) );
+	$label    = isset( $headers['name'] ) ? sanitize_text_field( $headers['name'] ) : '';
 
-    $handle = @fopen( $file, 'r' );
-    if ( ! $handle ) {
-        return $fallback;
-    }
-
-    $header = fread( $handle, 2000 );
-    fclose( $handle );
-
-    if ( preg_match( '/Style Name:\s*(.+?)\s*(?:\*\/)?\s*$/im', $header, $matches ) ) {
-        $label = sanitize_text_field( trim( $matches[1] ) );
-        if ( '' !== $label ) {
-            return $label;
-        }
-    }
-
-    return $fallback;
+	return '' !== $label ? $label : $fallback;
 }
 
 /**
@@ -144,24 +356,24 @@ function gazzit_simplepopupGetStyleLabel( $file, $slug ) {
  * @return string
  */
 function gazzit_simplepopupDimensionsToCss( $dimensions ) {
-    if ( empty( $dimensions ) || ! is_array( $dimensions ) ) {
-        return '';
-    }
+	if ( empty( $dimensions ) || ! is_array( $dimensions ) ) {
+		return '';
+	}
 
-    $unit   = isset( $dimensions['unit'] ) ? $dimensions['unit'] : 'px';
-    $top    = isset( $dimensions['top'] )    && '' !== $dimensions['top']    ? $dimensions['top']    : '';
-    $right  = isset( $dimensions['right'] )  && '' !== $dimensions['right']  ? $dimensions['right']  : '';
-    $bottom = isset( $dimensions['bottom'] ) && '' !== $dimensions['bottom'] ? $dimensions['bottom'] : '';
-    $left   = isset( $dimensions['left'] )   && '' !== $dimensions['left']   ? $dimensions['left']   : '';
+	$unit   = isset( $dimensions['unit'] ) ? $dimensions['unit'] : 'px';
+	$top    = isset( $dimensions['top'] ) && '' !== $dimensions['top'] ? $dimensions['top'] : '';
+	$right  = isset( $dimensions['right'] ) && '' !== $dimensions['right'] ? $dimensions['right'] : '';
+	$bottom = isset( $dimensions['bottom'] ) && '' !== $dimensions['bottom'] ? $dimensions['bottom'] : '';
+	$left   = isset( $dimensions['left'] ) && '' !== $dimensions['left'] ? $dimensions['left'] : '';
 
-    if ( '' === $top && '' === $right && '' === $bottom && '' === $left ) {
-        return '';
-    }
+	if ( '' === $top && '' === $right && '' === $bottom && '' === $left ) {
+		return '';
+	}
 
-    $top    = '' !== $top    ? $top    : '0';
-    $right  = '' !== $right  ? $right  : '0';
-    $bottom = '' !== $bottom ? $bottom : '0';
-    $left   = '' !== $left   ? $left   : '0';
+	$top    = '' !== $top ? $top : '0';
+	$right  = '' !== $right ? $right : '0';
+	$bottom = '' !== $bottom ? $bottom : '0';
+	$left   = '' !== $left ? $left : '0';
 
-    return "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}";
+	return "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}";
 }

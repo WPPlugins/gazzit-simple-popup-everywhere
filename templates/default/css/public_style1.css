@@ -1,9 +1,0 @@
-.popup_style_1 .popup{
-    z-index: 101;
-    width: 50%;
-    min-height: 40%;
-    top: 20%;
-    position: fixed;
-    background: #fff;
-    border: 1px #ccc solid;
-}

@@ -82,17 +82,9 @@ jQuery(window).on('elementor:init', function () {
         updateClosePreview();
     });
 
-    // Fallback for making "Popup settings" the first, pre-expanded section
-    // under the document's Settings tab. The PHP-side 'position' argument
-    // on start_controls_section() (see register_document_controls()) is the
-    // "correct" documented way to do this, but I can't confirm its exact
-    // target id matches this Elementor version without live access - this
-    // reorders/expands via the DOM directly as a guaranteed fallback if
-    // that doesn't take effect. The selectors below (data-section,
-    // .elementor-panel-heading/-content) are my best understanding of
-    // Elementor's panel markup, not something I've verified live either -
-    // if this silently does nothing, the panel's actual structure differs
-    // and needs to be confirmed via DOM inspection.
+    // Make "Popup settings" the first, pre-expanded section under the
+    // document's Settings tab. Does nothing if Elementor's panel markup
+    // differs from what is expected below.
     elementor.on('panel:init', function () {
         elementor.hooks.addAction('panel/open_editor/document/settings', function () {
             setTimeout(function () {

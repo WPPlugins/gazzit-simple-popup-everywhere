@@ -2,412 +2,643 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
-"POT-Creation-Date: 2026-09-23 12:55+0000\n"
-"PO-Revision-Date: 2026-09-23 12:55+0000\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Slovenščina\n"
-"Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-23 12:55+0000\n"
+"PO-Revision-Date: 2026-09-23 12:55+0000\n"
+"Language: sl_SI\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: manual-extraction\n"
 "X-Domain: gazzit-simple-popup-everywhere\n"
 
-#: AdminClass.php:107
+#: admin/AdminClass.php:85
 msgid "Simple popup settings"
 msgstr "Nastavitve Simple popup"
 
-#: AdminClass.php:138
+#: admin/AdminClass.php:204
 msgid "Popup style"
 msgstr "Slog pojavnega okna"
 
-#: AdminClass.php:139
+#: admin/AdminClass.php:205
 msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
 msgstr "Izberite vnaprej pripravljen vizualni slog za to pojavno okno ali dodajte svojega prek teme."
 
-#: AdminClass.php:143
+#: admin/AdminClass.php:209
 msgid "None (plugin default)"
 msgstr "Brez (privzeto vtičnika)"
 
-#: AdminClass.php:149
+#: admin/AdminClass.php:215
 msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
 msgstr "Izberite vnaprej pripravljen videz ali dodajte svojega tako, da postavite datoteko CSS v mapo /gazzit-simplepopup/popup-styles/ aktivne teme."
 
 #. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
-#: AdminClass.php:155
+#: admin/AdminClass.php:221
 msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
 msgstr "Ime datoteke postane slug sloga: datoteka z imenom %1$s mora uporabljati %2$s kot predpono izbirnika (ciljanje na .popup, .close in/ali .splash znotraj), neujemajoča predpona je najpogostejši razlog, da slog po meri tiho ne naredi ničesar."
 
-#: AdminClass.php:168 AdminClass.php:634 PopupWidget.php:130
+#: admin/AdminClass.php:234
+#: admin/AdminClass.php:818
+#: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Razred pojavnega okna"
 
-#: AdminClass.php:169 AdminClass.php:637
+#: admin/AdminClass.php:235
+#: admin/AdminClass.php:821
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Dodajte razred CSS po meri, da temu pojavnemu oknu dodate lastne sloge."
 
-#: AdminClass.php:173
+#: admin/AdminClass.php:239
 msgid "Optional extra CSS class for custom styling."
 msgstr "Neobvezen dodaten razred CSS za oblikovanje po meri."
 
-#: AdminClass.php:181 AdminClass.php:644
+#: admin/AdminClass.php:247
+#: admin/AdminClass.php:828
 msgid "Popup position"
 msgstr "Položaj pojavnega okna"
 
-#: AdminClass.php:182 AdminClass.php:651
+#: admin/AdminClass.php:248
+#: admin/AdminClass.php:835
 msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
 msgstr "„Privzeto“ prikaže to okno le tam, kamor ga postavite (kratka koda ali gradnik). „Po celotnem spletnem mestu“ ga samodejno prikaže na vsaki strani."
 
-#: AdminClass.php:186 AdminClass.php:246 AdminClass.php:647
+#: admin/AdminClass.php:252
+#: admin/AdminClass.php:312
+#: admin/AdminClass.php:831
 msgid "Default"
 msgstr "Privzeto"
 
-#: AdminClass.php:187 AdminClass.php:648
+#: admin/AdminClass.php:253
+#: admin/AdminClass.php:832
 msgid "Through website"
 msgstr "Po celotnem spletnem mestu"
 
-#: AdminClass.php:194 AdminClass.php:658
+#: admin/AdminClass.php:260
+#: admin/AdminClass.php:842
 msgid "Show popup"
 msgstr "Prikaži pojavno okno"
 
-#: AdminClass.php:195
+#: admin/AdminClass.php:261
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Nadzoruje, kako pogosto je to okno prikazano istemu obiskovalcu."
 
-#: AdminClass.php:199 AdminClass.php:661
+#: admin/AdminClass.php:265
+#: admin/AdminClass.php:849
 msgid "Every time (on every page load)"
 msgstr "Vsakič (ob vsakem nalaganju strani)"
 
-#: AdminClass.php:200 AdminClass.php:662
+#: admin/AdminClass.php:266
+#: admin/AdminClass.php:848
 msgid "Once per visitor"
 msgstr "Enkrat na obiskovalca"
 
-#: AdminClass.php:202
+#: admin/AdminClass.php:268
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "„Enkrat na obiskovalca“ si v brskalniku obiskovalca (localStorage) zapomni, da ga je že videl, zato se ne bo znova prikazalo ob poznejših obiskih iz istega brskalnika. Brisanje podatkov brskalnika to ponastavi."
 
-#: AdminClass.php:208 AdminClass.php:672
+#: admin/AdminClass.php:274
+#: admin/AdminClass.php:859
 msgid "Remember for"
 msgstr "Zapomni si za"
 
-#: AdminClass.php:209
+#: admin/AdminClass.php:275
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Kako dolgo se „Enkrat na obiskovalca“ pomni, preden se okno lahko znova prikaže."
 
-#: AdminClass.php:216 AdminClass.php:675
+#: admin/AdminClass.php:282
+#: admin/AdminClass.php:864
 msgid "A day"
 msgstr "En dan"
 
-#: AdminClass.php:217 AdminClass.php:676
+#: admin/AdminClass.php:283
+#: admin/AdminClass.php:865
 msgid "A week"
 msgstr "En teden"
 
-#: AdminClass.php:218 AdminClass.php:677
+#: admin/AdminClass.php:284
+#: admin/AdminClass.php:863
 msgid "A month"
 msgstr "En mesec"
 
-#: AdminClass.php:219 AdminClass.php:678
+#: admin/AdminClass.php:285
+#: admin/AdminClass.php:866
 msgid "A year"
 msgstr "Eno leto"
 
-#: AdminClass.php:220 AdminClass.php:679
+#: admin/AdminClass.php:286
+#: admin/AdminClass.php:867
 msgid "Forever"
 msgstr "Za vedno"
 
-#: AdminClass.php:222
+#: admin/AdminClass.php:288
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "Ko preteče ta čas, se bo okno lahko znova prikazalo istemu obiskovalcu."
 
-#: AdminClass.php:228 AdminClass.php:689 PopupWidget.php:102
+#: admin/AdminClass.php:294
+#: admin/AdminClass.php:877
+#: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Zapiranje s klikom na ozadje"
 
-#: AdminClass.php:229 AdminClass.php:696
+#: admin/AdminClass.php:295
+#: admin/AdminClass.php:884
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Če je „Da“, klik na temno prekrivno ozadje za oknom to zapre."
 
-#: AdminClass.php:233 AdminClass.php:692 PopupWidget.php:106
+#: admin/AdminClass.php:299
+#: admin/AdminClass.php:880
+#: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Da"
 
-#: AdminClass.php:234 AdminClass.php:693 PopupWidget.php:107
+#: admin/AdminClass.php:300
+#: admin/AdminClass.php:881
+#: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Ne"
 
-#: AdminClass.php:241 AdminClass.php:703 PopupWidget.php:118
+#: admin/AdminClass.php:307
+#: admin/AdminClass.php:891
+#: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Zamik prikaza okna (sekunde)"
 
-#: AdminClass.php:242
+#: admin/AdminClass.php:308
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Število sekund čakanja po nalaganju strani, preden se okno prikaže. „Privzeto“ ga prikaže takoj."
 
-#: AdminClass.php:258 AdminClass.php:716
+#: admin/AdminClass.php:324
+#: admin/AdminClass.php:911
 msgid "Close button"
 msgstr "Gumb za zapiranje"
 
-#: AdminClass.php:259 AdminClass.php:723
+#: admin/AdminClass.php:325
+#: admin/AdminClass.php:919
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Izberite, ali gumb za zapiranje prikazuje besedilo ali ikono."
 
-#: AdminClass.php:263 AdminClass.php:719
+#: admin/AdminClass.php:329
+#: admin/AdminClass.php:916
 msgid "Text"
 msgstr "Besedilo"
 
-#: AdminClass.php:264 AdminClass.php:720
+#: admin/AdminClass.php:330
+#: admin/AdminClass.php:915
 msgid "Icon"
 msgstr "Ikona"
 
-#: AdminClass.php:270 AdminClass.php:730
+#: admin/AdminClass.php:336
+#: admin/AdminClass.php:926
 msgid "Close button text"
 msgstr "Besedilo gumba za zapiranje"
 
-#: AdminClass.php:271 AdminClass.php:735
+#: admin/AdminClass.php:337
+#: admin/AdminClass.php:931
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Besedilo po meri za gumb za zapiranje. Pustite prazno za uporabo „Close“."
 
-#: AdminClass.php:275 AdminClass.php:732 popup.tpl.php:177 popup.tpl.php:180
+#: admin/AdminClass.php:341
+#: admin/AdminClass.php:928
+#: classes/PublicClass.php:338
+#: classes/PublicClass.php:360
+#: templates/default/view/popup.tpl.php:264
+#: templates/default/view/popup.tpl.php:267
 msgid "Close"
 msgstr "Zapri"
 
-#: AdminClass.php:281 AdminClass.php:747
+#: admin/AdminClass.php:347
+#: admin/AdminClass.php:953
 msgid "Close button icon"
 msgstr "Ikona gumba za zapiranje"
 
-#: AdminClass.php:282 AdminClass.php:752
+#: admin/AdminClass.php:348
+#: admin/AdminClass.php:958
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Izberite eno od vgrajenih ikon za gumb za zapiranje."
 
-#: AdminClass.php:460 AdminClass.php:461 PublicClass.php:48 PublicClass.php:49
+#: classes/PublicClass.php:102
+#: classes/PublicClass.php:103
 msgid "Add Simple Popup"
 msgstr "Dodaj Simple Popup"
 
-#: AdminClass.php:469 AdminClass.php:470 PublicClass.php:75 PublicClass.php:77
+#: classes/PublicClass.php:141
+#: classes/PublicClass.php:143
 msgid "Categories"
 msgstr "Kategorije"
 
-#: AdminClass.php:519
+#: admin/AdminClass.php:781
+#: admin/AdminClass.php:968
 msgid "Popup settings"
 msgstr "Nastavitve pojavnega okna"
 
-#: AdminClass.php:527 PopupWidget.php:172
+#: admin/AdminClass.php:976
 msgid "Popup width"
 msgstr "Širina pojavnega okna"
 
-#: AdminClass.php:549
+#: admin/AdminClass.php:998
 msgid "Sets how wide the popup box appears."
 msgstr "Določa, kako široko se prikaže polje pojavnega okna."
 
-#: AdminClass.php:555 PopupWidget.php:196
+#: admin/AdminClass.php:1004
 msgid "Popup background"
 msgstr "Ozadje pojavnega okna"
 
-#: AdminClass.php:560
+#: admin/AdminClass.php:1009
 msgid "Background color of the popup box itself."
 msgstr "Barva ozadja samega polja pojavnega okna."
 
-#: AdminClass.php:566 PopupWidget.php:209
+#: admin/AdminClass.php:1015
 msgid "Popup background curtain"
 msgstr "Zaslon ozadja pojavnega okna"
 
-#: AdminClass.php:571
+#: admin/AdminClass.php:1020
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Barva temnega prekrivnega ozadja za oknom. Uporabite drsnik prosojnosti v izbirniku barv za polprosojen zaslon."
 
-#: AdminClass.php:578 PopupWidget.php:222
+#: admin/AdminClass.php:1027
 msgid "Popup margin"
 msgstr "Zunanji rob pojavnega okna"
 
-#: AdminClass.php:592
+#: admin/AdminClass.php:1041
 msgid "Extra space around the outside of the popup box."
 msgstr "Dodaten prostor okoli zunanjosti polja pojavnega okna."
 
-#: AdminClass.php:599 PopupWidget.php:235
+#: admin/AdminClass.php:1048
 msgid "Popup padding"
 msgstr "Notranji odmik pojavnega okna"
 
-#: AdminClass.php:614
+#: admin/AdminClass.php:1063
 msgid "Space between the popup box's edge and its content."
 msgstr "Prostor med robom polja pojavnega okna in njegovo vsebino."
 
-#: AdminClass.php:665
+#: admin/AdminClass.php:852
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "„Enkrat na obiskovalca“ uporablja shrambo brskalnika obiskovalca, da si zapomni, da ga je že videl."
 
-#: AdminClass.php:709
+#: admin/AdminClass.php:904
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Število sekund čakanja po nalaganju strani, preden se okno prikaže. 0 ga prikaže takoj."
 
-#: AdminClass.php:768 AdminClass.php:768 PopupWidget.php:31 PublicClass.php:47
+#: classes/PopupWidget.php:29
+#: classes/PublicClass.php:100
+#: classes/PublicClass.php:101
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: AdminClass.php:785
+#: admin/AdminClass.php:1427
 msgid "Shortcode"
 msgstr "Kratka koda"
 
-#: PopupWidget.php:72
+#: classes/PopupWidget.php:65
 msgid "Popup"
 msgstr "Pojavno okno"
 
-#: PopupWidget.php:80
+#: classes/PopupWidget.php:73
 msgid "Select popup"
 msgstr "Izberi pojavno okno"
 
-#: PopupWidget.php:85
+#: classes/PopupWidget.php:78
 msgid "Pick which popup this widget displays here."
 msgstr "Izberite, katero pojavno okno ta gradnik prikaže tukaj."
 
-#: PopupWidget.php:93
+#: classes/PopupWidget.php:86
 msgid "The fields below start blank, meaning this placement uses whatever is saved on the popup itself. Fill one in to override it for this placement only - the popup's own settings stay untouched."
 msgstr "Spodnja polja so na začetku prazna, kar pomeni, da ta postavitev uporablja, kar je shranjeno v samem pojavnem oknu. Izpolnite polje, da ga prepišete samo za to postavitev - lastne nastavitve pojavnega okna ostanejo nespremenjene."
 
-#: PopupWidget.php:105
+#: classes/PopupWidget.php:98
 msgid "— Use the popup's own setting —"
 msgstr "— Uporabi lastno nastavitev pojavnega okna —"
 
-#: PopupWidget.php:111
+#: classes/PopupWidget.php:104
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it, for this placement only."
 msgstr "Če je „Da“, klik na temno prekrivno ozadje za oknom to zapre, samo za to postavitev."
 
-#: PopupWidget.php:120 PopupWidget.php:132
+#: classes/PopupWidget.php:113
+#: classes/PopupWidget.php:125
 msgid "Use the popup's own setting"
 msgstr "Uporabi lastno nastavitev pojavnega okna"
 
-#: PopupWidget.php:123
+#: classes/PopupWidget.php:116
 msgid "Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup's own delay."
 msgstr "Število sekund čakanja po nalaganju strani, preden se okno prikaže tukaj. Pustite prazno za uporabo lastnega zamika pojavnega okna."
 
-#: PopupWidget.php:135
+#: classes/PopupWidget.php:128
 msgid "A custom CSS class to add just for this placement."
 msgstr "Razred CSS po meri, dodan samo za to postavitev."
 
-#: PopupWidget.php:144
-msgid "Popup visual settings"
-msgstr "Vizualne nastavitve pojavnega okna"
-
-#: PopupWidget.php:154
-msgid "Leave a field at its default/empty state to use the popup's own visual settings; set it to override just this placement. These apply instantly as you edit, with no delay."
-msgstr "Pustite polje v privzetem/praznem stanju za uporabo lastnih vizualnih nastavitev pojavnega okna; izpolnite ga, da prepišete samo to postavitev. Te spremembe se uveljavijo takoj med urejanjem, brez zamika."
-
-#: PopupWidget.php:189
-msgid "Overrides how wide the popup box appears, just for this placement."
-msgstr "Prepiše, kako široko se prikaže polje pojavnega okna, samo za to postavitev."
-
-#: PopupWidget.php:202
-msgid "Overrides the background color of the popup box itself."
-msgstr "Prepiše barvo ozadja samega polja pojavnega okna."
-
-#: PopupWidget.php:215
-msgid "Overrides the dark overlay color behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
-msgstr "Prepiše barvo temnega prekrivnega ozadja za oknom. Uporabite drsnik prosojnosti v izbirniku barv za polprosojen zaslon."
-
-#: PopupWidget.php:228
-msgid "Overrides the space around the outside of the popup box."
-msgstr "Prepiše prostor okoli zunanjosti polja pojavnega okna."
-
-#: PopupWidget.php:241
-msgid "Overrides the space between the popup box's edge and its content."
-msgstr "Prepiše prostor med robom polja pojavnega okna in njegovo vsebino."
-
-#: PopupWidget.php:256
+#: classes/PopupWidget.php:142
 msgid "— Select a popup —"
 msgstr "— Izberi pojavno okno —"
 
 #. translators: %d: popup ID
-#: PopupWidget.php:270 PublicClass.php:398
+#: classes/PopupWidget.php:158
+#: classes/PublicClass.php:554
 msgid "Popup #%d"
 msgstr "Pojavno okno #%d"
 
-#: PopupWidget.php:286
+#: classes/PopupWidget.php:173
 msgid "Please select a popup to display."
 msgstr "Izberite pojavno okno za prikaz."
 
-#: PublicClass.php:46 PublicClass.php:440 global.tpl.php:5
+#: classes/PublicClass.php:99
+#: classes/PublicClass.php:599
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
-#: PublicClass.php:50
+#: classes/PublicClass.php:104
 msgid "Edit Simple Popup"
 msgstr "Uredi Simple Popup"
 
-#: PublicClass.php:51
+#: classes/PublicClass.php:105
 msgid "New Simple Popup"
 msgstr "Nov Simple Popup"
 
-#: PublicClass.php:52
+#: classes/PublicClass.php:106
 msgid "View Simple Popup"
 msgstr "Ogled Simple Popup"
 
-#: PublicClass.php:53
+#: classes/PublicClass.php:107
 msgid "Search Simple Popups"
 msgstr "Iskanje Simple Popups"
 
-#: PublicClass.php:54
+#: classes/PublicClass.php:108
 msgid "No simple popups found"
 msgstr "Ni najdenih Simple Popups"
 
-#: PublicClass.php:55
+#: classes/PublicClass.php:109
 msgid "No simple popups found in Trash"
 msgstr "V smeteh ni najdenih Simple Popups"
 
-#: PublicClass.php:56
+#: classes/PublicClass.php:110
 msgid "All Simple Popups"
 msgstr "Vsi Simple Popups"
 
-#: PublicClass.php:76
+#: classes/PublicClass.php:142
 msgid "Category"
 msgstr "Kategorija"
 
-#: PublicClass.php:78
+#: classes/PublicClass.php:144
 msgid "All Categories"
 msgstr "Vse kategorije"
 
-#: PublicClass.php:79
+#: classes/PublicClass.php:145
 msgid "Edit Category"
 msgstr "Uredi kategorijo"
 
-#: PublicClass.php:80
+#: classes/PublicClass.php:146
 msgid "Update Category"
 msgstr "Posodobi kategorijo"
 
-#: PublicClass.php:81
+#: classes/PublicClass.php:147
 msgid "Add Category"
 msgstr "Dodaj kategorijo"
 
-#: PublicClass.php:82
+#: classes/PublicClass.php:148
 msgid "New Category"
 msgstr "Nova kategorija"
 
-#: PublicClass.php:374
+#: classes/PublicClass.php:572
 msgid "Edit Simple Popups"
 msgstr "Uredi Simple Popups"
 
-#: PublicClass.php:495
-msgid "Loading..."
-msgstr "Nalaganje..."
-
-#: functions.php:30
+#: includes/functions.php:254
 msgid "X (simple)"
 msgstr "X (preprost)"
 
-#: functions.php:34
+#: includes/functions.php:258
 msgid "X (bold)"
 msgstr "X (krepko)"
 
-#: functions.php:38
+#: includes/functions.php:262
 msgid "X in circle"
 msgstr "X v krogu"
 
-#: functions.php:42
+#: includes/functions.php:266
 msgid "X in square"
 msgstr "X v kvadratu"
 
-#: messager.tpl.php:8
-msgid "Errors"
-msgstr "Napake"
+#. Plugin Name of the plugin
+#: gazzit-simple-popup-everywhere.php
+msgid "GazzIT Simple Popup Everywhere"
+msgstr ""
 
-#: messager.tpl.php:25
-msgid "Messages"
-msgstr "Sporočila"
+#. Plugin URI of the plugin
+#: gazzit-simple-popup-everywhere.php
+msgid "https://spe.gazzit.nl"
+msgstr ""
+
+#. Description of the plugin
+#: gazzit-simple-popup-everywhere.php
+msgid "Lightweight popup builder for the WordPress Block Editor and Elementor. Show popups site-wide or anywhere via a shortcode or an Elementor widget."
+msgstr "Lahek graditelj pojavnih oken za urejevalnik blokov WordPress in Elementor. Prikažite pojavna okna na celotnem spletnem mestu ali kjer koli s kratko kodo ali gradnikom Elementor."
+
+#. Author of the plugin
+#: gazzit-simple-popup-everywhere.php
+msgid "GazzIT"
+msgstr ""
+
+#. Author URI of the plugin
+#: gazzit-simple-popup-everywhere.php
+msgid "https://www.gazzit.nl"
+msgstr ""
+
+#: admin/AdminClass.php:360
+msgid "Close button text color"
+msgstr "Barva besedila gumba za zapiranje"
+
+#: admin/AdminClass.php:361
+msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
+msgstr "Velja za napis gumba za zapiranje in za ikono, če je zgoraj izbrana »Ikona«."
+
+#: admin/AdminClass.php:366
+msgid "Default: black."
+msgstr "Privzeto: črna."
+
+#: admin/AdminClass.php:371
+msgid "Close button background color"
+msgstr "Barva ozadja gumba za zapiranje"
+
+#: admin/AdminClass.php:372
+msgid "Background of the close button. Applies whether the close button shows text or an icon."
+msgstr "Ozadje gumba za zapiranje. Velja za besedilo in ikono."
+
+#: admin/AdminClass.php:377
+#: admin/AdminClass.php:1261
+msgid "Default: transparent."
+msgstr "Privzeto: prosojno."
+
+#: admin/AdminClass.php:382
+msgid "Close button border radius"
+msgstr "Zaobljenost gumba za zapiranje"
+
+#: admin/AdminClass.php:383
+msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
+msgstr "Zaobljenost vogalov gumba za zapiranje v slikovnih pikah. Velja za besedilo in ikono."
+
+#: admin/AdminClass.php:392
+msgid "Default: 5px."
+msgstr "Privzeto: 5px."
+
+#: admin/AdminClass.php:1070
+#: admin/AdminClass.php:1268
+#: admin/AdminClass.php:1361
+msgid "Border Type"
+msgstr "Vrsta obrobe"
+
+#: admin/AdminClass.php:1078
+#: admin/AdminClass.php:1271
+#: admin/AdminClass.php:1364
+msgid "None"
+msgstr "Brez"
+
+#: admin/AdminClass.php:1079
+#: admin/AdminClass.php:1272
+#: admin/AdminClass.php:1365
+msgid "Solid"
+msgstr "Polna"
+
+#: admin/AdminClass.php:1080
+#: admin/AdminClass.php:1273
+#: admin/AdminClass.php:1366
+msgid "Double"
+msgstr "Dvojna"
+
+#: admin/AdminClass.php:1081
+#: admin/AdminClass.php:1274
+#: admin/AdminClass.php:1367
+msgid "Dotted"
+msgstr "Pikčasta"
+
+#: admin/AdminClass.php:1082
+#: admin/AdminClass.php:1275
+#: admin/AdminClass.php:1368
+msgid "Dashed"
+msgstr "Črtkana"
+
+#: admin/AdminClass.php:1083
+#: admin/AdminClass.php:1276
+#: admin/AdminClass.php:1369
+msgid "Groove"
+msgstr "Utor"
+
+#: admin/AdminClass.php:1089
+msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
+msgstr "Slog obrobe okoli pojavnega okna. Pustite prazno, da ohranite privzeto obrobo vtičnika."
+
+#: admin/AdminClass.php:1096
+#: admin/AdminClass.php:1289
+#: admin/AdminClass.php:1382
+msgid "Border Width"
+msgstr "Debelina obrobe"
+
+#: admin/AdminClass.php:1109
+#: admin/AdminClass.php:1302
+#: admin/AdminClass.php:1395
+msgid "Border Color"
+msgstr "Barva obrobe"
+
+#: admin/AdminClass.php:1122
+#: admin/AdminClass.php:1315
+#: admin/AdminClass.php:1408
+msgid "Border Radius"
+msgstr "Zaobljenost vogalov"
+
+#: admin/AdminClass.php:1128
+msgid "Corner rounding of the popup box itself."
+msgstr "Zaobljenost vogalov samega pojavnega okna."
+
+#: admin/AdminClass.php:1141
+msgid "Close button style"
+msgstr "Slog gumba za zapiranje"
+
+#: admin/AdminClass.php:1149
+msgid "Close button position"
+msgstr "Položaj gumba za zapiranje"
+
+#: admin/AdminClass.php:1152
+msgid "Right"
+msgstr "Desno"
+
+#: admin/AdminClass.php:1153
+msgid "Left"
+msgstr "Levo"
+
+#: admin/AdminClass.php:1156
+msgid "Which side of the popup the close button sits on. Default: right."
+msgstr "Na kateri strani pojavnega okna je gumb za zapiranje. Privzeto: desno."
+
+#: admin/AdminClass.php:1163
+msgid "Vertical offset"
+msgstr "Navpični odmik"
+
+#: admin/AdminClass.php:1180
+msgid "Distance from the top edge. Default: 10px."
+msgstr "Razdalja od zgornjega roba. Privzeto: 10px."
+
+#: admin/AdminClass.php:1187
+msgid "Horizontal offset"
+msgstr "Vodoravni odmik"
+
+#: admin/AdminClass.php:1204
+msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
+msgstr "Razdalja od levega/desnega roba (glede na izbrano stran). Privzeto: 10px."
+
+#: admin/AdminClass.php:1211
+msgid "Font size"
+msgstr "Velikost pisave"
+
+#: admin/AdminClass.php:1228
+msgid "Size of the close button text. Default: 13px."
+msgstr "Velikost besedila gumba za zapiranje. Privzeto: 13px."
+
+#: admin/AdminClass.php:1236
+msgid "Normal"
+msgstr "Običajno"
+
+#: admin/AdminClass.php:1242
+#: admin/AdminClass.php:1335
+msgid "Text Color"
+msgstr "Barva besedila"
+
+#: admin/AdminClass.php:1248
+msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
+msgstr "Velja za napis in za ikono, če je v nastavitvah pojavnega okna izbrana »Ikona«. Privzeto: črna."
+
+#: admin/AdminClass.php:1255
+#: admin/AdminClass.php:1348
+msgid "Background Color"
+msgstr "Barva ozadja"
+
+#: admin/AdminClass.php:1282
+msgid "Default: none."
+msgstr "Privzeto: brez."
+
+#: admin/AdminClass.php:1321
+msgid "Default: 5px on every corner."
+msgstr "Privzeto: 5px na vsakem vogalu."
+
+#: admin/AdminClass.php:1329
+msgid "Hover"
+msgstr "Ob prehodu"
+
+#: admin/AdminClass.php:1341
+msgid "Leave empty to keep the Normal-state color on hover."
+msgstr "Pustite prazno, da ob prehodu ohranite barvo običajnega stanja."
+
+#: admin/AdminClass.php:1354
+msgid "Leave empty to keep the Normal-state background on hover."
+msgstr "Pustite prazno, da ob prehodu ohranite ozadje običajnega stanja."
+
+#: admin/AdminClass.php:1375
+msgid "Leave unset to keep the Normal-state border type on hover."
+msgstr "Pustite prazno, da ob prehodu ohranite vrsto obrobe običajnega stanja."
+
+#: admin/AdminClass.php:1414
+msgid "Leave empty to keep the Normal-state radius on hover."
+msgstr "Pustite prazno, da ob prehodu ohranite zaobljenost običajnega stanja."
+
+#: templates/default/view/popup.tpl.php:254
+msgid "Close popup"
+msgstr "Zapri pojavno okno"
