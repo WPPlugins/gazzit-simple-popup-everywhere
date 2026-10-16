@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Română\n"
@@ -40,13 +40,13 @@ msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as
 msgstr "Numele fișierului devine slug-ul stilului: un fișier numit %1$s trebuie să folosească %2$s ca prefix de selector (vizând .popup, .close și/sau .splash în interior) - un prefix necorespunzător este motivul cel mai frecvent pentru care un stil personalizat nu face nimic, fără avertisment."
 
 #: admin/AdminClass.php:234
-#: admin/AdminClass.php:818
+#: admin/AdminClass.php:997
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Clasa ferestrei popup"
 
 #: admin/AdminClass.php:235
-#: admin/AdminClass.php:821
+#: admin/AdminClass.php:1000
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Adăugați o clasă CSS personalizată pentru a aplica acestui popup propriile stiluri."
 
@@ -54,167 +54,154 @@ msgstr "Adăugați o clasă CSS personalizată pentru a aplica acestui popup pro
 msgid "Optional extra CSS class for custom styling."
 msgstr "Clasă CSS suplimentară opțională pentru stilizare personalizată."
 
-#: admin/AdminClass.php:247
-#: admin/AdminClass.php:828
+#: admin/AdminClass.php:1149
 msgid "Popup position"
 msgstr "Poziția ferestrei popup"
 
-#: admin/AdminClass.php:248
-#: admin/AdminClass.php:835
-msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
-msgstr "„Implicit” afișează acest popup doar acolo unde îl plasați (shortcode sau widget). „În tot site-ul” îl afișează automat pe fiecare pagină."
-
-#: admin/AdminClass.php:252
-#: admin/AdminClass.php:312
-#: admin/AdminClass.php:831
+#: admin/AdminClass.php:381
 msgid "Default"
 msgstr "Implicit"
 
-#: admin/AdminClass.php:253
-#: admin/AdminClass.php:832
-msgid "Through website"
-msgstr "În tot site-ul"
-
-#: admin/AdminClass.php:260
-#: admin/AdminClass.php:842
+#: admin/AdminClass.php:329
+#: admin/AdminClass.php:1021
 msgid "Show popup"
 msgstr "Afișează popup"
 
-#: admin/AdminClass.php:261
+#: admin/AdminClass.php:330
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Controlează cât de des este afișat acest popup aceluiași vizitator."
 
-#: admin/AdminClass.php:265
-#: admin/AdminClass.php:849
+#: admin/AdminClass.php:334
+#: admin/AdminClass.php:1028
 msgid "Every time (on every page load)"
 msgstr "De fiecare dată (la fiecare încărcare a paginii)"
 
-#: admin/AdminClass.php:266
-#: admin/AdminClass.php:848
+#: admin/AdminClass.php:335
+#: admin/AdminClass.php:1027
 msgid "Once per visitor"
 msgstr "O dată per vizitator"
 
-#: admin/AdminClass.php:268
+#: admin/AdminClass.php:337
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "„O dată per vizitator” reține în browserul vizitatorului (localStorage) că l-a văzut deja, astfel încât nu va mai apărea la vizitele ulterioare din același browser. Ștergerea datelor browserului resetează acest lucru."
 
-#: admin/AdminClass.php:274
-#: admin/AdminClass.php:859
+#: admin/AdminClass.php:343
+#: admin/AdminClass.php:1038
 msgid "Remember for"
 msgstr "Reține pentru"
 
-#: admin/AdminClass.php:275
+#: admin/AdminClass.php:344
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Cât timp este reținut „O dată per vizitator” înainte ca popup-ul să poată fi afișat din nou."
 
-#: admin/AdminClass.php:282
-#: admin/AdminClass.php:864
+#: admin/AdminClass.php:351
+#: admin/AdminClass.php:1043
 msgid "A day"
 msgstr "O zi"
 
-#: admin/AdminClass.php:283
-#: admin/AdminClass.php:865
+#: admin/AdminClass.php:352
+#: admin/AdminClass.php:1044
 msgid "A week"
 msgstr "O săptămână"
 
-#: admin/AdminClass.php:284
-#: admin/AdminClass.php:863
+#: admin/AdminClass.php:353
+#: admin/AdminClass.php:1042
 msgid "A month"
 msgstr "O lună"
 
-#: admin/AdminClass.php:285
-#: admin/AdminClass.php:866
+#: admin/AdminClass.php:354
+#: admin/AdminClass.php:1045
 msgid "A year"
 msgstr "Un an"
 
-#: admin/AdminClass.php:286
-#: admin/AdminClass.php:867
+#: admin/AdminClass.php:355
+#: admin/AdminClass.php:1046
 msgid "Forever"
 msgstr "Pentru totdeauna"
 
-#: admin/AdminClass.php:288
+#: admin/AdminClass.php:357
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "După ce trece acest timp, popup-ul va putea fi afișat din nou aceluiași vizitator."
 
-#: admin/AdminClass.php:294
-#: admin/AdminClass.php:877
+#: admin/AdminClass.php:363
+#: admin/AdminClass.php:1056
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Închidere la clic pe fundal"
 
-#: admin/AdminClass.php:295
-#: admin/AdminClass.php:884
+#: admin/AdminClass.php:364
+#: admin/AdminClass.php:1064
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Dacă este „Da”, un clic pe suprapunerea întunecată din spatele popup-ului îl închide."
 
-#: admin/AdminClass.php:299
-#: admin/AdminClass.php:880
+#: admin/AdminClass.php:368
+#: admin/AdminClass.php:1059
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Da"
 
-#: admin/AdminClass.php:300
-#: admin/AdminClass.php:881
+#: admin/AdminClass.php:369
+#: admin/AdminClass.php:1060
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Nu"
 
-#: admin/AdminClass.php:307
-#: admin/AdminClass.php:891
+#: admin/AdminClass.php:376
+#: admin/AdminClass.php:1071
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Întârziere afișare popup (secunde)"
 
-#: admin/AdminClass.php:308
+#: admin/AdminClass.php:377
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Numărul de secunde de așteptare după încărcarea paginii înainte de afișarea popup-ului. „Implicit” îl afișează imediat."
 
-#: admin/AdminClass.php:324
-#: admin/AdminClass.php:911
+#: admin/AdminClass.php:393
+#: admin/AdminClass.php:1091
 msgid "Close button"
 msgstr "Buton de închidere"
 
-#: admin/AdminClass.php:325
-#: admin/AdminClass.php:919
+#: admin/AdminClass.php:394
+#: admin/AdminClass.php:1099
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Alegeți dacă butonul de închidere afișează text sau o pictogramă."
 
-#: admin/AdminClass.php:329
-#: admin/AdminClass.php:916
+#: admin/AdminClass.php:398
+#: admin/AdminClass.php:1096
 msgid "Text"
 msgstr "Text"
 
-#: admin/AdminClass.php:330
-#: admin/AdminClass.php:915
+#: admin/AdminClass.php:399
+#: admin/AdminClass.php:1095
 msgid "Icon"
 msgstr "Pictogramă"
 
-#: admin/AdminClass.php:336
-#: admin/AdminClass.php:926
+#: admin/AdminClass.php:405
+#: admin/AdminClass.php:1106
 msgid "Close button text"
 msgstr "Text buton de închidere"
 
-#: admin/AdminClass.php:337
-#: admin/AdminClass.php:931
+#: admin/AdminClass.php:406
+#: admin/AdminClass.php:1111
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Text personalizat pentru butonul de închidere. Lăsați gol pentru a folosi „Close”."
 
-#: admin/AdminClass.php:341
-#: admin/AdminClass.php:928
+#: admin/AdminClass.php:410
+#: admin/AdminClass.php:1108
 #: classes/PublicClass.php:338
 #: classes/PublicClass.php:360
-#: templates/default/view/popup.tpl.php:264
-#: templates/default/view/popup.tpl.php:267
+#: templates/default/view/popup.tpl.php:282
+#: templates/default/view/popup.tpl.php:285
 msgid "Close"
 msgstr "Închide"
 
-#: admin/AdminClass.php:347
-#: admin/AdminClass.php:953
+#: admin/AdminClass.php:416
+#: admin/AdminClass.php:1133
 msgid "Close button icon"
 msgstr "Pictogramă buton de închidere"
 
-#: admin/AdminClass.php:348
-#: admin/AdminClass.php:958
+#: admin/AdminClass.php:417
+#: admin/AdminClass.php:1138
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Alegeți una dintre pictogramele integrate pentru butonul de închidere."
 
@@ -228,56 +215,56 @@ msgstr "Adaugă Simple Popup"
 msgid "Categories"
 msgstr "Categorii"
 
-#: admin/AdminClass.php:781
-#: admin/AdminClass.php:968
+#: admin/AdminClass.php:960
+#: admin/AdminClass.php:1288
 msgid "Popup settings"
 msgstr "Setările popup-ului"
 
-#: admin/AdminClass.php:976
+#: admin/AdminClass.php:1296
 msgid "Popup width"
 msgstr "Lățimea popup-ului"
 
-#: admin/AdminClass.php:998
+#: admin/AdminClass.php:1318
 msgid "Sets how wide the popup box appears."
 msgstr "Stabilește cât de lată apare caseta popup-ului."
 
-#: admin/AdminClass.php:1004
+#: admin/AdminClass.php:1324
 msgid "Popup background"
 msgstr "Fundalul popup-ului"
 
-#: admin/AdminClass.php:1009
+#: admin/AdminClass.php:1329
 msgid "Background color of the popup box itself."
 msgstr "Culoarea de fundal a casetei popup-ului."
 
-#: admin/AdminClass.php:1015
+#: admin/AdminClass.php:1335
 msgid "Popup background curtain"
 msgstr "Voal de fundal al popup-ului"
 
-#: admin/AdminClass.php:1020
+#: admin/AdminClass.php:1340
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Culoarea suprapunerii întunecate din spatele popup-ului. Utilizați cursorul de opacitate din selectorul de culori pentru un voal semitransparent."
 
-#: admin/AdminClass.php:1027
+#: admin/AdminClass.php:1347
 msgid "Popup margin"
 msgstr "Marginea popup-ului"
 
-#: admin/AdminClass.php:1041
+#: admin/AdminClass.php:1361
 msgid "Extra space around the outside of the popup box."
 msgstr "Spațiu suplimentar în jurul exteriorului casetei popup-ului."
 
-#: admin/AdminClass.php:1048
+#: admin/AdminClass.php:1368
 msgid "Popup padding"
 msgstr "Interiorul popup-ului (padding)"
 
-#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1383
 msgid "Space between the popup box's edge and its content."
 msgstr "Spațiul dintre marginea casetei popup-ului și conținutul acesteia."
 
-#: admin/AdminClass.php:852
+#: admin/AdminClass.php:1031
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "„O dată per vizitator” folosește stocarea browserului vizitatorului pentru a reține că l-a văzut deja."
 
-#: admin/AdminClass.php:904
+#: admin/AdminClass.php:1084
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Numărul de secunde de așteptare după încărcarea paginii înainte de afișarea popup-ului. 0 îl afișează imediat."
 
@@ -287,7 +274,7 @@ msgstr "Numărul de secunde de așteptare după încărcarea paginii înainte de
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1427
+#: admin/AdminClass.php:1747
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -444,201 +431,325 @@ msgstr ""
 msgid "https://www.gazzit.nl"
 msgstr ""
 
-#: admin/AdminClass.php:360
+#: admin/AdminClass.php:429
 msgid "Close button text color"
 msgstr "Culoarea textului butonului de închidere"
 
-#: admin/AdminClass.php:361
+#: admin/AdminClass.php:430
 msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
 msgstr "Se aplică etichetei butonului de închidere și pictogramei, dacă mai sus este selectat „Pictogramă”."
 
-#: admin/AdminClass.php:366
+#: admin/AdminClass.php:435
 msgid "Default: black."
 msgstr "Implicit: negru."
 
-#: admin/AdminClass.php:371
+#: admin/AdminClass.php:440
 msgid "Close button background color"
 msgstr "Culoarea fundalului butonului de închidere"
 
-#: admin/AdminClass.php:372
+#: admin/AdminClass.php:441
 msgid "Background of the close button. Applies whether the close button shows text or an icon."
 msgstr "Fundalul butonului de închidere. Se aplică atât textului, cât și pictogramei."
 
-#: admin/AdminClass.php:377
-#: admin/AdminClass.php:1261
+#: admin/AdminClass.php:446
+#: admin/AdminClass.php:1581
 msgid "Default: transparent."
 msgstr "Implicit: transparent."
 
-#: admin/AdminClass.php:382
+#: admin/AdminClass.php:451
 msgid "Close button border radius"
 msgstr "Rotunjirea butonului de închidere"
 
-#: admin/AdminClass.php:383
+#: admin/AdminClass.php:452
 msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
 msgstr "Rotunjirea colțurilor butonului de închidere, în pixeli. Se aplică atât textului, cât și pictogramei."
 
-#: admin/AdminClass.php:392
+#: admin/AdminClass.php:461
 msgid "Default: 5px."
 msgstr "Implicit: 5px."
 
-#: admin/AdminClass.php:1070
-#: admin/AdminClass.php:1268
-#: admin/AdminClass.php:1361
+#: admin/AdminClass.php:1390
+#: admin/AdminClass.php:1588
+#: admin/AdminClass.php:1681
 msgid "Border Type"
 msgstr "Tip chenar"
 
-#: admin/AdminClass.php:1078
-#: admin/AdminClass.php:1271
-#: admin/AdminClass.php:1364
+#: admin/AdminClass.php:1398
+#: admin/AdminClass.php:1591
+#: admin/AdminClass.php:1684
 msgid "None"
 msgstr "Fără"
 
-#: admin/AdminClass.php:1079
-#: admin/AdminClass.php:1272
-#: admin/AdminClass.php:1365
+#: admin/AdminClass.php:1399
+#: admin/AdminClass.php:1592
+#: admin/AdminClass.php:1685
 msgid "Solid"
 msgstr "Continuu"
 
-#: admin/AdminClass.php:1080
-#: admin/AdminClass.php:1273
-#: admin/AdminClass.php:1366
+#: admin/AdminClass.php:1400
+#: admin/AdminClass.php:1593
+#: admin/AdminClass.php:1686
 msgid "Double"
 msgstr "Dublu"
 
-#: admin/AdminClass.php:1081
-#: admin/AdminClass.php:1274
-#: admin/AdminClass.php:1367
+#: admin/AdminClass.php:1401
+#: admin/AdminClass.php:1594
+#: admin/AdminClass.php:1687
 msgid "Dotted"
 msgstr "Punctat"
 
-#: admin/AdminClass.php:1082
-#: admin/AdminClass.php:1275
-#: admin/AdminClass.php:1368
+#: admin/AdminClass.php:1402
+#: admin/AdminClass.php:1595
+#: admin/AdminClass.php:1688
 msgid "Dashed"
 msgstr "Întrerupt"
 
-#: admin/AdminClass.php:1083
-#: admin/AdminClass.php:1276
-#: admin/AdminClass.php:1369
+#: admin/AdminClass.php:1403
+#: admin/AdminClass.php:1596
+#: admin/AdminClass.php:1689
 msgid "Groove"
 msgstr "Canelură"
 
-#: admin/AdminClass.php:1089
+#: admin/AdminClass.php:1409
 msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
 msgstr "Stilul chenarului din jurul pop-up-ului. Lasă gol pentru a păstra chenarul implicit al modulului."
 
-#: admin/AdminClass.php:1096
-#: admin/AdminClass.php:1289
-#: admin/AdminClass.php:1382
+#: admin/AdminClass.php:1416
+#: admin/AdminClass.php:1609
+#: admin/AdminClass.php:1702
 msgid "Border Width"
 msgstr "Lățime chenar"
 
-#: admin/AdminClass.php:1109
-#: admin/AdminClass.php:1302
-#: admin/AdminClass.php:1395
+#: admin/AdminClass.php:1429
+#: admin/AdminClass.php:1622
+#: admin/AdminClass.php:1715
 msgid "Border Color"
 msgstr "Culoare chenar"
 
-#: admin/AdminClass.php:1122
-#: admin/AdminClass.php:1315
-#: admin/AdminClass.php:1408
+#: admin/AdminClass.php:1442
+#: admin/AdminClass.php:1635
+#: admin/AdminClass.php:1728
 msgid "Border Radius"
 msgstr "Rotunjire colțuri"
 
-#: admin/AdminClass.php:1128
+#: admin/AdminClass.php:1448
 msgid "Corner rounding of the popup box itself."
 msgstr "Rotunjirea colțurilor pop-up-ului."
 
-#: admin/AdminClass.php:1141
+#: admin/AdminClass.php:1461
 msgid "Close button style"
 msgstr "Stilul butonului de închidere"
 
-#: admin/AdminClass.php:1149
+#: admin/AdminClass.php:1469
 msgid "Close button position"
 msgstr "Poziția butonului de închidere"
 
-#: admin/AdminClass.php:1152
+#: admin/AdminClass.php:900
+#: admin/AdminClass.php:908
+#: admin/AdminClass.php:1472
 msgid "Right"
 msgstr "Dreapta"
 
-#: admin/AdminClass.php:1153
+#: admin/AdminClass.php:899
+#: admin/AdminClass.php:907
+#: admin/AdminClass.php:1473
 msgid "Left"
 msgstr "Stânga"
 
-#: admin/AdminClass.php:1156
+#: admin/AdminClass.php:1476
 msgid "Which side of the popup the close button sits on. Default: right."
 msgstr "Pe ce parte a pop-up-ului se află butonul de închidere. Implicit: dreapta."
 
-#: admin/AdminClass.php:1163
+#: admin/AdminClass.php:1483
 msgid "Vertical offset"
 msgstr "Decalaj vertical"
 
-#: admin/AdminClass.php:1180
+#: admin/AdminClass.php:1500
 msgid "Distance from the top edge. Default: 10px."
 msgstr "Distanța față de marginea de sus. Implicit: 10px."
 
-#: admin/AdminClass.php:1187
+#: admin/AdminClass.php:1507
 msgid "Horizontal offset"
 msgstr "Decalaj orizontal"
 
-#: admin/AdminClass.php:1204
+#: admin/AdminClass.php:1524
 msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
 msgstr "Distanța față de marginea stângă/dreaptă (în funcție de partea aleasă). Implicit: 10px."
 
-#: admin/AdminClass.php:1211
+#: admin/AdminClass.php:1531
 msgid "Font size"
 msgstr "Dimensiune font"
 
-#: admin/AdminClass.php:1228
+#: admin/AdminClass.php:1548
 msgid "Size of the close button text. Default: 13px."
 msgstr "Dimensiunea textului butonului de închidere. Implicit: 13px."
 
-#: admin/AdminClass.php:1236
+#: admin/AdminClass.php:1556
 msgid "Normal"
 msgstr "Normal"
 
-#: admin/AdminClass.php:1242
-#: admin/AdminClass.php:1335
+#: admin/AdminClass.php:1562
+#: admin/AdminClass.php:1655
 msgid "Text Color"
 msgstr "Culoare text"
 
-#: admin/AdminClass.php:1248
+#: admin/AdminClass.php:1568
 msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
 msgstr "Se aplică etichetei și pictogramei, dacă în setările pop-up-ului este selectat „Pictogramă”. Implicit: negru."
 
-#: admin/AdminClass.php:1255
-#: admin/AdminClass.php:1348
+#: admin/AdminClass.php:1575
+#: admin/AdminClass.php:1668
 msgid "Background Color"
 msgstr "Culoare fundal"
 
-#: admin/AdminClass.php:1282
+#: admin/AdminClass.php:1602
 msgid "Default: none."
 msgstr "Implicit: niciuna."
 
-#: admin/AdminClass.php:1321
+#: admin/AdminClass.php:1641
 msgid "Default: 5px on every corner."
 msgstr "Implicit: 5px la fiecare colț."
 
-#: admin/AdminClass.php:1329
+#: admin/AdminClass.php:1649
 msgid "Hover"
 msgstr "La trecerea cursorului"
 
-#: admin/AdminClass.php:1341
+#: admin/AdminClass.php:1661
 msgid "Leave empty to keep the Normal-state color on hover."
 msgstr "Lasă gol pentru a păstra culoarea stării normale la trecerea cursorului."
 
-#: admin/AdminClass.php:1354
+#: admin/AdminClass.php:1674
 msgid "Leave empty to keep the Normal-state background on hover."
 msgstr "Lasă gol pentru a păstra fundalul stării normale la trecerea cursorului."
 
-#: admin/AdminClass.php:1375
+#: admin/AdminClass.php:1695
 msgid "Leave unset to keep the Normal-state border type on hover."
 msgstr "Lasă gol pentru a păstra tipul de chenar al stării normale la trecerea cursorului."
 
-#: admin/AdminClass.php:1414
+#: admin/AdminClass.php:1734
 msgid "Leave empty to keep the Normal-state radius on hover."
 msgstr "Lasă gol pentru a păstra rotunjirea stării normale la trecerea cursorului."
 
-#: templates/default/view/popup.tpl.php:254
+#: templates/default/view/popup.tpl.php:272
 msgid "Close popup"
 msgstr "Închide fereastra pop-up"
+
+#: admin/AdminClass.php:247
+#: admin/AdminClass.php:1007
+msgid "Show on"
+msgstr "Afișează pe"
+
+#: admin/AdminClass.php:248
+#: admin/AdminClass.php:1014
+msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
+msgstr "„Doar unde este plasat” afișează acest popup doar acolo unde îl inserezi (shortcode sau widget). „Fiecare pagină” îl afișează automat pe toate paginile."
+
+#: admin/AdminClass.php:252
+#: admin/AdminClass.php:1010
+msgid "Only where placed"
+msgstr "Doar unde este plasat"
+
+#: admin/AdminClass.php:253
+#: admin/AdminClass.php:1011
+msgid "Every page"
+msgstr "Fiecare pagină"
+
+#: admin/AdminClass.php:267
+#: admin/AdminClass.php:1157
+msgid "Position mode"
+msgstr "Mod de poziționare"
+
+#: admin/AdminClass.php:268
+#: admin/AdminClass.php:1164
+msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
+msgstr "„Fix” menține popup-ul pe loc pe ecran în timp ce pagina se derulează. „Absolut” îl deschide acolo unde se află vizitatorul pe pagină, apoi se derulează odată cu pagina."
+
+#: admin/AdminClass.php:271
+#: admin/AdminClass.php:1160
+msgid "Fixed (stays on screen)"
+msgstr "Fix (rămâne pe ecran)"
+
+#: admin/AdminClass.php:272
+#: admin/AdminClass.php:1161
+msgid "Absolute (scrolls with the page)"
+msgstr "Absolut (se derulează cu pagina)"
+
+#: admin/AdminClass.php:278
+#: admin/AdminClass.php:1171
+msgid "Position on screen"
+msgstr "Poziție pe ecran"
+
+#: admin/AdminClass.php:289
+#: admin/AdminClass.php:1182
+msgid "Horizontal position"
+msgstr "Poziție orizontală"
+
+#: admin/AdminClass.php:310
+#: admin/AdminClass.php:1262
+msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
+msgstr "Distanța față de marginea ecranului, în pixeli (implicit: 20). Pe telefoane, distanțele mari sunt reduse automat, astfel încât popup-ul să încapă mereu pe ecran."
+
+#: admin/AdminClass.php:315
+#: admin/AdminClass.php:1270
+msgid "Overlay"
+msgstr "Suprapunere"
+
+#: admin/AdminClass.php:316
+#: admin/AdminClass.php:1278
+msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
+msgstr "„Ascunde” elimină fundalul întunecat din spatele popup-ului, astfel încât vizitatorii pot folosi în continuare pagina cât timp este deschis."
+
+#: admin/AdminClass.php:319
+#: admin/AdminClass.php:1273
+msgid "Show"
+msgstr "Afișează"
+
+#: admin/AdminClass.php:320
+#: admin/AdminClass.php:1274
+msgid "Hide"
+msgstr "Ascunde"
+
+#: admin/AdminClass.php:898
+#: admin/AdminClass.php:904
+msgid "Center"
+msgstr "Centru"
+
+#: admin/AdminClass.php:905
+msgid "Top"
+msgstr "Sus"
+
+#: admin/AdminClass.php:906
+msgid "Bottom"
+msgstr "Jos"
+
+#: admin/AdminClass.php:909
+msgid "Top left"
+msgstr "Sus stânga"
+
+#: admin/AdminClass.php:910
+msgid "Top right"
+msgstr "Sus dreapta"
+
+#: admin/AdminClass.php:911
+msgid "Bottom left"
+msgstr "Jos stânga"
+
+#: admin/AdminClass.php:912
+msgid "Bottom right"
+msgstr "Jos dreapta"
+
+#: admin/AdminClass.php:923
+msgid "Offset from top"
+msgstr "Distanță de sus"
+
+#: admin/AdminClass.php:924
+msgid "Offset from bottom"
+msgstr "Distanță de jos"
+
+#: admin/AdminClass.php:925
+msgid "Offset from left"
+msgstr "Distanță din stânga"
+
+#: admin/AdminClass.php:926
+msgid "Offset from right"
+msgstr "Distanță din dreapta"

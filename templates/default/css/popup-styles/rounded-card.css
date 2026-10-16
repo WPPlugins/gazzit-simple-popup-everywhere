@@ -3,6 +3,9 @@
     border: none;
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+
+.gazzit_simplepopup.popup-style-rounded-card .gsp-body {
     padding: 10px;
 }
 

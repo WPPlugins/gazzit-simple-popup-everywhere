@@ -20,3 +20,26 @@
 .gazzit_simplepopup.popup-style-dark-mode .close:hover {
     background: #3a3a3a;
 }
+
+/* Headings and Elementor text widgets otherwise keep the theme's (dark) colors. */
+.gazzit_simplepopup.popup-style-dark-mode .popup h1,
+.gazzit_simplepopup.popup-style-dark-mode .popup h2,
+.gazzit_simplepopup.popup-style-dark-mode .popup h3,
+.gazzit_simplepopup.popup-style-dark-mode .popup h4,
+.gazzit_simplepopup.popup-style-dark-mode .popup h5,
+.gazzit_simplepopup.popup-style-dark-mode .popup h6,
+.gazzit_simplepopup.popup-style-dark-mode .popup .elementor-heading-title {
+    color: #ffffff;
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .popup .elementor-widget-text-editor {
+    color: inherit;
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .gsp-body {
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.gazzit_simplepopup.popup-style-dark-mode .gsp-body::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+}

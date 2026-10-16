@@ -243,16 +243,85 @@ class AdminClass {
 
 			<div class="gazzit-simplepopup-field">
 				<label for="settings-gazzit-simplepopup-position">
-					<span class="dashicons dashicons-align-center" aria-hidden="true"></span>
-					<?php esc_html_e( 'Popup position', 'gazzit-simple-popup-everywhere' ); ?>
-					<?php $this->tooltip( __( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ) ); ?>
+					<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>
+					<?php esc_html_e( 'Show on', 'gazzit-simple-popup-everywhere' ); ?>
+					<?php $this->tooltip( __( '"Only where placed" shows this popup only where you place it (shortcode or widget). "Every page" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ) ); ?>
 				</label>
 				<?php $position = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_position', true ); ?>
 				<select class="widefat" name="settings-gazzit-simplepopup-position" id="settings-gazzit-simplepopup-position">
-					<option value="default" <?php selected( $position, 'default' ); ?>><?php esc_html_e( 'Default', 'gazzit-simple-popup-everywhere' ); ?></option>
-					<option value="website" <?php selected( $position, 'website' ); ?>><?php esc_html_e( 'Through website', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="default" <?php selected( $position, 'default' ); ?>><?php esc_html_e( 'Only where placed', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="website" <?php selected( $position, 'website' ); ?>><?php esc_html_e( 'Every page', 'gazzit-simple-popup-everywhere' ); ?></option>
 				</select>
 			</div>
+
+			<hr class="gazzit-simplepopup-divider"/>
+
+			<?php
+			$gazzit_simplepopup_layout = gazzit_simplepopupGetLayout( $post->ID );
+			$gazzit_simplepopup_fixed  = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_position_fixed', true );
+			$gazzit_simplepopup_abs    = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_position_absolute', true );
+			?>
+			<div class="gazzit-simplepopup-field">
+				<label for="settings-gazzit-simplepopup-position-mode">
+					<span class="dashicons dashicons-move" aria-hidden="true"></span>
+					<?php esc_html_e( 'Position mode', 'gazzit-simple-popup-everywhere' ); ?>
+					<?php $this->tooltip( __( '"Fixed" keeps the popup in place on the screen while the page scrolls. "Absolute" opens it where the visitor currently is on the page, and it then scrolls away with the page.', 'gazzit-simple-popup-everywhere' ) ); ?>
+				</label>
+				<select class="widefat" name="settings-gazzit-simplepopup-position-mode" id="settings-gazzit-simplepopup-position-mode">
+					<option value="fixed" <?php selected( $gazzit_simplepopup_layout['mode'], 'fixed' ); ?>><?php esc_html_e( 'Fixed (stays on screen)', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="absolute" <?php selected( $gazzit_simplepopup_layout['mode'], 'absolute' ); ?>><?php esc_html_e( 'Absolute (scrolls with the page)', 'gazzit-simple-popup-everywhere' ); ?></option>
+				</select>
+			</div>
+
+			<div class="gazzit-simplepopup-field gazzit-simplepopup-mode-option" data-position-mode="fixed">
+				<label for="settings-gazzit-simplepopup-position-fixed">
+					<?php esc_html_e( 'Position on screen', 'gazzit-simple-popup-everywhere' ); ?>
+				</label>
+				<select class="widefat" name="settings-gazzit-simplepopup-position-fixed" id="settings-gazzit-simplepopup-position-fixed">
+					<?php foreach ( self::position_labels() as $gazzit_simplepopup_pos_slug => $gazzit_simplepopup_pos_label ) : ?>
+						<option value="<?php echo esc_attr( $gazzit_simplepopup_pos_slug ); ?>" <?php selected( $gazzit_simplepopup_fixed ? $gazzit_simplepopup_fixed : 'center', $gazzit_simplepopup_pos_slug ); ?>><?php echo esc_html( $gazzit_simplepopup_pos_label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+
+			<div class="gazzit-simplepopup-field gazzit-simplepopup-mode-option" data-position-mode="absolute">
+				<label for="settings-gazzit-simplepopup-position-absolute">
+					<?php esc_html_e( 'Horizontal position', 'gazzit-simple-popup-everywhere' ); ?>
+				</label>
+				<select class="widefat" name="settings-gazzit-simplepopup-position-absolute" id="settings-gazzit-simplepopup-position-absolute">
+					<?php foreach ( self::position_labels( 'absolute' ) as $gazzit_simplepopup_pos_slug => $gazzit_simplepopup_pos_label ) : ?>
+						<option value="<?php echo esc_attr( $gazzit_simplepopup_pos_slug ); ?>" <?php selected( $gazzit_simplepopup_abs ? $gazzit_simplepopup_abs : 'center', $gazzit_simplepopup_pos_slug ); ?>><?php echo esc_html( $gazzit_simplepopup_pos_label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+
+			<?php foreach ( self::offset_labels() as $gazzit_simplepopup_side => $gazzit_simplepopup_side_label ) : ?>
+				<div class="gazzit-simplepopup-field gazzit-simplepopup-offset-option" data-offset="<?php echo esc_attr( $gazzit_simplepopup_side ); ?>">
+					<label for="settings-gazzit-simplepopup-offset-<?php echo esc_attr( $gazzit_simplepopup_side ); ?>">
+						<?php echo esc_html( $gazzit_simplepopup_side_label ); ?>
+					</label>
+					<input type="number" min="0" max="1000" step="1"
+							name="settings-gazzit-simplepopup-offset-<?php echo esc_attr( $gazzit_simplepopup_side ); ?>"
+							id="settings-gazzit-simplepopup-offset-<?php echo esc_attr( $gazzit_simplepopup_side ); ?>"
+							value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_offset_' . $gazzit_simplepopup_side, true ) ); ?>"
+							placeholder="<?php echo esc_attr( gazzit_simplepopupDefaultOffset() ); ?>"/> px
+				</div>
+			<?php endforeach; ?>
+			<p class="description gazzit-simplepopup-offset-note"><?php esc_html_e( 'Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen.', 'gazzit-simple-popup-everywhere' ); ?></p>
+
+			<div class="gazzit-simplepopup-field">
+				<label for="settings-gazzit-simplepopup-overlay">
+					<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
+					<?php esc_html_e( 'Overlay', 'gazzit-simple-popup-everywhere' ); ?>
+					<?php $this->tooltip( __( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ) ); ?>
+				</label>
+				<select class="widefat" name="settings-gazzit-simplepopup-overlay" id="settings-gazzit-simplepopup-overlay">
+					<option value="show" <?php selected( $gazzit_simplepopup_layout['overlay'], 'show' ); ?>><?php esc_html_e( 'Show', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="hide" <?php selected( $gazzit_simplepopup_layout['overlay'], 'hide' ); ?>><?php esc_html_e( 'Hide', 'gazzit-simple-popup-everywhere' ); ?></option>
+				</select>
+			</div>
+
+			<hr class="gazzit-simplepopup-divider"/>
 
 			<div class="gazzit-simplepopup-field">
 				<label for="settings-gazzit-simplepopup-show-frequency">
@@ -288,7 +357,7 @@ class AdminClass {
 				<p class="description"><?php esc_html_e( 'After this much time passes, the popup will be allowed to show again to the same visitor.', 'gazzit-simple-popup-everywhere' ); ?></p>
 			</div>
 
-			<div class="gazzit-simplepopup-field">
+			<div class="gazzit-simplepopup-field gazzit-simplepopup-overlay-option" data-overlay="show">
 				<label for="settings-gazzit-simplepopup-splash-close">
 					<span class="dashicons dashicons-dismiss" aria-hidden="true"></span>
 					<?php esc_html_e( 'Popup splash close', 'gazzit-simple-popup-everywhere' ); ?>
@@ -570,6 +639,25 @@ class AdminClass {
 		$this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_offset_horizontal', $gazzit_simplepopup_offset_h );
 		$gazzit_simplepopup_font_size = ( is_array( $close_font_size_raw ) && isset( $close_font_size_raw['size'] ) && '' !== $close_font_size_raw['size'] ) ? absint( $close_font_size_raw['size'] ) : '';
 		$this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_close_font_size', $gazzit_simplepopup_font_size );
+
+		// Layout: position mode, positions, offsets and overlay.
+		$gazzit_simplepopup_layout_keys = array(
+			'position_mode'     => 'fixed',
+			'position_fixed'    => 'center',
+			'position_absolute' => 'center',
+			'overlay'           => 'show',
+		);
+		foreach ( $gazzit_simplepopup_layout_keys as $gazzit_simplepopup_key => $gazzit_simplepopup_fallback ) {
+			$gazzit_simplepopup_value = array_key_exists( 'gazzit_simplepopup_' . $gazzit_simplepopup_key, $page_settings ) ? $page_settings[ 'gazzit_simplepopup_' . $gazzit_simplepopup_key ] : $gazzit_simplepopup_defaults[ $gazzit_simplepopup_key ];
+			$this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_' . $gazzit_simplepopup_key, $this->sanitize_layout_value( $gazzit_simplepopup_value, $gazzit_simplepopup_key, $gazzit_simplepopup_fallback ) );
+		}
+		foreach ( array( 'top', 'bottom', 'left', 'right' ) as $gazzit_simplepopup_side ) {
+			$gazzit_simplepopup_raw = array_key_exists( 'gazzit_simplepopup_offset_' . $gazzit_simplepopup_side, $page_settings ) ? $page_settings[ 'gazzit_simplepopup_offset_' . $gazzit_simplepopup_side ] : null;
+			$gazzit_simplepopup_px  = ( is_array( $gazzit_simplepopup_raw ) && isset( $gazzit_simplepopup_raw['size'] ) && '' !== $gazzit_simplepopup_raw['size'] )
+					? min( 1000, absint( $gazzit_simplepopup_raw['size'] ) )
+					: $gazzit_simplepopup_defaults['offset'];
+			$this->saveMetaDB( $post_id, 'settings_gazzit_simplepopup_offset_' . $gazzit_simplepopup_side, $gazzit_simplepopup_px );
+		}
 	}
 
 	/* Save the meta box’s post metadata. */
@@ -656,6 +744,26 @@ class AdminClass {
 		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_bg_color', $close_bg_color );
 		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_border_radius', $close_border_radius );
 
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified at the top of this method.
+		$position_mode     = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-mode'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-mode'] ) : '', 'position_mode', 'fixed' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
+		$position_fixed    = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-fixed'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-fixed'] ) : '', 'position_fixed', 'center' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
+		$position_absolute = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-absolute'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-absolute'] ) : '', 'position_absolute', 'center' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
+		$overlay           = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-overlay'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-overlay'] ) : '', 'overlay', 'show' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
+		$offsets           = array();
+		foreach ( array( 'top', 'bottom', 'left', 'right' ) as $side ) {
+			$raw              = isset( $_POST[ 'settings-gazzit-simplepopup-offset-' . $side ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'settings-gazzit-simplepopup-offset-' . $side ] ) ) : '';
+			$offsets[ $side ] = ( '' !== $raw && is_numeric( $raw ) ) ? min( 1000, absint( $raw ) ) : '';
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_mode', $position_mode );
+		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_fixed', $position_fixed );
+		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_absolute', $position_absolute );
+		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_overlay', $overlay );
+		foreach ( $offsets as $side => $offset ) {
+			$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_offset_' . $side, $offset );
+		}
+
 		// Also mirror these values directly into Elementor's OWN settings
 		// storage (_elementor_page_settings), not just our own meta keys.
 		// Without this, a popup that was only ever configured via this
@@ -695,6 +803,17 @@ class AdminClass {
 				'left'     => $close_border_radius_number,
 				'isLinked' => true,
 			) : '';
+
+			$elementor_page_settings['gazzit_simplepopup_position_mode']     = $position_mode;
+			$elementor_page_settings['gazzit_simplepopup_position_fixed']    = $position_fixed;
+			$elementor_page_settings['gazzit_simplepopup_position_absolute'] = $position_absolute;
+			$elementor_page_settings['gazzit_simplepopup_overlay']           = $overlay;
+			foreach ( $offsets as $side => $offset ) {
+				$elementor_page_settings[ 'gazzit_simplepopup_offset_' . $side ] = array(
+					'unit' => 'px',
+					'size' => ( '' !== $offset ) ? $offset : gazzit_simplepopupDefaultOffset(),
+				);
+			}
 
 			update_post_meta( $post_id, '_elementor_page_settings', $elementor_page_settings );
 		}
@@ -759,7 +878,67 @@ class AdminClass {
 			'close_type'         => 'icon',
 			'close_icon'         => 'circle-x',
 			'close_position'     => 'right',
+			'position_mode'      => 'fixed',
+			'position_fixed'     => 'center',
+			'position_absolute'  => 'center',
+			'offset'             => gazzit_simplepopupDefaultOffset(),
+			'overlay'            => 'show',
 		);
+	}
+
+	/**
+	 * Translated labels of the popup positions.
+	 *
+	 * @param string $mode 'fixed' (9 positions) or 'absolute' (3 positions).
+	 * @return array Slug => label.
+	 */
+	public static function position_labels( $mode = 'fixed' ) {
+		if ( 'absolute' === $mode ) {
+			return array(
+				'center' => __( 'Center', 'gazzit-simple-popup-everywhere' ),
+				'left'   => __( 'Left', 'gazzit-simple-popup-everywhere' ),
+				'right'  => __( 'Right', 'gazzit-simple-popup-everywhere' ),
+			);
+		}
+		return array(
+			'center'       => __( 'Center', 'gazzit-simple-popup-everywhere' ),
+			'top'          => __( 'Top', 'gazzit-simple-popup-everywhere' ),
+			'bottom'       => __( 'Bottom', 'gazzit-simple-popup-everywhere' ),
+			'left'         => __( 'Left', 'gazzit-simple-popup-everywhere' ),
+			'right'        => __( 'Right', 'gazzit-simple-popup-everywhere' ),
+			'top-left'     => __( 'Top left', 'gazzit-simple-popup-everywhere' ),
+			'top-right'    => __( 'Top right', 'gazzit-simple-popup-everywhere' ),
+			'bottom-left'  => __( 'Bottom left', 'gazzit-simple-popup-everywhere' ),
+			'bottom-right' => __( 'Bottom right', 'gazzit-simple-popup-everywhere' ),
+		);
+	}
+
+	/**
+	 * Translated labels of the offset fields.
+	 *
+	 * @return array Side => label.
+	 */
+	public static function offset_labels() {
+		return array(
+			'top'    => __( 'Offset from top', 'gazzit-simple-popup-everywhere' ),
+			'bottom' => __( 'Offset from bottom', 'gazzit-simple-popup-everywhere' ),
+			'left'   => __( 'Offset from left', 'gazzit-simple-popup-everywhere' ),
+			'right'  => __( 'Offset from right', 'gazzit-simple-popup-everywhere' ),
+		);
+	}
+
+	/**
+	 * Sanitize a layout select value against its allowed list.
+	 *
+	 * @param mixed  $value    Raw value.
+	 * @param string $option   Key of gazzit_simplepopupGetLayoutOptions().
+	 * @param string $fallback Value used when $value is not allowed.
+	 * @return string
+	 */
+	private function sanitize_layout_value( $value, $option, $fallback ) {
+		$options = gazzit_simplepopupGetLayoutOptions();
+		$value   = sanitize_key( (string) $value );
+		return in_array( $value, $options[ $option ], true ) ? $value : $fallback;
 	}
 
 	public function register_document_controls( $document ) {
@@ -825,14 +1004,14 @@ class AdminClass {
 		$document->add_control(
 			'gazzit_simplepopup_position',
 			array(
-				'label'       => esc_html__( 'Popup position', 'gazzit-simple-popup-everywhere' ),
+				'label'       => esc_html__( 'Show on', 'gazzit-simple-popup-everywhere' ),
 				'type'        => \Elementor\Controls_Manager::SELECT,
 				'options'     => array(
-					'default' => esc_html__( 'Default', 'gazzit-simple-popup-everywhere' ),
-					'website' => esc_html__( 'Through website', 'gazzit-simple-popup-everywhere' ),
+					'default' => esc_html__( 'Only where placed', 'gazzit-simple-popup-everywhere' ),
+					'website' => esc_html__( 'Every page', 'gazzit-simple-popup-everywhere' ),
 				),
 				'default'     => 'default',
-				'description' => esc_html__( '"Default" only shows this popup where you place it (shortcode or widget). "Through website" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ),
+				'description' => esc_html__( '"Only where placed" shows this popup only where you place it (shortcode or widget). "Every page" makes it appear automatically on every page.', 'gazzit-simple-popup-everywhere' ),
 			)
 		);
 
@@ -881,6 +1060,7 @@ class AdminClass {
 					'0' => esc_html__( 'No', 'gazzit-simple-popup-everywhere' ),
 				),
 				'default'     => '1',
+				'condition'   => array( 'gazzit_simplepopup_overlay!' => 'hide' ),
 				'description' => esc_html__( 'If "Yes", clicking the dark overlay behind the popup closes it.', 'gazzit-simple-popup-everywhere' ),
 			)
 		);
@@ -956,6 +1136,146 @@ class AdminClass {
 				'default'     => 'circle-x',
 				'condition'   => array( 'gazzit_simplepopup_close_type' => 'icon' ),
 				'description' => esc_html__( 'Pick one of the built-in icons for the close button.', 'gazzit-simple-popup-everywhere' ),
+			)
+		);
+
+		$document->end_controls_section();
+
+		// Position mode, position, offsets and overlay. Same fixed-default
+		// rule as above; synced to post meta in elementor_after_saved_elementor_data().
+		$document->start_controls_section(
+			'gazzit_simplepopup_layout_settings',
+			array(
+				'label' => esc_html__( 'Popup position', 'gazzit-simple-popup-everywhere' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_SETTINGS,
+			)
+		);
+
+		$document->add_control(
+			'gazzit_simplepopup_position_mode',
+			array(
+				'label'       => esc_html__( 'Position mode', 'gazzit-simple-popup-everywhere' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'options'     => array(
+					'fixed'    => esc_html__( 'Fixed (stays on screen)', 'gazzit-simple-popup-everywhere' ),
+					'absolute' => esc_html__( 'Absolute (scrolls with the page)', 'gazzit-simple-popup-everywhere' ),
+				),
+				'default'     => 'fixed',
+				'description' => esc_html__( '"Fixed" keeps the popup in place on the screen while the page scrolls. "Absolute" opens it where the visitor currently is on the page, and it then scrolls away with the page.', 'gazzit-simple-popup-everywhere' ),
+			)
+		);
+
+		$document->add_control(
+			'gazzit_simplepopup_position_fixed',
+			array(
+				'label'     => esc_html__( 'Position on screen', 'gazzit-simple-popup-everywhere' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'options'   => self::position_labels(),
+				'default'   => 'center',
+				'condition' => array( 'gazzit_simplepopup_position_mode' => 'fixed' ),
+			)
+		);
+
+		$document->add_control(
+			'gazzit_simplepopup_position_absolute',
+			array(
+				'label'     => esc_html__( 'Horizontal position', 'gazzit-simple-popup-everywhere' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'options'   => self::position_labels( 'absolute' ),
+				'default'   => 'center',
+				'condition' => array( 'gazzit_simplepopup_position_mode' => 'absolute' ),
+			)
+		);
+
+		// Each offset only shows for the positions it applies to.
+		$gazzit_simplepopup_fixed_term        = function ( $positions ) {
+			return array(
+				'relation' => 'and',
+				'terms'    => array(
+					array(
+						'name'     => 'gazzit_simplepopup_position_mode',
+						'operator' => '==',
+						'value'    => 'fixed',
+					),
+					array(
+						'name'     => 'gazzit_simplepopup_position_fixed',
+						'operator' => 'in',
+						'value'    => $positions,
+					),
+				),
+			);
+		};
+		$gazzit_simplepopup_absolute_term     = function ( $positions ) {
+			return array(
+				'relation' => 'and',
+				'terms'    => array(
+					array(
+						'name'     => 'gazzit_simplepopup_position_mode',
+						'operator' => '==',
+						'value'    => 'absolute',
+					),
+					array(
+						'name'     => 'gazzit_simplepopup_position_absolute',
+						'operator' => 'in',
+						'value'    => $positions,
+					),
+				),
+			);
+		};
+		$gazzit_simplepopup_offset_conditions = array(
+			'top'    => array( $gazzit_simplepopup_fixed_term( array( 'top', 'top-left', 'top-right' ) ), $gazzit_simplepopup_absolute_term( array( 'center', 'left', 'right' ) ) ),
+			'bottom' => array( $gazzit_simplepopup_fixed_term( array( 'bottom', 'bottom-left', 'bottom-right' ) ) ),
+			'left'   => array( $gazzit_simplepopup_fixed_term( array( 'left', 'top-left', 'bottom-left' ) ), $gazzit_simplepopup_absolute_term( array( 'left' ) ) ),
+			'right'  => array( $gazzit_simplepopup_fixed_term( array( 'right', 'top-right', 'bottom-right' ) ), $gazzit_simplepopup_absolute_term( array( 'right' ) ) ),
+		);
+
+		foreach ( self::offset_labels() as $gazzit_simplepopup_side => $gazzit_simplepopup_side_label ) {
+			$document->add_control(
+				'gazzit_simplepopup_offset_' . $gazzit_simplepopup_side,
+				array(
+					'label'      => esc_html( $gazzit_simplepopup_side_label ),
+					'type'       => \Elementor\Controls_Manager::SLIDER,
+					'size_units' => array( 'px' ),
+					'range'      => array(
+						'px' => array(
+							'min'  => 0,
+							'max'  => 1000,
+							'step' => 1,
+						),
+					),
+					'default'    => array(
+						'unit' => 'px',
+						'size' => gazzit_simplepopupDefaultOffset(),
+					),
+					'conditions' => array(
+						'relation' => 'or',
+						'terms'    => $gazzit_simplepopup_offset_conditions[ $gazzit_simplepopup_side ],
+					),
+				)
+			);
+		}
+
+		$document->add_control(
+			'gazzit_simplepopup_offsets_note',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen.', 'gazzit-simple-popup-everywhere' ),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+
+		$document->add_control(
+			'gazzit_simplepopup_overlay',
+			array(
+				'label'       => esc_html__( 'Overlay', 'gazzit-simple-popup-everywhere' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'options'     => array(
+					'show' => esc_html__( 'Show', 'gazzit-simple-popup-everywhere' ),
+					'hide' => esc_html__( 'Hide', 'gazzit-simple-popup-everywhere' ),
+				),
+				'default'     => 'show',
+				'separator'   => 'before',
+				'description' => esc_html__( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ),
 			)
 		);
 

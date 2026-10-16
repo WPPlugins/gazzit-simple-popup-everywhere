@@ -55,6 +55,56 @@
         return true;
     }
 
+    /**
+     * Show only the position select of the chosen mode, and only the offset
+     * fields that apply to the chosen position.
+     *
+     * @return {boolean} true if the fields were found (and are now bound)
+     */
+    function setupLayout() {
+        var mode = document.getElementById('settings-gazzit-simplepopup-position-mode');
+        var fixed = document.getElementById('settings-gazzit-simplepopup-position-fixed');
+        var absolute = document.getElementById('settings-gazzit-simplepopup-position-absolute');
+        if (!mode || !fixed || !absolute) {
+            return false;
+        }
+        if (mode.dataset.gazzitToggleBound) {
+            return true;
+        }
+        mode.dataset.gazzitToggleBound = '1';
+
+        var usedOffsets = function () {
+            if (mode.value === 'absolute') {
+                var used = ['top'];
+                if (absolute.value === 'left' || absolute.value === 'right') {
+                    used.push(absolute.value);
+                }
+                return used;
+            }
+            return fixed.value === 'center' ? [] : fixed.value.split('-');
+        };
+
+        var toggle = function () {
+            document.querySelectorAll('.gazzit-simplepopup-mode-option').forEach(function (el) {
+                el.style.display = (el.getAttribute('data-position-mode') === mode.value) ? '' : 'none';
+            });
+            var used = usedOffsets();
+            document.querySelectorAll('.gazzit-simplepopup-offset-option').forEach(function (el) {
+                el.style.display = (used.indexOf(el.getAttribute('data-offset')) !== -1) ? '' : 'none';
+            });
+            var note = document.querySelector('.gazzit-simplepopup-offset-note');
+            if (note) {
+                note.style.display = used.length ? '' : 'none';
+            }
+        };
+
+        [mode, fixed, absolute].forEach(function (el) {
+            el.addEventListener('change', toggle);
+        });
+        toggle();
+        return true;
+    }
+
     function setupAll() {
         var closeTypeFound = setupToggle(
             'settings-gazzit-simplepopup-close-type',
@@ -66,8 +116,14 @@
             '.gazzit-simplepopup-once-option',
             'data-show-frequency'
         );
+        var overlayFound = setupToggle(
+            'settings-gazzit-simplepopup-overlay',
+            '.gazzit-simplepopup-overlay-option',
+            'data-overlay'
+        );
+        var layoutFound = setupLayout();
         var colorPickersReady = setupColorPickers();
-        return closeTypeFound && showFrequencyFound && colorPickersReady;
+        return closeTypeFound && showFrequencyFound && overlayFound && layoutFound && colorPickersReady;
     }
 
     // Try immediately, in case the metabox is already in the DOM (classic

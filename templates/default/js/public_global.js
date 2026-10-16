@@ -95,6 +95,43 @@
 	 *
 	 * @param {jQuery} $popup .gazzit_simplepopup element.
 	 */
+	/**
+	 * Absolute mode: place the popup at the visitor's current scroll
+	 * position (plus the top offset), so it opens on screen and then scrolls
+	 * away with the page.
+	 *
+	 * @param {jQuery} $popup .gazzit_simplepopup element.
+	 */
+	function placeAbsolute( $popup ) {
+		var settings = readSettings( $popup );
+		if ( settings.positionMode !== 'absolute' ) {
+			return;
+		}
+		var wrapper = $popup.get( 0 );
+		var dialog = $popup.find( '.popup' ).get( 0 );
+		if ( ! wrapper || ! dialog ) {
+			return;
+		}
+
+		// Move the wrapper to the end of <body>, so no parent container
+		// (overflow, transform) clips it and its top is the document's top.
+		// Not inside the Elementor editor, which re-renders widgets in place.
+		if ( ! settings.isEditorPreview && wrapper.parentNode !== document.body ) {
+			document.body.appendChild( wrapper );
+		}
+
+		var offset = parseInt( settings.offsetTop, 10 );
+		offset = isNaN( offset ) ? 20 : offset;
+		if ( window.innerWidth <= 767 ) {
+			// Same reduction as the small-screen CSS: min( offset, 10vh ).
+			offset = Math.min( offset, Math.round( window.innerHeight * 0.1 ) );
+		}
+
+		var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var wrapperTop = wrapper.getBoundingClientRect().top + scrollTop;
+		dialog.style.top = Math.max( 0, scrollTop + offset - wrapperTop ) + 'px';
+	}
+
 	function open( $popup ) {
 		if ( ! $popup.length ) {
 			return;
@@ -103,6 +140,7 @@
 			lastFocused = document.activeElement;
 		}
 		$popup.show().addClass( 'is-open' );
+		placeAbsolute( $popup );
 		var dialog = $popup.find( '.popup' ).get( 0 );
 		if ( dialog && ! readSettings( $popup ).isEditorPreview ) {
 			dialog.focus( { preventScroll: true } );

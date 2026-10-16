@@ -377,3 +377,89 @@ function gazzit_simplepopupDimensionsToCss( $dimensions ) {
 
 	return "{$top}{$unit} {$right}{$unit} {$bottom}{$unit} {$left}{$unit}";
 }
+
+/**
+ * Allowed values of the popup layout settings (position mode, positions and
+ * overlay), shared by the metabox, the Elementor controls and the template.
+ *
+ * @return array
+ */
+function gazzit_simplepopupGetLayoutOptions() {
+	return array(
+		'position_mode'     => array( 'fixed', 'absolute' ),
+		'position_fixed'    => array( 'center', 'top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right' ),
+		'position_absolute' => array( 'center', 'left', 'right' ),
+		'overlay'           => array( 'show', 'hide' ),
+	);
+}
+
+/**
+ * Default offset (in pixels) from the screen edge used when none is saved.
+ *
+ * @return int
+ */
+function gazzit_simplepopupDefaultOffset() {
+	return 20;
+}
+
+/**
+ * Which offsets apply to a given position mode and position.
+ *
+ * @param string $mode     'fixed' or 'absolute'.
+ * @param string $position Position slug.
+ * @return string[] Subset of top, bottom, left, right.
+ */
+function gazzit_simplepopupGetUsedOffsets( $mode, $position ) {
+	if ( 'absolute' === $mode ) {
+		$offsets = array( 'top' );
+		if ( 'left' === $position || 'right' === $position ) {
+			$offsets[] = $position;
+		}
+		return $offsets;
+	}
+
+	if ( 'center' === $position ) {
+		return array();
+	}
+
+	return array_values( array_intersect( array( 'top', 'bottom', 'left', 'right' ), explode( '-', $position ) ) );
+}
+
+/**
+ * Normalized layout settings of a popup (position mode, position, offsets
+ * and overlay), read from post meta with defaults for anything missing.
+ *
+ * @param int $popup_id Popup post ID.
+ * @return array {
+ *     @type string $mode     'fixed' or 'absolute'.
+ *     @type string $position Position slug valid for the mode.
+ *     @type array  $offsets  Offsets in px, keyed top/bottom/left/right.
+ *     @type string $overlay  'show' or 'hide'.
+ * }
+ */
+function gazzit_simplepopupGetLayout( $popup_id ) {
+	$options = gazzit_simplepopupGetLayoutOptions();
+
+	$mode = (string) get_post_meta( $popup_id, 'settings_gazzit_simplepopup_position_mode', true );
+	$mode = in_array( $mode, $options['position_mode'], true ) ? $mode : 'fixed';
+
+	$position_key = 'absolute' === $mode ? 'position_absolute' : 'position_fixed';
+	$position     = (string) get_post_meta( $popup_id, 'settings_gazzit_simplepopup_' . $position_key, true );
+	$position     = in_array( $position, $options[ $position_key ], true ) ? $position : 'center';
+
+	$offsets = array();
+	foreach ( array( 'top', 'bottom', 'left', 'right' ) as $side ) {
+		$value            = get_post_meta( $popup_id, 'settings_gazzit_simplepopup_offset_' . $side, true );
+		$offsets[ $side ] = ( '' !== (string) $value ) ? min( 1000, absint( $value ) ) : gazzit_simplepopupDefaultOffset();
+	}
+
+	$overlay = (string) get_post_meta( $popup_id, 'settings_gazzit_simplepopup_overlay', true );
+	$overlay = in_array( $overlay, $options['overlay'], true ) ? $overlay : 'show';
+
+	return array(
+		'mode'     => $mode,
+		'position' => $position,
+		'offsets'  => $offsets,
+		'overlay'  => $overlay,
+	);
+}

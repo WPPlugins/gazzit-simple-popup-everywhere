@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Ελληνικά\n"
@@ -40,13 +40,13 @@ msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as
 msgstr "Το όνομα του αρχείου γίνεται το slug του στυλ: ένα αρχείο με όνομα %1$s πρέπει να χρησιμοποιεί το %2$s ως πρόθεμα επιλογέα (στοχεύοντας τα .popup, .close ή/και .splash μέσα σε αυτό) - ένα εσφαλμένο πρόθεμα είναι ο πιο συνηθισμένος λόγος για τον οποίο ένα προσαρμοσμένο στυλ δεν κάνει τίποτα σιωπηλά."
 
 #: admin/AdminClass.php:234
-#: admin/AdminClass.php:818
+#: admin/AdminClass.php:997
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Κλάση αναδυόμενου παραθύρου"
 
 #: admin/AdminClass.php:235
-#: admin/AdminClass.php:821
+#: admin/AdminClass.php:1000
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Προσθέστε μια προσαρμοσμένη κλάση CSS για να εφαρμόσετε τα δικά σας στυλ σε αυτό το αναδυόμενο παράθυρο."
 
@@ -54,167 +54,154 @@ msgstr "Προσθέστε μια προσαρμοσμένη κλάση CSS γι
 msgid "Optional extra CSS class for custom styling."
 msgstr "Προαιρετική επιπλέον κλάση CSS για προσαρμοσμένη διαμόρφωση."
 
-#: admin/AdminClass.php:247
-#: admin/AdminClass.php:828
+#: admin/AdminClass.php:1149
 msgid "Popup position"
 msgstr "Θέση αναδυόμενου παραθύρου"
 
-#: admin/AdminClass.php:248
-#: admin/AdminClass.php:835
-msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
-msgstr "Το «Προεπιλογή» εμφανίζει αυτό το παράθυρο μόνο εκεί όπου το τοποθετείτε (shortcode ή widget). Το «Σε όλο τον ιστότοπο» το εμφανίζει αυτόματα σε κάθε σελίδα."
-
-#: admin/AdminClass.php:252
-#: admin/AdminClass.php:312
-#: admin/AdminClass.php:831
+#: admin/AdminClass.php:381
 msgid "Default"
 msgstr "Προεπιλογή"
 
-#: admin/AdminClass.php:253
-#: admin/AdminClass.php:832
-msgid "Through website"
-msgstr "Σε όλο τον ιστότοπο"
-
-#: admin/AdminClass.php:260
-#: admin/AdminClass.php:842
+#: admin/AdminClass.php:329
+#: admin/AdminClass.php:1021
 msgid "Show popup"
 msgstr "Εμφάνιση αναδυόμενου παραθύρου"
 
-#: admin/AdminClass.php:261
+#: admin/AdminClass.php:330
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Ελέγχει πόσο συχνά εμφανίζεται αυτό το παράθυρο στον ίδιο επισκέπτη."
 
-#: admin/AdminClass.php:265
-#: admin/AdminClass.php:849
+#: admin/AdminClass.php:334
+#: admin/AdminClass.php:1028
 msgid "Every time (on every page load)"
 msgstr "Κάθε φορά (σε κάθε φόρτωση σελίδας)"
 
-#: admin/AdminClass.php:266
-#: admin/AdminClass.php:848
+#: admin/AdminClass.php:335
+#: admin/AdminClass.php:1027
 msgid "Once per visitor"
 msgstr "Μία φορά ανά επισκέπτη"
 
-#: admin/AdminClass.php:268
+#: admin/AdminClass.php:337
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "Το «Μία φορά ανά επισκέπτη» θυμάται στο πρόγραμμα περιήγησης του επισκέπτη (localStorage) ότι το έχει ήδη δει, οπότε δεν θα εμφανιστεί ξανά σε επόμενες επισκέψεις από το ίδιο πρόγραμμα περιήγησης. Η διαγραφή δεδομένων του προγράμματος περιήγησης επαναφέρει αυτό."
 
-#: admin/AdminClass.php:274
-#: admin/AdminClass.php:859
+#: admin/AdminClass.php:343
+#: admin/AdminClass.php:1038
 msgid "Remember for"
 msgstr "Απομνημόνευση για"
 
-#: admin/AdminClass.php:275
+#: admin/AdminClass.php:344
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Για πόσο χρόνο απομνημονεύεται το «Μία φορά ανά επισκέπτη» πριν το παράθυρο μπορέσει να εμφανιστεί ξανά."
 
-#: admin/AdminClass.php:282
-#: admin/AdminClass.php:864
+#: admin/AdminClass.php:351
+#: admin/AdminClass.php:1043
 msgid "A day"
 msgstr "Μία ημέρα"
 
-#: admin/AdminClass.php:283
-#: admin/AdminClass.php:865
+#: admin/AdminClass.php:352
+#: admin/AdminClass.php:1044
 msgid "A week"
 msgstr "Μία εβδομάδα"
 
-#: admin/AdminClass.php:284
-#: admin/AdminClass.php:863
+#: admin/AdminClass.php:353
+#: admin/AdminClass.php:1042
 msgid "A month"
 msgstr "Έναν μήνα"
 
-#: admin/AdminClass.php:285
-#: admin/AdminClass.php:866
+#: admin/AdminClass.php:354
+#: admin/AdminClass.php:1045
 msgid "A year"
 msgstr "Έναν χρόνο"
 
-#: admin/AdminClass.php:286
-#: admin/AdminClass.php:867
+#: admin/AdminClass.php:355
+#: admin/AdminClass.php:1046
 msgid "Forever"
 msgstr "Για πάντα"
 
-#: admin/AdminClass.php:288
+#: admin/AdminClass.php:357
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "Αφού περάσει αυτός ο χρόνος, το παράθυρο θα μπορεί να εμφανιστεί ξανά στον ίδιο επισκέπτη."
 
-#: admin/AdminClass.php:294
-#: admin/AdminClass.php:877
+#: admin/AdminClass.php:363
+#: admin/AdminClass.php:1056
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Κλείσιμο με κλικ στο φόντο"
 
-#: admin/AdminClass.php:295
-#: admin/AdminClass.php:884
+#: admin/AdminClass.php:364
+#: admin/AdminClass.php:1064
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Εάν «Ναι», το κλικ στο σκούρο επίστρωμα πίσω από το παράθυρο το κλείνει."
 
-#: admin/AdminClass.php:299
-#: admin/AdminClass.php:880
+#: admin/AdminClass.php:368
+#: admin/AdminClass.php:1059
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Ναι"
 
-#: admin/AdminClass.php:300
-#: admin/AdminClass.php:881
+#: admin/AdminClass.php:369
+#: admin/AdminClass.php:1060
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Όχι"
 
-#: admin/AdminClass.php:307
-#: admin/AdminClass.php:891
+#: admin/AdminClass.php:376
+#: admin/AdminClass.php:1071
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Καθυστέρηση εμφάνισης παραθύρου (δευτερόλεπτα)"
 
-#: admin/AdminClass.php:308
+#: admin/AdminClass.php:377
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση της σελίδας πριν την εμφάνιση του παραθύρου. Το «Προεπιλογή» το εμφανίζει αμέσως."
 
-#: admin/AdminClass.php:324
-#: admin/AdminClass.php:911
+#: admin/AdminClass.php:393
+#: admin/AdminClass.php:1091
 msgid "Close button"
 msgstr "Κουμπί κλεισίματος"
 
-#: admin/AdminClass.php:325
-#: admin/AdminClass.php:919
+#: admin/AdminClass.php:394
+#: admin/AdminClass.php:1099
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Επιλέξτε αν το κουμπί κλεισίματος εμφανίζει κείμενο ή εικονίδιο."
 
-#: admin/AdminClass.php:329
-#: admin/AdminClass.php:916
+#: admin/AdminClass.php:398
+#: admin/AdminClass.php:1096
 msgid "Text"
 msgstr "Κείμενο"
 
-#: admin/AdminClass.php:330
-#: admin/AdminClass.php:915
+#: admin/AdminClass.php:399
+#: admin/AdminClass.php:1095
 msgid "Icon"
 msgstr "Εικονίδιο"
 
-#: admin/AdminClass.php:336
-#: admin/AdminClass.php:926
+#: admin/AdminClass.php:405
+#: admin/AdminClass.php:1106
 msgid "Close button text"
 msgstr "Κείμενο κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:337
-#: admin/AdminClass.php:931
+#: admin/AdminClass.php:406
+#: admin/AdminClass.php:1111
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Προσαρμοσμένο κείμενο για το κουμπί κλεισίματος. Αφήστε κενό για χρήση του «Close»."
 
-#: admin/AdminClass.php:341
-#: admin/AdminClass.php:928
+#: admin/AdminClass.php:410
+#: admin/AdminClass.php:1108
 #: classes/PublicClass.php:338
 #: classes/PublicClass.php:360
-#: templates/default/view/popup.tpl.php:264
-#: templates/default/view/popup.tpl.php:267
+#: templates/default/view/popup.tpl.php:282
+#: templates/default/view/popup.tpl.php:285
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: admin/AdminClass.php:347
-#: admin/AdminClass.php:953
+#: admin/AdminClass.php:416
+#: admin/AdminClass.php:1133
 msgid "Close button icon"
 msgstr "Εικονίδιο κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:348
-#: admin/AdminClass.php:958
+#: admin/AdminClass.php:417
+#: admin/AdminClass.php:1138
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Επιλέξτε ένα από τα ενσωματωμένα εικονίδια για το κουμπί κλεισίματος."
 
@@ -228,56 +215,56 @@ msgstr "Προσθήκη Simple Popup"
 msgid "Categories"
 msgstr "Κατηγορίες"
 
-#: admin/AdminClass.php:781
-#: admin/AdminClass.php:968
+#: admin/AdminClass.php:960
+#: admin/AdminClass.php:1288
 msgid "Popup settings"
 msgstr "Ρυθμίσεις αναδυόμενου παραθύρου"
 
-#: admin/AdminClass.php:976
+#: admin/AdminClass.php:1296
 msgid "Popup width"
 msgstr "Πλάτος αναδυόμενου παραθύρου"
 
-#: admin/AdminClass.php:998
+#: admin/AdminClass.php:1318
 msgid "Sets how wide the popup box appears."
 msgstr "Ορίζει πόσο πλατύ εμφανίζεται το πλαίσιο του παραθύρου."
 
-#: admin/AdminClass.php:1004
+#: admin/AdminClass.php:1324
 msgid "Popup background"
 msgstr "Φόντο αναδυόμενου παραθύρου"
 
-#: admin/AdminClass.php:1009
+#: admin/AdminClass.php:1329
 msgid "Background color of the popup box itself."
 msgstr "Χρώμα φόντου του ίδιου του πλαισίου του παραθύρου."
 
-#: admin/AdminClass.php:1015
+#: admin/AdminClass.php:1335
 msgid "Popup background curtain"
 msgstr "Παρασκήνιο φόντου παραθύρου"
 
-#: admin/AdminClass.php:1020
+#: admin/AdminClass.php:1340
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Χρώμα του σκούρου επιστρώματος πίσω από το παράθυρο. Χρησιμοποιήστε τον ολισθητή αδιαφάνειας στην επιλογή χρώματος για ημιδιαφανές παρασκήνιο."
 
-#: admin/AdminClass.php:1027
+#: admin/AdminClass.php:1347
 msgid "Popup margin"
 msgstr "Εξωτερικό περιθώριο παραθύρου"
 
-#: admin/AdminClass.php:1041
+#: admin/AdminClass.php:1361
 msgid "Extra space around the outside of the popup box."
 msgstr "Επιπλέον χώρος γύρω από το εξωτερικό του πλαισίου του παραθύρου."
 
-#: admin/AdminClass.php:1048
+#: admin/AdminClass.php:1368
 msgid "Popup padding"
 msgstr "Εσωτερική απόσταση παραθύρου"
 
-#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1383
 msgid "Space between the popup box's edge and its content."
 msgstr "Χώρος μεταξύ της άκρης του πλαισίου του παραθύρου και του περιεχομένου του."
 
-#: admin/AdminClass.php:852
+#: admin/AdminClass.php:1031
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "Το «Μία φορά ανά επισκέπτη» χρησιμοποιεί την αποθήκευση του προγράμματος περιήγησης του επισκέπτη για να θυμάται ότι το έχει ήδη δει."
 
-#: admin/AdminClass.php:904
+#: admin/AdminClass.php:1084
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση της σελίδας πριν την εμφάνιση του παραθύρου. Το 0 το εμφανίζει αμέσως."
 
@@ -287,7 +274,7 @@ msgstr "Δευτερόλεπτα αναμονής μετά τη φόρτωση �
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1427
+#: admin/AdminClass.php:1747
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -444,201 +431,325 @@ msgstr ""
 msgid "https://www.gazzit.nl"
 msgstr ""
 
-#: admin/AdminClass.php:360
+#: admin/AdminClass.php:429
 msgid "Close button text color"
 msgstr "Χρώμα κειμένου κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:361
+#: admin/AdminClass.php:430
 msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
 msgstr "Ισχύει για την ετικέτα του κουμπιού κλεισίματος και για το εικονίδιο, αν παραπάνω έχει επιλεγεί «Εικονίδιο»."
 
-#: admin/AdminClass.php:366
+#: admin/AdminClass.php:435
 msgid "Default: black."
 msgstr "Προεπιλογή: μαύρο."
 
-#: admin/AdminClass.php:371
+#: admin/AdminClass.php:440
 msgid "Close button background color"
 msgstr "Χρώμα φόντου κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:372
+#: admin/AdminClass.php:441
 msgid "Background of the close button. Applies whether the close button shows text or an icon."
 msgstr "Φόντο του κουμπιού κλεισίματος. Ισχύει για κείμενο και εικονίδιο."
 
-#: admin/AdminClass.php:377
-#: admin/AdminClass.php:1261
+#: admin/AdminClass.php:446
+#: admin/AdminClass.php:1581
 msgid "Default: transparent."
 msgstr "Προεπιλογή: διάφανο."
 
-#: admin/AdminClass.php:382
+#: admin/AdminClass.php:451
 msgid "Close button border radius"
 msgstr "Καμπυλότητα κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:383
+#: admin/AdminClass.php:452
 msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
 msgstr "Στρογγύλεμα γωνιών του κουμπιού κλεισίματος σε pixel. Ισχύει για κείμενο και εικονίδιο."
 
-#: admin/AdminClass.php:392
+#: admin/AdminClass.php:461
 msgid "Default: 5px."
 msgstr "Προεπιλογή: 5px."
 
-#: admin/AdminClass.php:1070
-#: admin/AdminClass.php:1268
-#: admin/AdminClass.php:1361
+#: admin/AdminClass.php:1390
+#: admin/AdminClass.php:1588
+#: admin/AdminClass.php:1681
 msgid "Border Type"
 msgstr "Τύπος περιγράμματος"
 
-#: admin/AdminClass.php:1078
-#: admin/AdminClass.php:1271
-#: admin/AdminClass.php:1364
+#: admin/AdminClass.php:1398
+#: admin/AdminClass.php:1591
+#: admin/AdminClass.php:1684
 msgid "None"
 msgstr "Κανένα"
 
-#: admin/AdminClass.php:1079
-#: admin/AdminClass.php:1272
-#: admin/AdminClass.php:1365
+#: admin/AdminClass.php:1399
+#: admin/AdminClass.php:1592
+#: admin/AdminClass.php:1685
 msgid "Solid"
 msgstr "Συμπαγές"
 
-#: admin/AdminClass.php:1080
-#: admin/AdminClass.php:1273
-#: admin/AdminClass.php:1366
+#: admin/AdminClass.php:1400
+#: admin/AdminClass.php:1593
+#: admin/AdminClass.php:1686
 msgid "Double"
 msgstr "Διπλό"
 
-#: admin/AdminClass.php:1081
-#: admin/AdminClass.php:1274
-#: admin/AdminClass.php:1367
+#: admin/AdminClass.php:1401
+#: admin/AdminClass.php:1594
+#: admin/AdminClass.php:1687
 msgid "Dotted"
 msgstr "Με κουκκίδες"
 
-#: admin/AdminClass.php:1082
-#: admin/AdminClass.php:1275
-#: admin/AdminClass.php:1368
+#: admin/AdminClass.php:1402
+#: admin/AdminClass.php:1595
+#: admin/AdminClass.php:1688
 msgid "Dashed"
 msgstr "Διακεκομμένο"
 
-#: admin/AdminClass.php:1083
-#: admin/AdminClass.php:1276
-#: admin/AdminClass.php:1369
+#: admin/AdminClass.php:1403
+#: admin/AdminClass.php:1596
+#: admin/AdminClass.php:1689
 msgid "Groove"
 msgstr "Αυλάκι"
 
-#: admin/AdminClass.php:1089
+#: admin/AdminClass.php:1409
 msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
 msgstr "Στυλ περιγράμματος γύρω από το αναδυόμενο. Αφήστε κενό για να διατηρηθεί το προεπιλεγμένο περίγραμμα του πρόσθετου."
 
-#: admin/AdminClass.php:1096
-#: admin/AdminClass.php:1289
-#: admin/AdminClass.php:1382
+#: admin/AdminClass.php:1416
+#: admin/AdminClass.php:1609
+#: admin/AdminClass.php:1702
 msgid "Border Width"
 msgstr "Πάχος περιγράμματος"
 
-#: admin/AdminClass.php:1109
-#: admin/AdminClass.php:1302
-#: admin/AdminClass.php:1395
+#: admin/AdminClass.php:1429
+#: admin/AdminClass.php:1622
+#: admin/AdminClass.php:1715
 msgid "Border Color"
 msgstr "Χρώμα περιγράμματος"
 
-#: admin/AdminClass.php:1122
-#: admin/AdminClass.php:1315
-#: admin/AdminClass.php:1408
+#: admin/AdminClass.php:1442
+#: admin/AdminClass.php:1635
+#: admin/AdminClass.php:1728
 msgid "Border Radius"
 msgstr "Καμπυλότητα γωνιών"
 
-#: admin/AdminClass.php:1128
+#: admin/AdminClass.php:1448
 msgid "Corner rounding of the popup box itself."
 msgstr "Στρογγύλεμα γωνιών του ίδιου του αναδυόμενου."
 
-#: admin/AdminClass.php:1141
+#: admin/AdminClass.php:1461
 msgid "Close button style"
 msgstr "Στυλ κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:1149
+#: admin/AdminClass.php:1469
 msgid "Close button position"
 msgstr "Θέση κουμπιού κλεισίματος"
 
-#: admin/AdminClass.php:1152
+#: admin/AdminClass.php:900
+#: admin/AdminClass.php:908
+#: admin/AdminClass.php:1472
 msgid "Right"
 msgstr "Δεξιά"
 
-#: admin/AdminClass.php:1153
+#: admin/AdminClass.php:899
+#: admin/AdminClass.php:907
+#: admin/AdminClass.php:1473
 msgid "Left"
 msgstr "Αριστερά"
 
-#: admin/AdminClass.php:1156
+#: admin/AdminClass.php:1476
 msgid "Which side of the popup the close button sits on. Default: right."
 msgstr "Σε ποια πλευρά του αναδυόμενου βρίσκεται το κουμπί κλεισίματος. Προεπιλογή: δεξιά."
 
-#: admin/AdminClass.php:1163
+#: admin/AdminClass.php:1483
 msgid "Vertical offset"
 msgstr "Κάθετη μετατόπιση"
 
-#: admin/AdminClass.php:1180
+#: admin/AdminClass.php:1500
 msgid "Distance from the top edge. Default: 10px."
 msgstr "Απόσταση από το πάνω άκρο. Προεπιλογή: 10px."
 
-#: admin/AdminClass.php:1187
+#: admin/AdminClass.php:1507
 msgid "Horizontal offset"
 msgstr "Οριζόντια μετατόπιση"
 
-#: admin/AdminClass.php:1204
+#: admin/AdminClass.php:1524
 msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
 msgstr "Απόσταση από το αριστερό/δεξί άκρο (ανάλογα με την πλευρά). Προεπιλογή: 10px."
 
-#: admin/AdminClass.php:1211
+#: admin/AdminClass.php:1531
 msgid "Font size"
 msgstr "Μέγεθος γραμματοσειράς"
 
-#: admin/AdminClass.php:1228
+#: admin/AdminClass.php:1548
 msgid "Size of the close button text. Default: 13px."
 msgstr "Μέγεθος κειμένου του κουμπιού κλεισίματος. Προεπιλογή: 13px."
 
-#: admin/AdminClass.php:1236
+#: admin/AdminClass.php:1556
 msgid "Normal"
 msgstr "Κανονικό"
 
-#: admin/AdminClass.php:1242
-#: admin/AdminClass.php:1335
+#: admin/AdminClass.php:1562
+#: admin/AdminClass.php:1655
 msgid "Text Color"
 msgstr "Χρώμα κειμένου"
 
-#: admin/AdminClass.php:1248
+#: admin/AdminClass.php:1568
 msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
 msgstr "Ισχύει για την ετικέτα και για το εικονίδιο, αν στις ρυθμίσεις του αναδυόμενου έχει επιλεγεί «Εικονίδιο». Προεπιλογή: μαύρο."
 
-#: admin/AdminClass.php:1255
-#: admin/AdminClass.php:1348
+#: admin/AdminClass.php:1575
+#: admin/AdminClass.php:1668
 msgid "Background Color"
 msgstr "Χρώμα φόντου"
 
-#: admin/AdminClass.php:1282
+#: admin/AdminClass.php:1602
 msgid "Default: none."
 msgstr "Προεπιλογή: κανένα."
 
-#: admin/AdminClass.php:1321
+#: admin/AdminClass.php:1641
 msgid "Default: 5px on every corner."
 msgstr "Προεπιλογή: 5px σε κάθε γωνία."
 
-#: admin/AdminClass.php:1329
+#: admin/AdminClass.php:1649
 msgid "Hover"
 msgstr "Κατά την αιώρηση"
 
-#: admin/AdminClass.php:1341
+#: admin/AdminClass.php:1661
 msgid "Leave empty to keep the Normal-state color on hover."
 msgstr "Αφήστε κενό για να διατηρηθεί το χρώμα της κανονικής κατάστασης κατά την αιώρηση."
 
-#: admin/AdminClass.php:1354
+#: admin/AdminClass.php:1674
 msgid "Leave empty to keep the Normal-state background on hover."
 msgstr "Αφήστε κενό για να διατηρηθεί το φόντο της κανονικής κατάστασης κατά την αιώρηση."
 
-#: admin/AdminClass.php:1375
+#: admin/AdminClass.php:1695
 msgid "Leave unset to keep the Normal-state border type on hover."
 msgstr "Αφήστε κενό για να διατηρηθεί ο τύπος περιγράμματος της κανονικής κατάστασης κατά την αιώρηση."
 
-#: admin/AdminClass.php:1414
+#: admin/AdminClass.php:1734
 msgid "Leave empty to keep the Normal-state radius on hover."
 msgstr "Αφήστε κενό για να διατηρηθεί η καμπυλότητα της κανονικής κατάστασης κατά την αιώρηση."
 
-#: templates/default/view/popup.tpl.php:254
+#: templates/default/view/popup.tpl.php:272
 msgid "Close popup"
 msgstr "Κλείσιμο αναδυόμενου παραθύρου"
+
+#: admin/AdminClass.php:247
+#: admin/AdminClass.php:1007
+msgid "Show on"
+msgstr "Εμφάνιση σε"
+
+#: admin/AdminClass.php:248
+#: admin/AdminClass.php:1014
+msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
+msgstr "Το «Μόνο όπου τοποθετείται» εμφανίζει το αναδυόμενο μόνο εκεί όπου το τοποθετείτε (shortcode ή widget). Το «Κάθε σελίδα» το εμφανίζει αυτόματα σε όλες τις σελίδες."
+
+#: admin/AdminClass.php:252
+#: admin/AdminClass.php:1010
+msgid "Only where placed"
+msgstr "Μόνο όπου τοποθετείται"
+
+#: admin/AdminClass.php:253
+#: admin/AdminClass.php:1011
+msgid "Every page"
+msgstr "Κάθε σελίδα"
+
+#: admin/AdminClass.php:267
+#: admin/AdminClass.php:1157
+msgid "Position mode"
+msgstr "Λειτουργία θέσης"
+
+#: admin/AdminClass.php:268
+#: admin/AdminClass.php:1164
+msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
+msgstr "Το «Σταθερή» κρατά το αναδυόμενο στη θέση του στην οθόνη ενώ η σελίδα κυλά. Το «Απόλυτη» το ανοίγει εκεί όπου βρίσκεται ο επισκέπτης στη σελίδα και στη συνέχεια κυλά μαζί με τη σελίδα."
+
+#: admin/AdminClass.php:271
+#: admin/AdminClass.php:1160
+msgid "Fixed (stays on screen)"
+msgstr "Σταθερή (μένει στην οθόνη)"
+
+#: admin/AdminClass.php:272
+#: admin/AdminClass.php:1161
+msgid "Absolute (scrolls with the page)"
+msgstr "Απόλυτη (κυλά με τη σελίδα)"
+
+#: admin/AdminClass.php:278
+#: admin/AdminClass.php:1171
+msgid "Position on screen"
+msgstr "Θέση στην οθόνη"
+
+#: admin/AdminClass.php:289
+#: admin/AdminClass.php:1182
+msgid "Horizontal position"
+msgstr "Οριζόντια θέση"
+
+#: admin/AdminClass.php:310
+#: admin/AdminClass.php:1262
+msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
+msgstr "Απόσταση από την άκρη της οθόνης σε pixel (προεπιλογή: 20). Στα κινητά οι μεγάλες αποστάσεις μειώνονται αυτόματα, ώστε το αναδυόμενο να χωρά πάντα στην οθόνη."
+
+#: admin/AdminClass.php:315
+#: admin/AdminClass.php:1270
+msgid "Overlay"
+msgstr "Επικάλυψη"
+
+#: admin/AdminClass.php:316
+#: admin/AdminClass.php:1278
+msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
+msgstr "Το «Απόκρυψη» αφαιρεί τη σκοτεινή επικάλυψη πίσω από το αναδυόμενο, ώστε οι επισκέπτες να μπορούν να χρησιμοποιούν τη σελίδα όσο είναι ανοιχτό."
+
+#: admin/AdminClass.php:319
+#: admin/AdminClass.php:1273
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: admin/AdminClass.php:320
+#: admin/AdminClass.php:1274
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+#: admin/AdminClass.php:898
+#: admin/AdminClass.php:904
+msgid "Center"
+msgstr "Κέντρο"
+
+#: admin/AdminClass.php:905
+msgid "Top"
+msgstr "Πάνω"
+
+#: admin/AdminClass.php:906
+msgid "Bottom"
+msgstr "Κάτω"
+
+#: admin/AdminClass.php:909
+msgid "Top left"
+msgstr "Πάνω αριστερά"
+
+#: admin/AdminClass.php:910
+msgid "Top right"
+msgstr "Πάνω δεξιά"
+
+#: admin/AdminClass.php:911
+msgid "Bottom left"
+msgstr "Κάτω αριστερά"
+
+#: admin/AdminClass.php:912
+msgid "Bottom right"
+msgstr "Κάτω δεξιά"
+
+#: admin/AdminClass.php:923
+msgid "Offset from top"
+msgstr "Απόσταση από πάνω"
+
+#: admin/AdminClass.php:924
+msgid "Offset from bottom"
+msgstr "Απόσταση από κάτω"
+
+#: admin/AdminClass.php:925
+msgid "Offset from left"
+msgstr "Απόσταση από αριστερά"
+
+#: admin/AdminClass.php:926
+msgid "Offset from right"
+msgstr "Απόσταση από δεξιά"

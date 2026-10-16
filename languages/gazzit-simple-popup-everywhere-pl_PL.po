@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.2.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Polski\n"
@@ -40,13 +40,13 @@ msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as
 msgstr "Nazwa pliku staje się slugiem stylu: plik o nazwie %1$s musi używać %2$s jako prefiksu selektora (celując w .popup, .close i/lub .splash wewnątrz) - niedopasowany prefiks jest najczęstszym powodem, dla którego niestandardowy styl po cichu nic nie robi."
 
 #: admin/AdminClass.php:234
-#: admin/AdminClass.php:818
+#: admin/AdminClass.php:997
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Klasa okienka"
 
 #: admin/AdminClass.php:235
-#: admin/AdminClass.php:821
+#: admin/AdminClass.php:1000
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Dodaj niestandardową klasę CSS, aby dostosować to okienko własnymi stylami."
 
@@ -54,167 +54,154 @@ msgstr "Dodaj niestandardową klasę CSS, aby dostosować to okienko własnymi s
 msgid "Optional extra CSS class for custom styling."
 msgstr "Opcjonalna dodatkowa klasa CSS do niestandardowego stylowania."
 
-#: admin/AdminClass.php:247
-#: admin/AdminClass.php:828
+#: admin/AdminClass.php:1149
 msgid "Popup position"
 msgstr "Pozycja okienka"
 
-#: admin/AdminClass.php:248
-#: admin/AdminClass.php:835
-msgid "\"Default\" only shows this popup where you place it (shortcode or widget). \"Through website\" makes it appear automatically on every page."
-msgstr "„Domyślnie” pokazuje to okienko tylko tam, gdzie je umieścisz (shortcode lub widget). „Na całej stronie” wyświetla je automatycznie na każdej stronie."
-
-#: admin/AdminClass.php:252
-#: admin/AdminClass.php:312
-#: admin/AdminClass.php:831
+#: admin/AdminClass.php:381
 msgid "Default"
 msgstr "Domyślnie"
 
-#: admin/AdminClass.php:253
-#: admin/AdminClass.php:832
-msgid "Through website"
-msgstr "Na całej stronie"
-
-#: admin/AdminClass.php:260
-#: admin/AdminClass.php:842
+#: admin/AdminClass.php:329
+#: admin/AdminClass.php:1021
 msgid "Show popup"
 msgstr "Pokaż okienko"
 
-#: admin/AdminClass.php:261
+#: admin/AdminClass.php:330
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Kontroluje, jak często to okienko jest pokazywane temu samemu odwiedzającemu."
 
-#: admin/AdminClass.php:265
-#: admin/AdminClass.php:849
+#: admin/AdminClass.php:334
+#: admin/AdminClass.php:1028
 msgid "Every time (on every page load)"
 msgstr "Za każdym razem (przy każdym załadowaniu strony)"
 
-#: admin/AdminClass.php:266
-#: admin/AdminClass.php:848
+#: admin/AdminClass.php:335
+#: admin/AdminClass.php:1027
 msgid "Once per visitor"
 msgstr "Raz na odwiedzającego"
 
-#: admin/AdminClass.php:268
+#: admin/AdminClass.php:337
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "„Raz na odwiedzającego” zapamiętuje w przeglądarce odwiedzającego (localStorage), że już je widział, więc nie pojawi się ponownie przy kolejnych wizytach z tej samej przeglądarki. Wyczyszczenie danych przeglądarki resetuje to."
 
-#: admin/AdminClass.php:274
-#: admin/AdminClass.php:859
+#: admin/AdminClass.php:343
+#: admin/AdminClass.php:1038
 msgid "Remember for"
 msgstr "Pamiętaj przez"
 
-#: admin/AdminClass.php:275
+#: admin/AdminClass.php:344
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Jak długo „Raz na odwiedzającego” jest pamiętane, zanim okienko będzie mogło znów się pojawić."
 
-#: admin/AdminClass.php:282
-#: admin/AdminClass.php:864
+#: admin/AdminClass.php:351
+#: admin/AdminClass.php:1043
 msgid "A day"
 msgstr "Dzień"
 
-#: admin/AdminClass.php:283
-#: admin/AdminClass.php:865
+#: admin/AdminClass.php:352
+#: admin/AdminClass.php:1044
 msgid "A week"
 msgstr "Tydzień"
 
-#: admin/AdminClass.php:284
-#: admin/AdminClass.php:863
+#: admin/AdminClass.php:353
+#: admin/AdminClass.php:1042
 msgid "A month"
 msgstr "Miesiąc"
 
-#: admin/AdminClass.php:285
-#: admin/AdminClass.php:866
+#: admin/AdminClass.php:354
+#: admin/AdminClass.php:1045
 msgid "A year"
 msgstr "Rok"
 
-#: admin/AdminClass.php:286
-#: admin/AdminClass.php:867
+#: admin/AdminClass.php:355
+#: admin/AdminClass.php:1046
 msgid "Forever"
 msgstr "Zawsze"
 
-#: admin/AdminClass.php:288
+#: admin/AdminClass.php:357
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "Po upływie tego czasu okienko będzie mogło ponownie pojawić się temu samemu odwiedzającemu."
 
-#: admin/AdminClass.php:294
-#: admin/AdminClass.php:877
+#: admin/AdminClass.php:363
+#: admin/AdminClass.php:1056
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Zamknięcie po kliknięciu tła"
 
-#: admin/AdminClass.php:295
-#: admin/AdminClass.php:884
+#: admin/AdminClass.php:364
+#: admin/AdminClass.php:1064
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Jeśli „Tak”, kliknięcie ciemnego tła za okienkiem zamyka je."
 
-#: admin/AdminClass.php:299
-#: admin/AdminClass.php:880
+#: admin/AdminClass.php:368
+#: admin/AdminClass.php:1059
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Tak"
 
-#: admin/AdminClass.php:300
-#: admin/AdminClass.php:881
+#: admin/AdminClass.php:369
+#: admin/AdminClass.php:1060
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Nie"
 
-#: admin/AdminClass.php:307
-#: admin/AdminClass.php:891
+#: admin/AdminClass.php:376
+#: admin/AdminClass.php:1071
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Opóźnienie pojawienia się okienka (sekundy)"
 
-#: admin/AdminClass.php:308
+#: admin/AdminClass.php:377
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Liczba sekund oczekiwania po załadowaniu strony, zanim okienko się pojawi. „Domyślnie” pokazuje je natychmiast."
 
-#: admin/AdminClass.php:324
-#: admin/AdminClass.php:911
+#: admin/AdminClass.php:393
+#: admin/AdminClass.php:1091
 msgid "Close button"
 msgstr "Przycisk zamknięcia"
 
-#: admin/AdminClass.php:325
-#: admin/AdminClass.php:919
+#: admin/AdminClass.php:394
+#: admin/AdminClass.php:1099
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Wybierz, czy przycisk zamknięcia wyświetla tekst czy ikonę."
 
-#: admin/AdminClass.php:329
-#: admin/AdminClass.php:916
+#: admin/AdminClass.php:398
+#: admin/AdminClass.php:1096
 msgid "Text"
 msgstr "Tekst"
 
-#: admin/AdminClass.php:330
-#: admin/AdminClass.php:915
+#: admin/AdminClass.php:399
+#: admin/AdminClass.php:1095
 msgid "Icon"
 msgstr "Ikona"
 
-#: admin/AdminClass.php:336
-#: admin/AdminClass.php:926
+#: admin/AdminClass.php:405
+#: admin/AdminClass.php:1106
 msgid "Close button text"
 msgstr "Tekst przycisku zamknięcia"
 
-#: admin/AdminClass.php:337
-#: admin/AdminClass.php:931
+#: admin/AdminClass.php:406
+#: admin/AdminClass.php:1111
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Niestandardowy tekst przycisku zamknięcia. Pozostaw puste, aby użyć „Close”."
 
-#: admin/AdminClass.php:341
-#: admin/AdminClass.php:928
+#: admin/AdminClass.php:410
+#: admin/AdminClass.php:1108
 #: classes/PublicClass.php:338
 #: classes/PublicClass.php:360
-#: templates/default/view/popup.tpl.php:264
-#: templates/default/view/popup.tpl.php:267
+#: templates/default/view/popup.tpl.php:282
+#: templates/default/view/popup.tpl.php:285
 msgid "Close"
 msgstr "Zamknij"
 
-#: admin/AdminClass.php:347
-#: admin/AdminClass.php:953
+#: admin/AdminClass.php:416
+#: admin/AdminClass.php:1133
 msgid "Close button icon"
 msgstr "Ikona przycisku zamknięcia"
 
-#: admin/AdminClass.php:348
-#: admin/AdminClass.php:958
+#: admin/AdminClass.php:417
+#: admin/AdminClass.php:1138
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Wybierz jedną z wbudowanych ikon dla przycisku zamknięcia."
 
@@ -228,56 +215,56 @@ msgstr "Dodaj Simple Popup"
 msgid "Categories"
 msgstr "Kategorie"
 
-#: admin/AdminClass.php:781
-#: admin/AdminClass.php:968
+#: admin/AdminClass.php:960
+#: admin/AdminClass.php:1288
 msgid "Popup settings"
 msgstr "Ustawienia okienka"
 
-#: admin/AdminClass.php:976
+#: admin/AdminClass.php:1296
 msgid "Popup width"
 msgstr "Szerokość okienka"
 
-#: admin/AdminClass.php:998
+#: admin/AdminClass.php:1318
 msgid "Sets how wide the popup box appears."
 msgstr "Ustawia szerokość, z jaką pojawia się okienko."
 
-#: admin/AdminClass.php:1004
+#: admin/AdminClass.php:1324
 msgid "Popup background"
 msgstr "Tło okienka"
 
-#: admin/AdminClass.php:1009
+#: admin/AdminClass.php:1329
 msgid "Background color of the popup box itself."
 msgstr "Kolor tła samego okienka."
 
-#: admin/AdminClass.php:1015
+#: admin/AdminClass.php:1335
 msgid "Popup background curtain"
 msgstr "Kurtyna tła okienka"
 
-#: admin/AdminClass.php:1020
+#: admin/AdminClass.php:1340
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Kolor ciemnej nakładki za okienkiem. Użyj suwaka przezroczystości w wyborze koloru, aby uzyskać półprzezroczystą kurtynę."
 
-#: admin/AdminClass.php:1027
+#: admin/AdminClass.php:1347
 msgid "Popup margin"
 msgstr "Margines okienka"
 
-#: admin/AdminClass.php:1041
+#: admin/AdminClass.php:1361
 msgid "Extra space around the outside of the popup box."
 msgstr "Dodatkowa przestrzeń wokół zewnętrznej krawędzi okienka."
 
-#: admin/AdminClass.php:1048
+#: admin/AdminClass.php:1368
 msgid "Popup padding"
 msgstr "Wypełnienie okienka"
 
-#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1383
 msgid "Space between the popup box's edge and its content."
 msgstr "Przestrzeń między krawędzią okienka a jego zawartością."
 
-#: admin/AdminClass.php:852
+#: admin/AdminClass.php:1031
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "„Raz na odwiedzającego” wykorzystuje pamięć przeglądarki odwiedzającego, aby zapamiętać, że już to widział."
 
-#: admin/AdminClass.php:904
+#: admin/AdminClass.php:1084
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Liczba sekund oczekiwania po załadowaniu strony, zanim okienko się pojawi. 0 pokazuje je natychmiast."
 
@@ -287,7 +274,7 @@ msgstr "Liczba sekund oczekiwania po załadowaniu strony, zanim okienko się poj
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1427
+#: admin/AdminClass.php:1747
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -444,201 +431,325 @@ msgstr ""
 msgid "https://www.gazzit.nl"
 msgstr ""
 
-#: admin/AdminClass.php:360
+#: admin/AdminClass.php:429
 msgid "Close button text color"
 msgstr "Kolor tekstu przycisku zamykania"
 
-#: admin/AdminClass.php:361
+#: admin/AdminClass.php:430
 msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
 msgstr "Dotyczy etykiety przycisku zamykania oraz ikony, jeśli powyżej wybrano „Ikona”."
 
-#: admin/AdminClass.php:366
+#: admin/AdminClass.php:435
 msgid "Default: black."
 msgstr "Domyślnie: czarny."
 
-#: admin/AdminClass.php:371
+#: admin/AdminClass.php:440
 msgid "Close button background color"
 msgstr "Kolor tła przycisku zamykania"
 
-#: admin/AdminClass.php:372
+#: admin/AdminClass.php:441
 msgid "Background of the close button. Applies whether the close button shows text or an icon."
 msgstr "Tło przycisku zamykania. Dotyczy zarówno tekstu, jak i ikony."
 
-#: admin/AdminClass.php:377
-#: admin/AdminClass.php:1261
+#: admin/AdminClass.php:446
+#: admin/AdminClass.php:1581
 msgid "Default: transparent."
 msgstr "Domyślnie: przezroczysty."
 
-#: admin/AdminClass.php:382
+#: admin/AdminClass.php:451
 msgid "Close button border radius"
 msgstr "Zaokrąglenie przycisku zamykania"
 
-#: admin/AdminClass.php:383
+#: admin/AdminClass.php:452
 msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
 msgstr "Zaokrąglenie narożników przycisku zamykania w pikselach. Dotyczy zarówno tekstu, jak i ikony."
 
-#: admin/AdminClass.php:392
+#: admin/AdminClass.php:461
 msgid "Default: 5px."
 msgstr "Domyślnie: 5px."
 
-#: admin/AdminClass.php:1070
-#: admin/AdminClass.php:1268
-#: admin/AdminClass.php:1361
+#: admin/AdminClass.php:1390
+#: admin/AdminClass.php:1588
+#: admin/AdminClass.php:1681
 msgid "Border Type"
 msgstr "Typ obramowania"
 
-#: admin/AdminClass.php:1078
-#: admin/AdminClass.php:1271
-#: admin/AdminClass.php:1364
+#: admin/AdminClass.php:1398
+#: admin/AdminClass.php:1591
+#: admin/AdminClass.php:1684
 msgid "None"
 msgstr "Brak"
 
-#: admin/AdminClass.php:1079
-#: admin/AdminClass.php:1272
-#: admin/AdminClass.php:1365
+#: admin/AdminClass.php:1399
+#: admin/AdminClass.php:1592
+#: admin/AdminClass.php:1685
 msgid "Solid"
 msgstr "Ciągłe"
 
-#: admin/AdminClass.php:1080
-#: admin/AdminClass.php:1273
-#: admin/AdminClass.php:1366
+#: admin/AdminClass.php:1400
+#: admin/AdminClass.php:1593
+#: admin/AdminClass.php:1686
 msgid "Double"
 msgstr "Podwójne"
 
-#: admin/AdminClass.php:1081
-#: admin/AdminClass.php:1274
-#: admin/AdminClass.php:1367
+#: admin/AdminClass.php:1401
+#: admin/AdminClass.php:1594
+#: admin/AdminClass.php:1687
 msgid "Dotted"
 msgstr "Kropkowane"
 
-#: admin/AdminClass.php:1082
-#: admin/AdminClass.php:1275
-#: admin/AdminClass.php:1368
+#: admin/AdminClass.php:1402
+#: admin/AdminClass.php:1595
+#: admin/AdminClass.php:1688
 msgid "Dashed"
 msgstr "Kreskowane"
 
-#: admin/AdminClass.php:1083
-#: admin/AdminClass.php:1276
-#: admin/AdminClass.php:1369
+#: admin/AdminClass.php:1403
+#: admin/AdminClass.php:1596
+#: admin/AdminClass.php:1689
 msgid "Groove"
 msgstr "Rowek"
 
-#: admin/AdminClass.php:1089
+#: admin/AdminClass.php:1409
 msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
 msgstr "Styl obramowania wokół okienka. Pozostaw puste, aby zachować domyślne obramowanie wtyczki."
 
-#: admin/AdminClass.php:1096
-#: admin/AdminClass.php:1289
-#: admin/AdminClass.php:1382
+#: admin/AdminClass.php:1416
+#: admin/AdminClass.php:1609
+#: admin/AdminClass.php:1702
 msgid "Border Width"
 msgstr "Szerokość obramowania"
 
-#: admin/AdminClass.php:1109
-#: admin/AdminClass.php:1302
-#: admin/AdminClass.php:1395
+#: admin/AdminClass.php:1429
+#: admin/AdminClass.php:1622
+#: admin/AdminClass.php:1715
 msgid "Border Color"
 msgstr "Kolor obramowania"
 
-#: admin/AdminClass.php:1122
-#: admin/AdminClass.php:1315
-#: admin/AdminClass.php:1408
+#: admin/AdminClass.php:1442
+#: admin/AdminClass.php:1635
+#: admin/AdminClass.php:1728
 msgid "Border Radius"
 msgstr "Zaokrąglenie narożników"
 
-#: admin/AdminClass.php:1128
+#: admin/AdminClass.php:1448
 msgid "Corner rounding of the popup box itself."
 msgstr "Zaokrąglenie narożników samego okienka."
 
-#: admin/AdminClass.php:1141
+#: admin/AdminClass.php:1461
 msgid "Close button style"
 msgstr "Styl przycisku zamykania"
 
-#: admin/AdminClass.php:1149
+#: admin/AdminClass.php:1469
 msgid "Close button position"
 msgstr "Położenie przycisku zamykania"
 
-#: admin/AdminClass.php:1152
+#: admin/AdminClass.php:900
+#: admin/AdminClass.php:908
+#: admin/AdminClass.php:1472
 msgid "Right"
 msgstr "Po prawej"
 
-#: admin/AdminClass.php:1153
+#: admin/AdminClass.php:899
+#: admin/AdminClass.php:907
+#: admin/AdminClass.php:1473
 msgid "Left"
 msgstr "Po lewej"
 
-#: admin/AdminClass.php:1156
+#: admin/AdminClass.php:1476
 msgid "Which side of the popup the close button sits on. Default: right."
 msgstr "Po której stronie okienka znajduje się przycisk zamykania. Domyślnie: po prawej."
 
-#: admin/AdminClass.php:1163
+#: admin/AdminClass.php:1483
 msgid "Vertical offset"
 msgstr "Odstęp pionowy"
 
-#: admin/AdminClass.php:1180
+#: admin/AdminClass.php:1500
 msgid "Distance from the top edge. Default: 10px."
 msgstr "Odległość od górnej krawędzi. Domyślnie: 10px."
 
-#: admin/AdminClass.php:1187
+#: admin/AdminClass.php:1507
 msgid "Horizontal offset"
 msgstr "Odstęp poziomy"
 
-#: admin/AdminClass.php:1204
+#: admin/AdminClass.php:1524
 msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
 msgstr "Odległość od lewej/prawej krawędzi (zależnie od wybranej strony). Domyślnie: 10px."
 
-#: admin/AdminClass.php:1211
+#: admin/AdminClass.php:1531
 msgid "Font size"
 msgstr "Rozmiar czcionki"
 
-#: admin/AdminClass.php:1228
+#: admin/AdminClass.php:1548
 msgid "Size of the close button text. Default: 13px."
 msgstr "Rozmiar tekstu przycisku zamykania. Domyślnie: 13px."
 
-#: admin/AdminClass.php:1236
+#: admin/AdminClass.php:1556
 msgid "Normal"
 msgstr "Normalny"
 
-#: admin/AdminClass.php:1242
-#: admin/AdminClass.php:1335
+#: admin/AdminClass.php:1562
+#: admin/AdminClass.php:1655
 msgid "Text Color"
 msgstr "Kolor tekstu"
 
-#: admin/AdminClass.php:1248
+#: admin/AdminClass.php:1568
 msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
 msgstr "Dotyczy etykiety oraz ikony, jeśli w ustawieniach okienka wybrano „Ikona”. Domyślnie: czarny."
 
-#: admin/AdminClass.php:1255
-#: admin/AdminClass.php:1348
+#: admin/AdminClass.php:1575
+#: admin/AdminClass.php:1668
 msgid "Background Color"
 msgstr "Kolor tła"
 
-#: admin/AdminClass.php:1282
+#: admin/AdminClass.php:1602
 msgid "Default: none."
 msgstr "Domyślnie: brak."
 
-#: admin/AdminClass.php:1321
+#: admin/AdminClass.php:1641
 msgid "Default: 5px on every corner."
 msgstr "Domyślnie: 5px na każdym narożniku."
 
-#: admin/AdminClass.php:1329
+#: admin/AdminClass.php:1649
 msgid "Hover"
 msgstr "Po najechaniu"
 
-#: admin/AdminClass.php:1341
+#: admin/AdminClass.php:1661
 msgid "Leave empty to keep the Normal-state color on hover."
 msgstr "Pozostaw puste, aby po najechaniu zachować kolor stanu normalnego."
 
-#: admin/AdminClass.php:1354
+#: admin/AdminClass.php:1674
 msgid "Leave empty to keep the Normal-state background on hover."
 msgstr "Pozostaw puste, aby po najechaniu zachować tło stanu normalnego."
 
-#: admin/AdminClass.php:1375
+#: admin/AdminClass.php:1695
 msgid "Leave unset to keep the Normal-state border type on hover."
 msgstr "Pozostaw puste, aby po najechaniu zachować typ obramowania stanu normalnego."
 
-#: admin/AdminClass.php:1414
+#: admin/AdminClass.php:1734
 msgid "Leave empty to keep the Normal-state radius on hover."
 msgstr "Pozostaw puste, aby po najechaniu zachować zaokrąglenie stanu normalnego."
 
-#: templates/default/view/popup.tpl.php:254
+#: templates/default/view/popup.tpl.php:272
 msgid "Close popup"
 msgstr "Zamknij okienko"
+
+#: admin/AdminClass.php:247
+#: admin/AdminClass.php:1007
+msgid "Show on"
+msgstr "Pokazuj na"
+
+#: admin/AdminClass.php:248
+#: admin/AdminClass.php:1014
+msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
+msgstr "„Tylko tam, gdzie umieszczony” pokazuje popup tylko tam, gdzie go wstawisz (shortcode lub widżet). „Każda strona” pokazuje go automatycznie na wszystkich stronach."
+
+#: admin/AdminClass.php:252
+#: admin/AdminClass.php:1010
+msgid "Only where placed"
+msgstr "Tylko tam, gdzie umieszczony"
+
+#: admin/AdminClass.php:253
+#: admin/AdminClass.php:1011
+msgid "Every page"
+msgstr "Każda strona"
+
+#: admin/AdminClass.php:267
+#: admin/AdminClass.php:1157
+msgid "Position mode"
+msgstr "Tryb pozycji"
+
+#: admin/AdminClass.php:268
+#: admin/AdminClass.php:1164
+msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
+msgstr "„Stała” utrzymuje popup w miejscu na ekranie podczas przewijania strony. „Absolutna” otwiera go tam, gdzie odwiedzający aktualnie jest na stronie, a następnie przewija się razem ze stroną."
+
+#: admin/AdminClass.php:271
+#: admin/AdminClass.php:1160
+msgid "Fixed (stays on screen)"
+msgstr "Stała (zostaje na ekranie)"
+
+#: admin/AdminClass.php:272
+#: admin/AdminClass.php:1161
+msgid "Absolute (scrolls with the page)"
+msgstr "Absolutna (przewija się ze stroną)"
+
+#: admin/AdminClass.php:278
+#: admin/AdminClass.php:1171
+msgid "Position on screen"
+msgstr "Pozycja na ekranie"
+
+#: admin/AdminClass.php:289
+#: admin/AdminClass.php:1182
+msgid "Horizontal position"
+msgstr "Pozycja pozioma"
+
+#: admin/AdminClass.php:310
+#: admin/AdminClass.php:1262
+msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
+msgstr "Odległość od krawędzi ekranu w pikselach (domyślnie: 20). Na telefonach duże odstępy są automatycznie zmniejszane, aby popup zawsze mieścił się na ekranie."
+
+#: admin/AdminClass.php:315
+#: admin/AdminClass.php:1270
+msgid "Overlay"
+msgstr "Nakładka"
+
+#: admin/AdminClass.php:316
+#: admin/AdminClass.php:1278
+msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
+msgstr "„Ukryj” usuwa ciemną nakładkę za popupem, dzięki czemu odwiedzający mogą korzystać ze strony, gdy jest otwarty."
+
+#: admin/AdminClass.php:319
+#: admin/AdminClass.php:1273
+msgid "Show"
+msgstr "Pokaż"
+
+#: admin/AdminClass.php:320
+#: admin/AdminClass.php:1274
+msgid "Hide"
+msgstr "Ukryj"
+
+#: admin/AdminClass.php:898
+#: admin/AdminClass.php:904
+msgid "Center"
+msgstr "Środek"
+
+#: admin/AdminClass.php:905
+msgid "Top"
+msgstr "Góra"
+
+#: admin/AdminClass.php:906
+msgid "Bottom"
+msgstr "Dół"
+
+#: admin/AdminClass.php:909
+msgid "Top left"
+msgstr "Lewy górny róg"
+
+#: admin/AdminClass.php:910
+msgid "Top right"
+msgstr "Prawy górny róg"
+
+#: admin/AdminClass.php:911
+msgid "Bottom left"
+msgstr "Lewy dolny róg"
+
+#: admin/AdminClass.php:912
+msgid "Bottom right"
+msgstr "Prawy dolny róg"
+
+#: admin/AdminClass.php:923
+msgid "Offset from top"
+msgstr "Odstęp od góry"
+
+#: admin/AdminClass.php:924
+msgid "Offset from bottom"
+msgstr "Odstęp od dołu"
+
+#: admin/AdminClass.php:925
+msgid "Offset from left"
+msgstr "Odstęp od lewej"
+
+#: admin/AdminClass.php:926
+msgid "Offset from right"
+msgstr "Odstęp od prawej"

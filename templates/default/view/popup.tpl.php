@@ -130,7 +130,9 @@ if ( ! empty( $gazzit_simplepopup_margin ) ) {
 	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { margin: " . esc_attr( $gazzit_simplepopup_margin ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_padding ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { padding: " . esc_attr( $gazzit_simplepopup_padding ) . '; }';
+	// Padding lives on the inner scroll area, so the scrollbar sits at the
+	// popup's edge instead of inside the padding.
+	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .gsp-body { padding: " . esc_attr( $gazzit_simplepopup_padding ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_border_type ) ) {
 	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-style: " . esc_attr( $gazzit_simplepopup_border_type ) . '; }';
@@ -144,6 +146,20 @@ if ( ! empty( $gazzit_simplepopup_border_type ) ) {
 if ( ! empty( $gazzit_simplepopup_border_radius_box ) ) {
 	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-radius: " . esc_attr( $gazzit_simplepopup_border_radius_box ) . '; }';
 }
+
+// Position mode, position, offsets and overlay. Offsets are passed to the
+// stylesheet as CSS variables; public_global.css picks the ones that apply
+// to the chosen position and adapts them on small screens.
+$gazzit_simplepopup_layout       = gazzit_simplepopupGetLayout( $gazzit_simplepopup_id );
+$gazzit_simplepopup_layout_class = 'gsp-mode-' . $gazzit_simplepopup_layout['mode'] . ' gsp-pos-' . $gazzit_simplepopup_layout['position'];
+if ( 'hide' === $gazzit_simplepopup_layout['overlay'] ) {
+	$gazzit_simplepopup_layout_class .= ' gsp-no-overlay';
+}
+$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} {";
+foreach ( $gazzit_simplepopup_layout['offsets'] as $gazzit_simplepopup_side => $gazzit_simplepopup_offset ) {
+	$gazzit_simplepopup_dynamic_css .= ' --gsp-' . $gazzit_simplepopup_side . ': ' . absint( $gazzit_simplepopup_offset ) . 'px;';
+}
+$gazzit_simplepopup_dynamic_css .= ' }';
 if ( ! empty( $gazzit_simplepopup_close_text_color ) ) {
 	// Sets color on .close itself (not just text) so the icon SVGs, which
 	// use stroke="currentColor", pick up the same color automatically.
@@ -231,6 +247,8 @@ $gazzit_simplepopup_settings = array(
 	'showOnce'         => $gazzit_simplepopup_show_once,
 	'showOnceDuration' => absint( $gazzit_simplepopup_show_once_seconds ),
 	'autoShow'         => $gazzit_simplepopup_auto_show,
+	'positionMode'     => $gazzit_simplepopup_layout['mode'],
+	'offsetTop'        => absint( $gazzit_simplepopup_layout['offsets']['top'] ),
 );
 
 $gazzit_simplepopup_title = get_the_title( $this->post );
@@ -240,13 +258,13 @@ $gazzit_simplepopup_title = get_the_title( $this->post );
 echo $gazzit_simplepopup_style_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS stripped of tags in gazzit_simplepopupInlineCss().
 echo gazzit_simplepopupInlineCss( $gazzit_simplepopup_dynamic_css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS stripped of tags in the helper.
 ?>
-<div class="gazzit_simplepopup gazzit_simplepopup_<?php echo esc_attr( $gazzit_simplepopup_id ); ?> <?php echo esc_attr( $gazzit_simplepopup_style_class ); ?> <?php echo esc_attr( $gazzit_simplepopup_custom_class ); ?>"
+<div class="gazzit_simplepopup gazzit_simplepopup_<?php echo esc_attr( $gazzit_simplepopup_id ); ?> <?php echo esc_attr( $gazzit_simplepopup_layout_class ); ?> <?php echo esc_attr( $gazzit_simplepopup_style_class ); ?> <?php echo esc_attr( $gazzit_simplepopup_custom_class ); ?>"
 	rel="<?php echo esc_attr( $gazzit_simplepopup_id ); ?>"
 	data-gsp-settings="<?php echo esc_attr( wp_json_encode( $gazzit_simplepopup_settings ) ); ?>"
 	style="display: none"
 >
 	<div class="splash" aria-hidden="true"></div>
-	<div class="popup" role="dialog" aria-modal="true" tabindex="-1"
+	<div class="popup" role="dialog" aria-modal="<?php echo 'hide' === $gazzit_simplepopup_layout['overlay'] ? 'false' : 'true'; ?>" tabindex="-1"
 	<?php
 	if ( '' !== $gazzit_simplepopup_title ) :
 		?>
@@ -269,6 +287,7 @@ echo gazzit_simplepopupInlineCss( $gazzit_simplepopup_dynamic_css ); // phpcs:ig
 			?>
 		</button>
 
+		<div class="gsp-body">
 		<?php
 		if ( $gazzit_simplepopup_is_elementor ) {
 			// get_builder_content() enqueues this popup's CSS with
@@ -293,5 +312,6 @@ echo gazzit_simplepopupInlineCss( $gazzit_simplepopup_dynamic_css ); // phpcs:ig
 			echo gazzit_simplepopupRenderContent( $this->post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Post content, rendered the same way as the_content().
 		}
 		?>
+		</div>
 	</div>
 </div>
