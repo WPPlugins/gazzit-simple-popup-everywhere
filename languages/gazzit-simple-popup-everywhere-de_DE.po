@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Deutsch\n"
@@ -188,8 +188,8 @@ msgstr "Benutzerdefinierter Text für den Schließen-Button. Leer lassen, um „
 
 #: admin/AdminClass.php:410
 #: admin/AdminClass.php:1108
-#: classes/PublicClass.php:338
-#: classes/PublicClass.php:360
+#: classes/PublicClass.php:315
+#: classes/PublicClass.php:337
 #: templates/default/view/popup.tpl.php:282
 #: templates/default/view/popup.tpl.php:285
 msgid "Close"
@@ -209,11 +209,6 @@ msgstr "Wählen Sie eines der integrierten Symbole für den Schließen-Button."
 #: classes/PublicClass.php:103
 msgid "Add Simple Popup"
 msgstr "Simple Popup hinzufügen"
-
-#: classes/PublicClass.php:141
-#: classes/PublicClass.php:143
-msgid "Categories"
-msgstr "Kategorien"
 
 #: admin/AdminClass.php:960
 #: admin/AdminClass.php:1288
@@ -321,7 +316,7 @@ msgstr "— Popup auswählen —"
 
 #. translators: %d: popup ID
 #: classes/PopupWidget.php:158
-#: classes/PublicClass.php:554
+#: classes/PublicClass.php:531
 msgid "Popup #%d"
 msgstr "Popup #%d"
 
@@ -330,7 +325,7 @@ msgid "Please select a popup to display."
 msgstr "Bitte wählen Sie ein anzuzeigendes Popup aus."
 
 #: classes/PublicClass.php:99
-#: classes/PublicClass.php:599
+#: classes/PublicClass.php:576
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
@@ -362,31 +357,7 @@ msgstr "Keine Simple Popups im Papierkorb gefunden"
 msgid "All Simple Popups"
 msgstr "Alle Simple Popups"
 
-#: classes/PublicClass.php:142
-msgid "Category"
-msgstr "Kategorie"
-
-#: classes/PublicClass.php:144
-msgid "All Categories"
-msgstr "Alle Kategorien"
-
-#: classes/PublicClass.php:145
-msgid "Edit Category"
-msgstr "Kategorie bearbeiten"
-
-#: classes/PublicClass.php:146
-msgid "Update Category"
-msgstr "Kategorie aktualisieren"
-
-#: classes/PublicClass.php:147
-msgid "Add Category"
-msgstr "Kategorie hinzufügen"
-
-#: classes/PublicClass.php:148
-msgid "New Category"
-msgstr "Neue Kategorie"
-
-#: classes/PublicClass.php:572
+#: classes/PublicClass.php:549
 msgid "Edit Simple Popups"
 msgstr "Simple Popups bearbeiten"
 

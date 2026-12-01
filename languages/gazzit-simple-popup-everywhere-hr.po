@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Hrvatski\n"
@@ -188,8 +188,8 @@ msgstr "Prilagođeni tekst za gumb za zatvaranje. Ostavite prazno za korištenje
 
 #: admin/AdminClass.php:410
 #: admin/AdminClass.php:1108
-#: classes/PublicClass.php:338
-#: classes/PublicClass.php:360
+#: classes/PublicClass.php:315
+#: classes/PublicClass.php:337
 #: templates/default/view/popup.tpl.php:282
 #: templates/default/view/popup.tpl.php:285
 msgid "Close"
@@ -209,11 +209,6 @@ msgstr "Odaberite jednu od ugrađenih ikona za gumb za zatvaranje."
 #: classes/PublicClass.php:103
 msgid "Add Simple Popup"
 msgstr "Dodaj Simple Popup"
-
-#: classes/PublicClass.php:141
-#: classes/PublicClass.php:143
-msgid "Categories"
-msgstr "Kategorije"
 
 #: admin/AdminClass.php:960
 #: admin/AdminClass.php:1288
@@ -321,7 +316,7 @@ msgstr "— Odaberi skočni prozor —"
 
 #. translators: %d: popup ID
 #: classes/PopupWidget.php:158
-#: classes/PublicClass.php:554
+#: classes/PublicClass.php:531
 msgid "Popup #%d"
 msgstr "Prozor #%d"
 
@@ -330,7 +325,7 @@ msgid "Please select a popup to display."
 msgstr "Odaberite skočni prozor za prikaz."
 
 #: classes/PublicClass.php:99
-#: classes/PublicClass.php:599
+#: classes/PublicClass.php:576
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
@@ -362,31 +357,7 @@ msgstr "Nema pronađenih Simple Popups u smeću"
 msgid "All Simple Popups"
 msgstr "Svi Simple Popups"
 
-#: classes/PublicClass.php:142
-msgid "Category"
-msgstr "Kategorija"
-
-#: classes/PublicClass.php:144
-msgid "All Categories"
-msgstr "Sve kategorije"
-
-#: classes/PublicClass.php:145
-msgid "Edit Category"
-msgstr "Uredi kategoriju"
-
-#: classes/PublicClass.php:146
-msgid "Update Category"
-msgstr "Ažuriraj kategoriju"
-
-#: classes/PublicClass.php:147
-msgid "Add Category"
-msgstr "Dodaj kategoriju"
-
-#: classes/PublicClass.php:148
-msgid "New Category"
-msgstr "Nova kategorija"
-
-#: classes/PublicClass.php:572
+#: classes/PublicClass.php:549
 msgid "Edit Simple Popups"
 msgstr "Uredi Simple Popups"
 

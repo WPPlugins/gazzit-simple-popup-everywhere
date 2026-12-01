@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Čeština\n"
@@ -188,8 +188,8 @@ msgstr "Vlastní text pro tlačítko zavřít. Ponechte prázdné pro použití 
 
 #: admin/AdminClass.php:410
 #: admin/AdminClass.php:1108
-#: classes/PublicClass.php:338
-#: classes/PublicClass.php:360
+#: classes/PublicClass.php:315
+#: classes/PublicClass.php:337
 #: templates/default/view/popup.tpl.php:282
 #: templates/default/view/popup.tpl.php:285
 msgid "Close"
@@ -209,11 +209,6 @@ msgstr "Vyberte jednu z vestavěných ikon pro tlačítko zavřít."
 #: classes/PublicClass.php:103
 msgid "Add Simple Popup"
 msgstr "Přidat Simple Popup"
-
-#: classes/PublicClass.php:141
-#: classes/PublicClass.php:143
-msgid "Categories"
-msgstr "Kategorie"
 
 #: admin/AdminClass.php:960
 #: admin/AdminClass.php:1288
@@ -321,7 +316,7 @@ msgstr "— Vybrat vyskakovací okno —"
 
 #. translators: %d: popup ID
 #: classes/PopupWidget.php:158
-#: classes/PublicClass.php:554
+#: classes/PublicClass.php:531
 msgid "Popup #%d"
 msgstr "Okno č. %d"
 
@@ -330,7 +325,7 @@ msgid "Please select a popup to display."
 msgstr "Vyberte prosím vyskakovací okno k zobrazení."
 
 #: classes/PublicClass.php:99
-#: classes/PublicClass.php:599
+#: classes/PublicClass.php:576
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
@@ -362,31 +357,7 @@ msgstr "V koši nebyly nalezeny žádné Simple Popups"
 msgid "All Simple Popups"
 msgstr "Všechny Simple Popups"
 
-#: classes/PublicClass.php:142
-msgid "Category"
-msgstr "Kategorie"
-
-#: classes/PublicClass.php:144
-msgid "All Categories"
-msgstr "Všechny kategorie"
-
-#: classes/PublicClass.php:145
-msgid "Edit Category"
-msgstr "Upravit kategorii"
-
-#: classes/PublicClass.php:146
-msgid "Update Category"
-msgstr "Aktualizovat kategorii"
-
-#: classes/PublicClass.php:147
-msgid "Add Category"
-msgstr "Přidat kategorii"
-
-#: classes/PublicClass.php:148
-msgid "New Category"
-msgstr "Nová kategorie"
-
-#: classes/PublicClass.php:572
+#: classes/PublicClass.php:549
 msgid "Edit Simple Popups"
 msgstr "Upravit Simple Popups"
 

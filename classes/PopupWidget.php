@@ -110,7 +110,7 @@ class PopupWidget extends \Elementor\Widget_Base {
 			array(
 				'label'       => esc_html__( 'Popup show delay (seconds)', 'gazzit-simple-popup-everywhere' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => esc_html__( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ),
+				'placeholder' => __( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ), // Elementor escapes control placeholders itself.
 				'default'     => '',
 				'condition'   => array( 'popup_id!' => '' ),
 				'description' => esc_html__( 'Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup\'s own delay.', 'gazzit-simple-popup-everywhere' ),
@@ -122,7 +122,7 @@ class PopupWidget extends \Elementor\Widget_Base {
 			array(
 				'label'       => esc_html__( 'Popup class', 'gazzit-simple-popup-everywhere' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => esc_html__( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ),
+				'placeholder' => __( "Use the popup's own setting", 'gazzit-simple-popup-everywhere' ), // Elementor escapes control placeholders itself.
 				'default'     => '',
 				'condition'   => array( 'popup_id!' => '' ),
 				'description' => esc_html__( 'A custom CSS class to add just for this placement.', 'gazzit-simple-popup-everywhere' ),

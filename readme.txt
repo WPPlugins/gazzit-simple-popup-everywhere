@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,62 +12,83 @@ A lightweight and high-converting popup builder compatible with both the native 
 
 == Description ==
 
-Looking for a fast, clean, and high-converting **WordPress popup plugin** that won't slow down your website? **GazzIT Simple Popup Everywhere** is the ultimate lightweight popup builder designed for site owners, developers, and marketers who need flexibility without bloated code.
+**GazzIT Simple Popup Everywhere** is a lightweight popup builder for WordPress. Build popups in the editor you already use - the **Block Editor** or **Elementor** (the free version is enough) - and show them with a shortcode, an Elementor widget, or automatically on every page.
 
-Whether you are looking for a native **Gutenberg popup** editor or a free **Elementor popup alternative** that works without requiring Elementor Pro, this plugin gives you complete control to trigger popups on any page across your website.
+No heavy scripts on every page: the popup's small stylesheet and script load only where a popup is actually shown. No external requests, no tracking, no cookies.
 
-=== Stop Struggling with Heavy Popup Plugins ===
-Many popup plugins load heavy scripts on every page and slow down your Core Web Vitals. GazzIT Simple Popup Everywhere keeps things small and native: popups are built in the editor you already use, and assets load only where a popup is shown.
+=== Free features ===
 
-=== Key Features & Benefits ===
-* **Dual Editor Support:** Create and manage your popups with either the WordPress Block Editor or Elementor.
-* **Block Editor Popups:** Build popups natively in the Block Editor with the blocks you already use - including shortcodes and embeds such as contact forms.
-* **Elementor Popups without Elementor Pro:** Design rich modal popups with Elementor widgets, and place them anywhere with the included "Simple Popup" Elementor widget.
-* **Popup Anywhere with Shortcodes:** Insert a **popup shortcode** into posts, pages, custom post types or widget areas, or show a popup automatically on every page of your site.
-* **Lightweight:** The popup's small stylesheet and script are only loaded on pages that actually display a popup. No external requests, no tracking.
-* **Visitor-Friendly Frequency Control:** Show a popup on every page load, or just once per visitor for a set period (a day, week, month, year, or forever).
-* **Show Delay and Overlay Close:** Delay the popup by a number of seconds and choose whether clicking the dark overlay closes it.
-* **Flexible Positioning:** Fixed on screen (center, top, bottom, left, right or any of the 4 corners) or absolute (opens where the visitor is on the page and scrolls with it), with offsets from the edges. Adapts automatically on phones.
-* **Optional Overlay:** Show the dark overlay behind the popup, or hide it so visitors can keep using the page.
-* **Fully Customizable Close Button:** Text or icon, either side of the popup, font size, and text, background and border styles for Normal and Hover states.
-* **Popup Box Styling:** Width, background, overlay color, margin, padding and border settings, plus 5 ready-made style presets - or add your own from your theme.
-* **Accessible:** Popups are announced as dialogs, can be closed with the Escape key, and move keyboard focus in and back out.
-* **Translation Ready:** Ships with translations for 16 languages.
+**Build**
 
-=== Who is this Plugin for? ===
-* **Agencies & Developers:** Offer your clients a seamless solution that works with both Gutenberg and Elementor workflows.
-* **Bloggers & Publishers:** Capture email leads, display announcement banners, and highlight popular posts without sacrificing speed.
-* **E-commerce Stores:** Display flash sales, offer promo codes, and reduce cart abandonment with clean modal popups.
+* **Two editors:** create popups with the WordPress Block Editor or with Elementor - no Elementor Pro needed.
+* **Any content:** blocks, shortcodes and embeds (contact forms, newsletter signups, videos) in Block Editor popups; any Elementor widget in Elementor popups.
+* **5 ready-made styles** (Minimal, Rounded Card, Bold Border, Dark Mode, Gradient Accent), or add your own CSS style from your theme.
+* **Box styling (Elementor):** width, background, overlay color, margin, padding, border and corner radius.
+* **Custom close button:** text or one of the built-in icons, left or right side, offsets, font size, and text, background and border styles for Normal and Hover states.
+* **Custom CSS class** per popup.
 
-=== How to Use GazzIT Simple Popup Everywhere ===
+**Show**
 
-**1. Create your popup**
-Go to the **Simple Popup** admin menu and add a new popup item.
+* **Show on:** only where you place the popup (shortcode or Elementor widget), or automatically on every page.
+* **Shortcode:** `[gazzit-simplepopup id="123"]` in posts, pages, custom post types and widget areas.
+* **"Simple Popup" Elementor widget:** drop a popup onto any Elementor page, and override its delay, overlay-click behavior or CSS class for that placement only.
+* **Show delay:** open the popup after a number of seconds.
+* **Frequency:** on every page load, or once per visitor for a day, a week, a month, a year or forever.
+
+**Position and overlay**
+
+* **Fixed position:** stays on screen at one of 9 positions - center, top, bottom, left, right or any of the 4 corners - with offsets from the edges.
+* **Absolute position:** opens where the visitor currently is on the page (center, left or right) and scrolls away with the page.
+* **Mobile-friendly:** side and corner popups use the full screen width on phones, and large offsets are reduced so the popup always fits.
+* **Overlay:** show the dark overlay behind the popup (optionally closing the popup on click), or hide it so visitors can keep using the page.
+* **Long content** scrolls inside the popup with a thin, minimal scrollbar.
+
+**Built right**
+
+* **Accessible:** popups are announced as dialogs, close with the Escape key, and move keyboard focus in and back out.
+* **Not indexed:** popups are excluded from search, archives and sitemaps, and their own URLs are not reachable by visitors.
+* **Admin toolbar shortcut:** "Edit Simple Popups" on any page that shows a popup.
+* **Translation ready:** ships with translations for 16 languages.
+
+=== Pro features ===
+
+The optional [Pro add-on](https://spe.gazzit.nl) adds these features on top of the free plugin. Everything listed under "Free features" stays free.
+
+* **Schedule (Pro):** show a popup only between a start and an end date/time, in your site's timezone. Either side can be left open.
+* **Click triggers (Pro):** open a popup when a visitor clicks any element matching a CSS selector, e.g. a button with `#newsletter-button` or links with `.open-offer`.
+
+Pro settings appear in the same places as the free settings: the popup's settings box in the Block Editor, or the Settings tab in Elementor.
+
+=== How to use ===
+
+**1. Create a popup**
+Go to **Simple Popup -> Add Simple Popup**.
 
 **2. Design it**
-Build the popup's content using either the **WordPress Block Editor** or **Elementor** - whichever you're already using for the rest of your site.
+Build the content with the **Block Editor** or click **Edit with Elementor**.
 
-**3. Configure its behavior**
-In the "Simple popup settings" panel (Block Editor) or the popup's own Style tab (Elementor), you can set:
-* **Show on** - only where you place it, or automatically on every page
-* **Position** - fixed on screen (9 positions) or absolute (center, left or right), with offsets
-* **Overlay** - show or hide the dark overlay behind the popup
-* **Show popup** - every page load, or just once per visitor for a chosen period (a day, week, month, year, or forever)
-* **Popup show delay** and **splash close** behavior
-* **Close button** as text or one of the built-in icons
-* A ready-made **popup style**, or your own via your theme
+**3. Configure it**
+Block Editor: use the "Simple popup settings" box in the sidebar. Elementor: open the page settings (gear icon) - behavior and position are on the **Settings** tab, box and close button styling on the **Style** tab. You can set:
+
+* **Show on** - only where you place it, or every page
+* **Position** - fixed (9 positions) or absolute (center, left or right), with offsets
+* **Overlay** - show or hide, and whether clicking it closes the popup
+* **Show popup** - every page load, or once per visitor for a chosen period
+* **Show delay**, **close button** and **popup style**
 
 **4. Display it**
-* **Shortcode:** copy the generated shortcode (e.g., `[gazzit-simplepopup id="123"]`) into any page, post, or widget area.
-* **Elementor widget:** if you're building with Elementor, drag the **Simple Popup** widget onto any page instead and pick a popup from the dropdown - no shortcode needed, and you can override that popup's visuals or timing just for this one placement without changing the popup itself.
 
-**Tip:** while browsing your site as an admin, look for the **Edit Simple Popups** link in the admin toolbar on any page that's currently showing one - it takes you straight to editing that popup.
+* **Shortcode:** copy the shortcode from the popups list (e.g. `[gazzit-simplepopup id="123"]`) into any page, post or widget area.
+* **Elementor widget:** drag the **Simple Popup** widget onto a page and pick the popup.
+* **Every page:** set "Show on" to "Every page" - nothing else to place.
 
 === Privacy ===
+
 The plugin does not send any data to external services and does not set cookies. When a popup is set to "Once per visitor", the time it was shown is stored only in the visitor's own browser (localStorage) so it isn't shown again too soon.
 
 === Support & Feedback ===
-Enjoying GazzIT Simple Popup Everywhere? Please consider leaving a review on WordPress.org to help us continue adding features!
+
+Questions or ideas? Use the support forum on WordPress.org. If the plugin helps you, a review is very welcome!
 
 == Installation ==
 
@@ -97,23 +118,31 @@ Yes. Shortcodes and blocks from form plugins work inside Block Editor popups, an
 = Can popups be opened by search engines or visitors directly? =
 No. Popups are excluded from search, archives and the XML sitemap, marked "noindex", and visitors who open a popup's own URL directly are redirected to the home page. Only people who can edit the popup can open that URL.
 
+= What is the difference between Free and Pro? =
+The free plugin has everything you need to build, style, position and show popups (see "Free features"). The optional Pro add-on adds scheduling and click triggers.
+
 = How do I add my own popup style? =
 Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The file name becomes the style's slug, so `my-style.css` must use `.gazzit_simplepopup.popup-style-my-style` as its selector prefix. An optional `/* Style Name: My Style */` header sets the label shown in the dropdown.
 
 == Screenshots ==
-1. Creating a popup using Elementor - popup settings shown.
-2. The popup created via Elementor, rendered on the front end.
-3. Another popup, showing its visual settings.
-4. That popup, created via Elementor, rendered on the front end.
-5. Creating a popup using the Gutenberg Editor - popup settings shown.
-6. The popup created via the Gutenberg Editor, rendered on the front end.
-7. The "Simple Popup" Elementor widget.
-8. Widget settings in Elementor.
-9. Popup settings in Elementor.
-10. Popup visual settings in Elementor.
-11. Close button visual settings in Elementor.
+1. A newsletter popup built with Elementor, shown in the center of the screen with the dark overlay.
+2. Bottom right position with the overlay hidden - visitors can keep using the page while the popup is open.
+3. On phones popups adapt to the screen: centered, or stretched to the full width for side and corner positions.
+4. Five ready-made style presets: Rounded Card, Dark Mode, Minimal, Bold Border and Gradient Accent. Long content scrolls inside the popup with a thin scrollbar.
+5. Block Editor: the "Simple popup settings" box - Show on, position mode, position on screen and offsets.
+6. Elementor: the "Popup position" section on the Settings tab - position mode, position, offsets and overlay.
+7. Elementor: popup box and close button styling on the Style tab, and the result.
+8. The "Simple Popup" Elementor widget places a popup on any Elementor page and can override its delay, overlay click and CSS class for that placement.
+9. All popups in one list, with a ready-to-copy shortcode for each.
+10. Pro add-on (Pro): show a popup only between two dates, and open it when a visitor clicks any element matching a CSS selector.
 
 == Changelog ==
+
+= 1.6.1 =
+* Fixed "Use the popup's own setting" showing as "Use the popup&#039;s own setting" in the "Simple Popup" Elementor widget fields.
+* The shortcode in the popups list is no longer cut off.
+* Fixed the settings box adding a horizontal scrollbar to the Block Editor sidebar (caused by the hidden help tooltips).
+* Removed the unused popup "Categories" (admin menu, list column and editor panel). Existing category terms are left untouched and are removed when the plugin is deleted.
 
 = 1.6.0 =
 **Positioning**
@@ -251,6 +280,9 @@ Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The
 * Initial release of the GazzIT Simple Popup Everywhere plugin.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Removes the unused popup Categories and fixes a few small admin display issues.
 
 = 1.6.0 =
 New positions (9 fixed, 3 absolute) with offsets, an optional overlay, and a minimal scrollbar inside the popup. Popups are now centered on screen by default.

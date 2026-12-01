@@ -8,8 +8,9 @@
  * needed here.
  *
  * This file is loaded on its own, without the plugin's main file, so the
- * "gazzit-simplepopup" post type and "gazzit-simplepopup-category" taxonomy
- * that PublicClass normally registers on `init` are NOT registered here.
+ * "gazzit-simplepopup" post type that PublicClass normally registers on
+ * `init` is NOT registered here. The "gazzit-simplepopup-category" taxonomy
+ * was removed in 1.6.1, but sites that used it may still have its terms.
  * get_posts() doesn't need that (post_type is just a plain column in
  * wp_posts), but get_terms() can behave inconsistently against an
  * unregistered taxonomy depending on the WordPress version - so both are
@@ -21,8 +22,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
- * Delete every popup post (and its meta/comments) plus the popup category
- * terms on the current site.
+ * Delete every popup post (and its meta/comments) plus any leftover popup
+ * category terms (taxonomy removed in 1.6.1) on the current site.
  */
 function gazzit_simplepopup_uninstall_current_site() {
 

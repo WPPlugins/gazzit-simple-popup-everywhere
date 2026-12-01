@@ -112,16 +112,25 @@ div .w49p:nth-child(odd){
     line-height: 1.4;
     white-space: normal;
     width: max-content;
-    max-width: 240px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.15s ease;
+    max-width: 200px;
+    /* Not rendered at all while hidden, so it never widens the narrow
+       editor sidebar (which would add a horizontal scrollbar). */
+    display: none;
     z-index: 10;
     pointer-events: none;
 }
 
 .gazzit-simplepopup-tooltip:hover::after,
 .gazzit-simplepopup-tooltip:focus::after {
-    opacity: 1;
-    visibility: visible;
+    display: block;
+}
+/* Popups list: shortcode column. */
+.post-type-gazzit-simplepopup .column-shortcode {
+    width: 260px;
+}
+
+.gazzit-simplepopup-shortcode {
+    width: 100%;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
 }

@@ -88,7 +88,7 @@ class PublicClass extends abstractPublic {
 	}
 
 	/**
-	 * Register the popup post type and its category taxonomy. Static so the
+	 * Register the popup post type. Static so the
 	 * activation hook can call it without a second instance.
 	 */
 	public static function register_content_types() {
@@ -129,29 +129,6 @@ class PublicClass extends abstractPublic {
 				'supports'            => array( 'title', 'editor', 'thumbnail', 'elementor', 'custom-fields' ),
 				'menu_position'       => 25,
 				'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="11" height="9" rx="1.5"/><line x1="5" y1="8" x2="10" y2="8" stroke-width="1.5"/><line x1="5" y1="11" x2="8" y2="11" stroke-width="1.5"/><path d="M16 3l1.5 1.5M17.5 14.5L16 16M13 9h2m-2 9h2" stroke-width="1.5"/></svg>' ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Admin menu icons must be base64-encoded data URIs.
-			)
-		);
-
-		register_taxonomy(
-			GAZZIT_POPUP_TAXONOMY,
-			GAZZIT_POPUP_POST_TYPE,
-			array(
-				'hierarchical'      => true,
-				'labels'            => array(
-					'name'          => __( 'Categories', 'gazzit-simple-popup-everywhere' ),
-					'singular_name' => __( 'Category', 'gazzit-simple-popup-everywhere' ),
-					'menu_name'     => __( 'Categories', 'gazzit-simple-popup-everywhere' ),
-					'all_items'     => __( 'All Categories', 'gazzit-simple-popup-everywhere' ),
-					'edit_item'     => __( 'Edit Category', 'gazzit-simple-popup-everywhere' ),
-					'update_item'   => __( 'Update Category', 'gazzit-simple-popup-everywhere' ),
-					'add_new_item'  => __( 'Add Category', 'gazzit-simple-popup-everywhere' ),
-					'new_item_name' => __( 'New Category', 'gazzit-simple-popup-everywhere' ),
-				),
-				'public'            => false,
-				'show_ui'           => true,
-				'show_in_rest'      => true,
-				'show_admin_column' => true,
-				'rewrite'           => false,
 			)
 		);
 	}

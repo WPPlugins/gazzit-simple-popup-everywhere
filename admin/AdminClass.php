@@ -27,18 +27,25 @@ class AdminClass {
 	}
 
 	/**
-	 * Load admin.css (and admin.js) only on the popup's own edit screen,
-	 * where the "Simple popup settings" metabox lives.
+	 * Load admin.css (and admin.js) only on the popup screens: the edit
+	 * screen, where the "Simple popup settings" metabox lives, and the
+	 * popups list (stylesheet only).
 	 *
 	 * @param string $hook
 	 */
 	public function enqueue_admin_assets( $hook ) {
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) ) {
 			return;
 		}
 
 		$screen = get_current_screen();
 		if ( ! $screen || 'gazzit-simplepopup' !== $screen->post_type ) {
+			return;
+		}
+
+		// The popups list only needs the stylesheet (shortcode column).
+		if ( 'edit.php' === $hook ) {
+			wp_enqueue_style( 'gazzit_simplepopup_admin', plugins_url( 'assets/css/admin.css', __FILE__ ), array(), GAZZIT_POPUP_VERSION );
 			return;
 		}
 
@@ -1750,7 +1757,7 @@ class AdminClass {
 
 	public function shortcode_taxonomy_rows( $column_name, $post_id ) {
 		if ( 'shortcode' === $column_name ) {
-			echo '<input type="text" readonly="readonly" value="[' . esc_attr( GAZZIT_POPUP_SHORTCODE ) . ' id=' . esc_attr( $post_id ) . ']">';
+			echo '<input type="text" class="gazzit-simplepopup-shortcode" readonly="readonly" aria-label="' . esc_attr__( 'Shortcode', 'gazzit-simple-popup-everywhere' ) . '" value="[' . esc_attr( GAZZIT_POPUP_SHORTCODE ) . ' id=' . esc_attr( $post_id ) . ']">';
 		}
 	}
 }
