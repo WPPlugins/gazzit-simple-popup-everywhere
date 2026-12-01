@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.1\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Čeština\n"
@@ -14,262 +14,264 @@ msgstr ""
 "X-Generator: manual-extraction\n"
 "X-Domain: gazzit-simple-popup-everywhere\n"
 
-#: admin/AdminClass.php:85
+#: admin/AdminClass.php:92
 msgid "Simple popup settings"
 msgstr "Nastavení Simple popup"
 
-#: admin/AdminClass.php:204
+#: admin/AdminClass.php:262
 msgid "Popup style"
 msgstr "Styl vyskakovacího okna"
 
-#: admin/AdminClass.php:205
+#: admin/AdminClass.php:263
 msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
 msgstr "Vyberte hotový vizuální styl pro toto vyskakovací okno, nebo přidejte vlastní pomocí šablony."
 
-#: admin/AdminClass.php:209
+#: admin/AdminClass.php:267
 msgid "None (plugin default)"
 msgstr "Žádný (výchozí z pluginu)"
 
-#: admin/AdminClass.php:215
+#: admin/AdminClass.php:273
 msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
 msgstr "Vyberte hotový vzhled, nebo přidejte vlastní vložením CSS souboru do složky /gazzit-simplepopup/popup-styles/ aktivní šablony."
 
 #. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
-#: admin/AdminClass.php:221
+#: admin/AdminClass.php:279
 msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
 msgstr "Název souboru se stane slugem stylu: soubor s názvem %1$s musí používat %2$s jako předponu selektoru (cílí na .popup, .close a/nebo .splash uvnitř) - neshodná předpona je nejčastějším důvodem, proč vlastní styl tiše nic nedělá."
 
-#: admin/AdminClass.php:234
-#: admin/AdminClass.php:997
+#: admin/AdminClass.php:292
+#: admin/AdminClass.php:1164
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Třída vyskakovacího okna"
 
-#: admin/AdminClass.php:235
-#: admin/AdminClass.php:1000
+#: admin/AdminClass.php:293
+#: admin/AdminClass.php:1167
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Přidejte vlastní CSS třídu, kterou toto vyskakovací okno ovlivníte vlastními styly."
 
-#: admin/AdminClass.php:239
+#: admin/AdminClass.php:297
 msgid "Optional extra CSS class for custom styling."
 msgstr "Volitelná další CSS třída pro vlastní stylování."
 
-#: admin/AdminClass.php:1149
+#: admin/AdminClass.php:1316
 msgid "Popup position"
 msgstr "Pozice vyskakovacího okna"
 
-#: admin/AdminClass.php:381
+#: admin/AdminClass.php:477
 msgid "Default"
 msgstr "Výchozí"
 
-#: admin/AdminClass.php:329
-#: admin/AdminClass.php:1021
+#: admin/AdminClass.php:425
+#: admin/AdminClass.php:1188
 msgid "Show popup"
 msgstr "Zobrazit vyskakovací okno"
 
-#: admin/AdminClass.php:330
+#: admin/AdminClass.php:426
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Určuje, jak často se toto okno zobrazí stejnému návštěvníkovi."
 
-#: admin/AdminClass.php:334
-#: admin/AdminClass.php:1028
+#: admin/AdminClass.php:430
+#: admin/AdminClass.php:1195
 msgid "Every time (on every page load)"
 msgstr "Pokaždé (při každém načtení stránky)"
 
-#: admin/AdminClass.php:335
-#: admin/AdminClass.php:1027
+#: admin/AdminClass.php:431
+#: admin/AdminClass.php:1194
 msgid "Once per visitor"
 msgstr "Jednou na návštěvníka"
 
-#: admin/AdminClass.php:337
+#: admin/AdminClass.php:433
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "„Jednou na návštěvníka“ si v prohlížeči návštěvníka (localStorage) zapamatuje, že už okno viděl, takže se při dalších návštěvách ze stejného prohlížeče znovu nezobrazí. Vymazání dat prohlížeče toto resetuje."
 
-#: admin/AdminClass.php:343
-#: admin/AdminClass.php:1038
+#: admin/AdminClass.php:439
+#: admin/AdminClass.php:1205
 msgid "Remember for"
 msgstr "Pamatovat si po dobu"
 
-#: admin/AdminClass.php:344
+#: admin/AdminClass.php:440
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Jak dlouho se „Jednou na návštěvníka“ pamatuje, než se okno smí zobrazit znovu."
 
-#: admin/AdminClass.php:351
-#: admin/AdminClass.php:1043
+#: admin/AdminClass.php:447
+#: admin/AdminClass.php:1210
 msgid "A day"
 msgstr "Jeden den"
 
-#: admin/AdminClass.php:352
-#: admin/AdminClass.php:1044
+#: admin/AdminClass.php:448
+#: admin/AdminClass.php:1211
 msgid "A week"
 msgstr "Jeden týden"
 
-#: admin/AdminClass.php:353
-#: admin/AdminClass.php:1042
+#: admin/AdminClass.php:449
+#: admin/AdminClass.php:1209
 msgid "A month"
 msgstr "Jeden měsíc"
 
-#: admin/AdminClass.php:354
-#: admin/AdminClass.php:1045
+#: admin/AdminClass.php:450
+#: admin/AdminClass.php:1212
 msgid "A year"
 msgstr "Jeden rok"
 
-#: admin/AdminClass.php:355
-#: admin/AdminClass.php:1046
+#: admin/AdminClass.php:451
+#: admin/AdminClass.php:1213
 msgid "Forever"
 msgstr "Navždy"
 
-#: admin/AdminClass.php:357
+#: admin/AdminClass.php:453
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "Po uplynutí této doby se okno bude moci znovu zobrazit stejnému návštěvníkovi."
 
-#: admin/AdminClass.php:363
-#: admin/AdminClass.php:1056
+#: admin/AdminClass.php:459
+#: admin/AdminClass.php:1223
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Zavření kliknutím na pozadí"
 
-#: admin/AdminClass.php:364
-#: admin/AdminClass.php:1064
+#: admin/AdminClass.php:460
+#: admin/AdminClass.php:1231
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Pokud „Ano“, kliknutí na tmavé pozadí za oknem ho zavře."
 
-#: admin/AdminClass.php:368
-#: admin/AdminClass.php:1059
+#: admin/AdminClass.php:464
+#: admin/AdminClass.php:1226
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Ano"
 
-#: admin/AdminClass.php:369
-#: admin/AdminClass.php:1060
+#: admin/AdminClass.php:465
+#: admin/AdminClass.php:1227
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Ne"
 
-#: admin/AdminClass.php:376
-#: admin/AdminClass.php:1071
+#: admin/AdminClass.php:472
+#: admin/AdminClass.php:1238
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Zpoždění zobrazení okna (sekundy)"
 
-#: admin/AdminClass.php:377
+#: admin/AdminClass.php:473
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Počet sekund čekání po načtení stránky, než se okno zobrazí. „Výchozí“ ho zobrazí okamžitě."
 
-#: admin/AdminClass.php:393
-#: admin/AdminClass.php:1091
+#: admin/AdminClass.php:489
+#: admin/AdminClass.php:1258
 msgid "Close button"
 msgstr "Tlačítko zavřít"
 
-#: admin/AdminClass.php:394
-#: admin/AdminClass.php:1099
+#: admin/AdminClass.php:490
+#: admin/AdminClass.php:1266
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Vyberte, zda tlačítko zavřít zobrazuje text nebo ikonu."
 
-#: admin/AdminClass.php:398
-#: admin/AdminClass.php:1096
+#: admin/AdminClass.php:494
+#: admin/AdminClass.php:1263
 msgid "Text"
 msgstr "Text"
 
-#: admin/AdminClass.php:399
-#: admin/AdminClass.php:1095
+#: admin/AdminClass.php:495
+#: admin/AdminClass.php:1262
 msgid "Icon"
 msgstr "Ikona"
 
-#: admin/AdminClass.php:405
-#: admin/AdminClass.php:1106
+#: admin/AdminClass.php:501
+#: admin/AdminClass.php:1273
 msgid "Close button text"
 msgstr "Text tlačítka zavřít"
 
-#: admin/AdminClass.php:406
-#: admin/AdminClass.php:1111
+#: admin/AdminClass.php:502
+#: admin/AdminClass.php:1278
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Vlastní text pro tlačítko zavřít. Ponechte prázdné pro použití „Close“."
 
-#: admin/AdminClass.php:410
-#: admin/AdminClass.php:1108
-#: classes/PublicClass.php:315
-#: classes/PublicClass.php:337
-#: templates/default/view/popup.tpl.php:282
-#: templates/default/view/popup.tpl.php:285
+#: admin/AdminClass.php:506
+#: admin/AdminClass.php:1275
+#: admin/EditorPreview.php:117
+#: classes/PublicClass.php:325
+#: classes/PublicClass.php:347
+#: templates/default/view/popup.tpl.php:286
+#: templates/default/view/popup.tpl.php:289
 msgid "Close"
 msgstr "Zavřít"
 
-#: admin/AdminClass.php:416
-#: admin/AdminClass.php:1133
+#: admin/AdminClass.php:512
+#: admin/AdminClass.php:1300
 msgid "Close button icon"
 msgstr "Ikona tlačítka zavřít"
 
-#: admin/AdminClass.php:417
-#: admin/AdminClass.php:1138
+#: admin/AdminClass.php:513
+#: admin/AdminClass.php:1305
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Vyberte jednu z vestavěných ikon pro tlačítko zavřít."
 
-#: classes/PublicClass.php:102
-#: classes/PublicClass.php:103
+#: classes/PublicClass.php:112
+#: classes/PublicClass.php:113
 msgid "Add Simple Popup"
 msgstr "Přidat Simple Popup"
 
-#: admin/AdminClass.php:960
-#: admin/AdminClass.php:1288
+#: admin/AdminClass.php:1116
+#: admin/AdminClass.php:1455
 msgid "Popup settings"
 msgstr "Nastavení vyskakovacího okna"
 
-#: admin/AdminClass.php:1296
+#: admin/AdminClass.php:1463
 msgid "Popup width"
 msgstr "Šířka vyskakovacího okna"
 
-#: admin/AdminClass.php:1318
+#: admin/AdminClass.php:1485
 msgid "Sets how wide the popup box appears."
 msgstr "Určuje, jak široký box okna se zobrazí."
 
-#: admin/AdminClass.php:1324
+#: admin/AdminClass.php:1491
 msgid "Popup background"
 msgstr "Pozadí vyskakovacího okna"
 
-#: admin/AdminClass.php:1329
+#: admin/AdminClass.php:1496
 msgid "Background color of the popup box itself."
 msgstr "Barva pozadí samotného boxu okna."
 
-#: admin/AdminClass.php:1335
+#: admin/AdminClass.php:1502
 msgid "Popup background curtain"
 msgstr "Zástěna pozadí vyskakovacího okna"
 
-#: admin/AdminClass.php:1340
+#: admin/AdminClass.php:1507
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Barva tmavé vrstvy za oknem. Pro polopropustnou zástěnu použijte posuvník průhlednosti ve výběru barvy."
 
-#: admin/AdminClass.php:1347
+#: admin/AdminClass.php:1514
 msgid "Popup margin"
 msgstr "Okraj vyskakovacího okna"
 
-#: admin/AdminClass.php:1361
+#: admin/AdminClass.php:1528
 msgid "Extra space around the outside of the popup box."
 msgstr "Prostor navíc kolem vnější strany boxu okna."
 
-#: admin/AdminClass.php:1368
+#: admin/AdminClass.php:1535
 msgid "Popup padding"
 msgstr "Vnitřní odsazení vyskakovacího okna"
 
-#: admin/AdminClass.php:1383
+#: admin/AdminClass.php:1550
 msgid "Space between the popup box's edge and its content."
 msgstr "Prostor mezi okrajem boxu okna a jeho obsahem."
 
-#: admin/AdminClass.php:1031
+#: admin/AdminClass.php:1198
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "„Jednou na návštěvníka“ využívá úložiště prohlížeče návštěvníka, aby si zapamatoval, že už okno viděl."
 
-#: admin/AdminClass.php:1084
+#: admin/AdminClass.php:1251
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Počet sekund čekání po načtení stránky, než se okno zobrazí. 0 ho zobrazí okamžitě."
 
 #: classes/PopupWidget.php:29
-#: classes/PublicClass.php:100
-#: classes/PublicClass.php:101
+#: classes/PublicClass.php:110
+#: classes/PublicClass.php:111
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1747
+#: admin/AdminClass.php:1914
+#: admin/AdminClass.php:1920
 msgid "Shortcode"
 msgstr "Shortcode"
 
@@ -316,7 +318,7 @@ msgstr "— Vybrat vyskakovací okno —"
 
 #. translators: %d: popup ID
 #: classes/PopupWidget.php:158
-#: classes/PublicClass.php:531
+#: classes/PublicClass.php:652
 msgid "Popup #%d"
 msgstr "Okno č. %d"
 
@@ -324,40 +326,40 @@ msgstr "Okno č. %d"
 msgid "Please select a popup to display."
 msgstr "Vyberte prosím vyskakovací okno k zobrazení."
 
-#: classes/PublicClass.php:99
-#: classes/PublicClass.php:576
+#: classes/PublicClass.php:109
+#: classes/PublicClass.php:697
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
-#: classes/PublicClass.php:104
+#: classes/PublicClass.php:114
 msgid "Edit Simple Popup"
 msgstr "Upravit Simple Popup"
 
-#: classes/PublicClass.php:105
+#: classes/PublicClass.php:115
 msgid "New Simple Popup"
 msgstr "Nový Simple Popup"
 
-#: classes/PublicClass.php:106
+#: classes/PublicClass.php:116
 msgid "View Simple Popup"
 msgstr "Zobrazit Simple Popup"
 
-#: classes/PublicClass.php:107
+#: classes/PublicClass.php:117
 msgid "Search Simple Popups"
 msgstr "Hledat Simple Popups"
 
-#: classes/PublicClass.php:108
+#: classes/PublicClass.php:118
 msgid "No simple popups found"
 msgstr "Nebyly nalezeny žádné Simple Popups"
 
-#: classes/PublicClass.php:109
+#: classes/PublicClass.php:119
 msgid "No simple popups found in Trash"
 msgstr "V koši nebyly nalezeny žádné Simple Popups"
 
-#: classes/PublicClass.php:110
+#: classes/PublicClass.php:120
 msgid "All Simple Popups"
 msgstr "Všechny Simple Popups"
 
-#: classes/PublicClass.php:549
+#: classes/PublicClass.php:670
 msgid "Edit Simple Popups"
 msgstr "Upravit Simple Popups"
 
@@ -402,325 +404,407 @@ msgstr ""
 msgid "https://www.gazzit.nl"
 msgstr ""
 
-#: admin/AdminClass.php:429
+#: admin/AdminClass.php:525
 msgid "Close button text color"
 msgstr "Barva textu tlačítka zavření"
 
-#: admin/AdminClass.php:430
+#: admin/AdminClass.php:526
 msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
 msgstr "Platí pro popisek tlačítka zavření a pro ikonu, pokud je výše zvolena „Ikona“."
 
-#: admin/AdminClass.php:435
+#: admin/AdminClass.php:531
 msgid "Default: black."
 msgstr "Výchozí: černá."
 
-#: admin/AdminClass.php:440
+#: admin/AdminClass.php:536
 msgid "Close button background color"
 msgstr "Barva pozadí tlačítka zavření"
 
-#: admin/AdminClass.php:441
+#: admin/AdminClass.php:537
 msgid "Background of the close button. Applies whether the close button shows text or an icon."
 msgstr "Pozadí tlačítka zavření. Platí pro text i ikonu."
 
-#: admin/AdminClass.php:446
-#: admin/AdminClass.php:1581
+#: admin/AdminClass.php:542
+#: admin/AdminClass.php:1748
 msgid "Default: transparent."
 msgstr "Výchozí: průhledná."
 
-#: admin/AdminClass.php:451
+#: admin/AdminClass.php:547
 msgid "Close button border radius"
 msgstr "Zaoblení tlačítka zavření"
 
-#: admin/AdminClass.php:452
+#: admin/AdminClass.php:548
 msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
 msgstr "Zaoblení rohů tlačítka zavření v pixelech. Platí pro text i ikonu."
 
-#: admin/AdminClass.php:461
+#: admin/AdminClass.php:557
 msgid "Default: 5px."
 msgstr "Výchozí: 5px."
 
-#: admin/AdminClass.php:1390
-#: admin/AdminClass.php:1588
-#: admin/AdminClass.php:1681
+#: admin/AdminClass.php:1557
+#: admin/AdminClass.php:1755
+#: admin/AdminClass.php:1848
 msgid "Border Type"
 msgstr "Typ okraje"
 
-#: admin/AdminClass.php:1398
-#: admin/AdminClass.php:1591
-#: admin/AdminClass.php:1684
+#: admin/AdminClass.php:1565
+#: admin/AdminClass.php:1758
+#: admin/AdminClass.php:1851
 msgid "None"
 msgstr "Žádný"
 
-#: admin/AdminClass.php:1399
-#: admin/AdminClass.php:1592
-#: admin/AdminClass.php:1685
+#: admin/AdminClass.php:1566
+#: admin/AdminClass.php:1759
+#: admin/AdminClass.php:1852
 msgid "Solid"
 msgstr "Plný"
 
-#: admin/AdminClass.php:1400
-#: admin/AdminClass.php:1593
-#: admin/AdminClass.php:1686
+#: admin/AdminClass.php:1567
+#: admin/AdminClass.php:1760
+#: admin/AdminClass.php:1853
 msgid "Double"
 msgstr "Dvojitý"
 
-#: admin/AdminClass.php:1401
-#: admin/AdminClass.php:1594
-#: admin/AdminClass.php:1687
+#: admin/AdminClass.php:1568
+#: admin/AdminClass.php:1761
+#: admin/AdminClass.php:1854
 msgid "Dotted"
 msgstr "Tečkovaný"
 
-#: admin/AdminClass.php:1402
-#: admin/AdminClass.php:1595
-#: admin/AdminClass.php:1688
+#: admin/AdminClass.php:1569
+#: admin/AdminClass.php:1762
+#: admin/AdminClass.php:1855
 msgid "Dashed"
 msgstr "Čárkovaný"
 
-#: admin/AdminClass.php:1403
-#: admin/AdminClass.php:1596
-#: admin/AdminClass.php:1689
+#: admin/AdminClass.php:1570
+#: admin/AdminClass.php:1763
+#: admin/AdminClass.php:1856
 msgid "Groove"
 msgstr "Drážka"
 
-#: admin/AdminClass.php:1409
+#: admin/AdminClass.php:1576
 msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
 msgstr "Styl okraje kolem okna popupu. Ponechte prázdné pro zachování výchozího okraje pluginu."
 
-#: admin/AdminClass.php:1416
-#: admin/AdminClass.php:1609
-#: admin/AdminClass.php:1702
+#: admin/AdminClass.php:1583
+#: admin/AdminClass.php:1776
+#: admin/AdminClass.php:1869
 msgid "Border Width"
 msgstr "Šířka okraje"
 
-#: admin/AdminClass.php:1429
-#: admin/AdminClass.php:1622
-#: admin/AdminClass.php:1715
+#: admin/AdminClass.php:1596
+#: admin/AdminClass.php:1789
+#: admin/AdminClass.php:1882
 msgid "Border Color"
 msgstr "Barva okraje"
 
-#: admin/AdminClass.php:1442
-#: admin/AdminClass.php:1635
-#: admin/AdminClass.php:1728
+#: admin/AdminClass.php:1609
+#: admin/AdminClass.php:1802
+#: admin/AdminClass.php:1895
 msgid "Border Radius"
 msgstr "Zaoblení rohů"
 
-#: admin/AdminClass.php:1448
+#: admin/AdminClass.php:1615
 msgid "Corner rounding of the popup box itself."
 msgstr "Zaoblení rohů samotného okna popupu."
 
-#: admin/AdminClass.php:1461
+#: admin/AdminClass.php:1628
 msgid "Close button style"
 msgstr "Styl tlačítka zavření"
 
-#: admin/AdminClass.php:1469
+#: admin/AdminClass.php:1636
 msgid "Close button position"
 msgstr "Umístění tlačítka zavření"
 
-#: admin/AdminClass.php:900
-#: admin/AdminClass.php:908
-#: admin/AdminClass.php:1472
+#: admin/AdminClass.php:1056
+#: admin/AdminClass.php:1064
+#: admin/AdminClass.php:1639
 msgid "Right"
 msgstr "Vpravo"
 
-#: admin/AdminClass.php:899
-#: admin/AdminClass.php:907
-#: admin/AdminClass.php:1473
+#: admin/AdminClass.php:1055
+#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1640
 msgid "Left"
 msgstr "Vlevo"
 
-#: admin/AdminClass.php:1476
+#: admin/AdminClass.php:1643
 msgid "Which side of the popup the close button sits on. Default: right."
 msgstr "Na které straně popupu je tlačítko zavření. Výchozí: vpravo."
 
-#: admin/AdminClass.php:1483
+#: admin/AdminClass.php:1650
 msgid "Vertical offset"
 msgstr "Svislý odstup"
 
-#: admin/AdminClass.php:1500
+#: admin/AdminClass.php:1667
 msgid "Distance from the top edge. Default: 10px."
 msgstr "Vzdálenost od horního okraje. Výchozí: 10px."
 
-#: admin/AdminClass.php:1507
+#: admin/AdminClass.php:1674
 msgid "Horizontal offset"
 msgstr "Vodorovný odstup"
 
-#: admin/AdminClass.php:1524
+#: admin/AdminClass.php:1691
 msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
 msgstr "Vzdálenost od levého/pravého okraje (podle zvolené strany). Výchozí: 10px."
 
-#: admin/AdminClass.php:1531
+#: admin/AdminClass.php:1698
 msgid "Font size"
 msgstr "Velikost písma"
 
-#: admin/AdminClass.php:1548
+#: admin/AdminClass.php:1715
 msgid "Size of the close button text. Default: 13px."
 msgstr "Velikost textu tlačítka zavření. Výchozí: 13px."
 
-#: admin/AdminClass.php:1556
+#: admin/AdminClass.php:1723
 msgid "Normal"
 msgstr "Normální"
 
-#: admin/AdminClass.php:1562
-#: admin/AdminClass.php:1655
+#: admin/AdminClass.php:1729
+#: admin/AdminClass.php:1822
 msgid "Text Color"
 msgstr "Barva textu"
 
-#: admin/AdminClass.php:1568
+#: admin/AdminClass.php:1735
 msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
 msgstr "Platí pro popisek a pro ikonu, pokud je v nastavení popupu zvolena „Ikona“. Výchozí: černá."
 
-#: admin/AdminClass.php:1575
-#: admin/AdminClass.php:1668
+#: admin/AdminClass.php:1742
+#: admin/AdminClass.php:1835
 msgid "Background Color"
 msgstr "Barva pozadí"
 
-#: admin/AdminClass.php:1602
+#: admin/AdminClass.php:1769
 msgid "Default: none."
 msgstr "Výchozí: žádná."
 
-#: admin/AdminClass.php:1641
+#: admin/AdminClass.php:1808
 msgid "Default: 5px on every corner."
 msgstr "Výchozí: 5px na každém rohu."
 
-#: admin/AdminClass.php:1649
+#: admin/AdminClass.php:1816
 msgid "Hover"
 msgstr "Při najetí"
 
-#: admin/AdminClass.php:1661
+#: admin/AdminClass.php:1828
 msgid "Leave empty to keep the Normal-state color on hover."
 msgstr "Ponechte prázdné pro zachování barvy normálního stavu při najetí."
 
-#: admin/AdminClass.php:1674
+#: admin/AdminClass.php:1841
 msgid "Leave empty to keep the Normal-state background on hover."
 msgstr "Ponechte prázdné pro zachování pozadí normálního stavu při najetí."
 
-#: admin/AdminClass.php:1695
+#: admin/AdminClass.php:1862
 msgid "Leave unset to keep the Normal-state border type on hover."
 msgstr "Ponechte prázdné pro zachování typu okraje normálního stavu při najetí."
 
-#: admin/AdminClass.php:1734
+#: admin/AdminClass.php:1901
 msgid "Leave empty to keep the Normal-state radius on hover."
 msgstr "Ponechte prázdné pro zachování zaoblení normálního stavu při najetí."
 
-#: templates/default/view/popup.tpl.php:272
+#: templates/default/view/popup.tpl.php:276
 msgid "Close popup"
 msgstr "Zavřít vyskakovací okno"
 
-#: admin/AdminClass.php:247
-#: admin/AdminClass.php:1007
+#: admin/AdminClass.php:343
+#: admin/AdminClass.php:1174
 msgid "Show on"
 msgstr "Zobrazit na"
 
-#: admin/AdminClass.php:248
-#: admin/AdminClass.php:1014
+#: admin/AdminClass.php:344
+#: admin/AdminClass.php:1181
 msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
 msgstr "„Jen tam, kde je vložen“ zobrazí popup jen tam, kam ho vložíte (shortcode nebo widget). „Každá stránka“ ho zobrazí automaticky na všech stránkách."
 
-#: admin/AdminClass.php:252
-#: admin/AdminClass.php:1010
+#: admin/AdminClass.php:348
+#: admin/AdminClass.php:1177
 msgid "Only where placed"
 msgstr "Jen tam, kde je vložen"
 
-#: admin/AdminClass.php:253
-#: admin/AdminClass.php:1011
+#: admin/AdminClass.php:349
+#: admin/AdminClass.php:1178
 msgid "Every page"
 msgstr "Každá stránka"
 
-#: admin/AdminClass.php:267
-#: admin/AdminClass.php:1157
+#: admin/AdminClass.php:363
+#: admin/AdminClass.php:1324
 msgid "Position mode"
 msgstr "Režim umístění"
 
-#: admin/AdminClass.php:268
-#: admin/AdminClass.php:1164
+#: admin/AdminClass.php:364
+#: admin/AdminClass.php:1331
 msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
 msgstr "„Pevné“ drží popup na místě na obrazovce, zatímco se stránka posouvá. „Absolutní“ ho otevře tam, kde se návštěvník právě na stránce nachází, a poté se posouvá spolu se stránkou."
 
-#: admin/AdminClass.php:271
-#: admin/AdminClass.php:1160
+#: admin/AdminClass.php:367
+#: admin/AdminClass.php:1327
 msgid "Fixed (stays on screen)"
 msgstr "Pevné (zůstává na obrazovce)"
 
-#: admin/AdminClass.php:272
-#: admin/AdminClass.php:1161
+#: admin/AdminClass.php:368
+#: admin/AdminClass.php:1328
 msgid "Absolute (scrolls with the page)"
 msgstr "Absolutní (posouvá se se stránkou)"
 
-#: admin/AdminClass.php:278
-#: admin/AdminClass.php:1171
+#: admin/AdminClass.php:374
+#: admin/AdminClass.php:1338
 msgid "Position on screen"
 msgstr "Pozice na obrazovce"
 
-#: admin/AdminClass.php:289
-#: admin/AdminClass.php:1182
+#: admin/AdminClass.php:385
+#: admin/AdminClass.php:1349
 msgid "Horizontal position"
 msgstr "Vodorovná pozice"
 
-#: admin/AdminClass.php:310
-#: admin/AdminClass.php:1262
+#: admin/AdminClass.php:406
+#: admin/AdminClass.php:1429
 msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
 msgstr "Vzdálenost od okraje obrazovky v pixelech (výchozí: 20). Na telefonech se velké odsazení automaticky zmenší, aby se popup vždy vešel na obrazovku."
 
-#: admin/AdminClass.php:315
-#: admin/AdminClass.php:1270
+#: admin/AdminClass.php:411
+#: admin/AdminClass.php:1437
 msgid "Overlay"
 msgstr "Překryv"
 
-#: admin/AdminClass.php:316
-#: admin/AdminClass.php:1278
+#: admin/AdminClass.php:412
+#: admin/AdminClass.php:1445
 msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
 msgstr "„Skrýt“ odstraní tmavý překryv za popupem, takže návštěvníci mohou stránku používat, i když je otevřený."
 
-#: admin/AdminClass.php:319
-#: admin/AdminClass.php:1273
+#: admin/AdminClass.php:415
+#: admin/AdminClass.php:1440
 msgid "Show"
 msgstr "Zobrazit"
 
-#: admin/AdminClass.php:320
-#: admin/AdminClass.php:1274
+#: admin/AdminClass.php:416
+#: admin/AdminClass.php:1441
 msgid "Hide"
 msgstr "Skrýt"
 
-#: admin/AdminClass.php:898
-#: admin/AdminClass.php:904
+#: admin/AdminClass.php:1054
+#: admin/AdminClass.php:1060
 msgid "Center"
 msgstr "Uprostřed"
 
-#: admin/AdminClass.php:905
+#: admin/AdminClass.php:1061
 msgid "Top"
 msgstr "Nahoře"
 
-#: admin/AdminClass.php:906
+#: admin/AdminClass.php:1062
 msgid "Bottom"
 msgstr "Dole"
 
-#: admin/AdminClass.php:909
+#: admin/AdminClass.php:1065
 msgid "Top left"
 msgstr "Vlevo nahoře"
 
-#: admin/AdminClass.php:910
+#: admin/AdminClass.php:1066
 msgid "Top right"
 msgstr "Vpravo nahoře"
 
-#: admin/AdminClass.php:911
+#: admin/AdminClass.php:1067
 msgid "Bottom left"
 msgstr "Vlevo dole"
 
-#: admin/AdminClass.php:912
+#: admin/AdminClass.php:1068
 msgid "Bottom right"
 msgstr "Vpravo dole"
 
-#: admin/AdminClass.php:923
+#: admin/AdminClass.php:1079
 msgid "Offset from top"
 msgstr "Odsazení shora"
 
-#: admin/AdminClass.php:924
+#: admin/AdminClass.php:1080
 msgid "Offset from bottom"
 msgstr "Odsazení zdola"
 
-#: admin/AdminClass.php:925
+#: admin/AdminClass.php:1081
 msgid "Offset from left"
 msgstr "Odsazení zleva"
 
-#: admin/AdminClass.php:926
+#: admin/AdminClass.php:1082
 msgid "Offset from right"
 msgstr "Odsazení zprava"
+
+#: admin/AdminClass.php:224
+#: admin/AdminClass.php:1155
+msgid "Want a head start? Ready-made popup templates are available in the Pro add-on."
+msgstr "Chcete rychlý start? Hotové šablony popupů najdete v doplňku Pro."
+
+#: admin/AdminClass.php:225
+#: admin/AdminClass.php:1155
+msgid "Popup templates (Pro)"
+msgstr "Šablony popupů (Pro)"
+
+#: admin/AdminClass.php:303
+msgid "Popup box"
+msgstr "Okno popupu"
+
+#: admin/AdminClass.php:304
+msgid "Size and look of the popup box itself. Leave a field empty to keep the default (or the chosen style)."
+msgstr "Velikost a vzhled samotného okna popupu. Ponechte pole prázdné pro výchozí hodnotu (nebo hodnotu zvoleného stylu)."
+
+#: admin/AdminClass.php:308
+msgid "Width"
+msgstr "Šířka"
+
+#: admin/AdminClass.php:313
+msgid "Padding"
+msgstr "Vnitřní odsazení"
+
+#: admin/AdminClass.php:318
+msgid "Corner radius"
+msgstr "Zaoblení rohů"
+
+#: admin/AdminClass.php:329
+msgid "Background color"
+msgstr "Barva pozadí"
+
+#: admin/AdminClass.php:332
+msgid "Overlay color"
+msgstr "Barva překryvu"
+
+#: admin/AdminClass.php:335
+msgid "Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5)."
+msgstr "Libovolná barva CSS; pro průhledný překryv použijte rgba(). Výchozí: rgba(0, 0, 0, 0.5)."
+
+#: admin/AdminClass.php:323
+msgid "Border"
+msgstr "Rámeček"
+
+#: admin/AdminClass.php:326
+msgid "Default (thin grey line, or the chosen style)"
+msgstr "Výchozí (tenká šedá čára nebo zvolený styl)"
+
+#: admin/AdminClass.php:327
+msgid "No border"
+msgstr "Bez rámečku"
+
+#: admin/AdminClass.php:254
+msgid "Preview popup"
+msgstr "Náhled popupu"
+
+#: admin/AdminClass.php:256
+msgid "Opens your site with this popup shown, including unsaved changes."
+msgstr "Otevře váš web se zobrazeným popupem, včetně neuložených změn."
+
+#: classes/PublicClass.php:616
+msgid "Popup preview - only you can see this."
+msgstr "Náhled popupu – vidíte ho jen vy."
+
+#: classes/PublicClass.php:617
+msgid "Show again"
+msgstr "Zobrazit znovu"
+
+#: admin/assets/js/editor-preview.js:352
+msgid "Show as popup"
+msgstr "Zobrazit jako popup"
+
+#: admin/assets/js/editor-preview.js:358
+msgid "Preview popup on site"
+msgstr "Náhled popupu na webu"
+
+#: admin/assets/js/editor-preview.js:309
+msgid "The preview could not be opened. Please try again."
+msgstr "Náhled se nepodařilo otevřít. Zkuste to znovu."

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.6.1\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Hrvatski\n"
@@ -14,262 +14,264 @@ msgstr ""
 "X-Generator: manual-extraction\n"
 "X-Domain: gazzit-simple-popup-everywhere\n"
 
-#: admin/AdminClass.php:85
+#: admin/AdminClass.php:92
 msgid "Simple popup settings"
 msgstr "Postavke Simple popup"
 
-#: admin/AdminClass.php:204
+#: admin/AdminClass.php:262
 msgid "Popup style"
 msgstr "Stil skočnog prozora"
 
-#: admin/AdminClass.php:205
+#: admin/AdminClass.php:263
 msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
 msgstr "Odaberite gotov vizualni stil za ovaj skočni prozor, ili dodajte vlastiti putem svoje teme."
 
-#: admin/AdminClass.php:209
+#: admin/AdminClass.php:267
 msgid "None (plugin default)"
 msgstr "Nijedan (zadano u dodatku)"
 
-#: admin/AdminClass.php:215
+#: admin/AdminClass.php:273
 msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
 msgstr "Odaberite gotov izgled, ili dodajte vlastiti postavljanjem CSS datoteke u mapu /gazzit-simplepopup/popup-styles/ svoje aktivne teme."
 
 #. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
-#: admin/AdminClass.php:221
+#: admin/AdminClass.php:279
 msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
 msgstr "Naziv datoteke postaje slug stila: datoteka nazvana %1$s mora koristiti %2$s kao prefiks selektora (ciljajući .popup, .close i/ili .splash unutra) - nepodudarajući prefiks najčešći je razlog zašto prilagođeni stil tiho ništa ne radi."
 
-#: admin/AdminClass.php:234
-#: admin/AdminClass.php:997
+#: admin/AdminClass.php:292
+#: admin/AdminClass.php:1164
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Klasa skočnog prozora"
 
-#: admin/AdminClass.php:235
-#: admin/AdminClass.php:1000
+#: admin/AdminClass.php:293
+#: admin/AdminClass.php:1167
 msgid "Add a custom CSS class to target this popup with your own styles."
 msgstr "Dodajte prilagođenu CSS klasu kako biste ovom skočnom prozoru primijenili vlastite stilove."
 
-#: admin/AdminClass.php:239
+#: admin/AdminClass.php:297
 msgid "Optional extra CSS class for custom styling."
 msgstr "Neobavezna dodatna CSS klasa za prilagođeno stiliziranje."
 
-#: admin/AdminClass.php:1149
+#: admin/AdminClass.php:1316
 msgid "Popup position"
 msgstr "Položaj skočnog prozora"
 
-#: admin/AdminClass.php:381
+#: admin/AdminClass.php:477
 msgid "Default"
 msgstr "Zadano"
 
-#: admin/AdminClass.php:329
-#: admin/AdminClass.php:1021
+#: admin/AdminClass.php:425
+#: admin/AdminClass.php:1188
 msgid "Show popup"
 msgstr "Prikaži skočni prozor"
 
-#: admin/AdminClass.php:330
+#: admin/AdminClass.php:426
 msgid "Control how often this popup is shown to the same visitor."
 msgstr "Kontrolira koliko se često ovaj prozor prikazuje istom posjetitelju."
 
-#: admin/AdminClass.php:334
-#: admin/AdminClass.php:1028
+#: admin/AdminClass.php:430
+#: admin/AdminClass.php:1195
 msgid "Every time (on every page load)"
 msgstr "Svaki put (pri svakom učitavanju stranice)"
 
-#: admin/AdminClass.php:335
-#: admin/AdminClass.php:1027
+#: admin/AdminClass.php:431
+#: admin/AdminClass.php:1194
 msgid "Once per visitor"
 msgstr "Jednom po posjetitelju"
 
-#: admin/AdminClass.php:337
+#: admin/AdminClass.php:433
 msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
 msgstr "„Jednom po posjetitelju“ pamti u pregledniku posjetitelja (localStorage) da ga je već vidio, tako da se neće ponovno prikazati pri kasnijim posjetima iz istog preglednika. Brisanje podataka preglednika ovo resetira."
 
-#: admin/AdminClass.php:343
-#: admin/AdminClass.php:1038
+#: admin/AdminClass.php:439
+#: admin/AdminClass.php:1205
 msgid "Remember for"
 msgstr "Zapamti za"
 
-#: admin/AdminClass.php:344
+#: admin/AdminClass.php:440
 msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
 msgstr "Koliko se dugo pamti „Jednom po posjetitelju“ prije nego što se prozor smije ponovno prikazati."
 
-#: admin/AdminClass.php:351
-#: admin/AdminClass.php:1043
+#: admin/AdminClass.php:447
+#: admin/AdminClass.php:1210
 msgid "A day"
 msgstr "Jedan dan"
 
-#: admin/AdminClass.php:352
-#: admin/AdminClass.php:1044
+#: admin/AdminClass.php:448
+#: admin/AdminClass.php:1211
 msgid "A week"
 msgstr "Jedan tjedan"
 
-#: admin/AdminClass.php:353
-#: admin/AdminClass.php:1042
+#: admin/AdminClass.php:449
+#: admin/AdminClass.php:1209
 msgid "A month"
 msgstr "Jedan mjesec"
 
-#: admin/AdminClass.php:354
-#: admin/AdminClass.php:1045
+#: admin/AdminClass.php:450
+#: admin/AdminClass.php:1212
 msgid "A year"
 msgstr "Jednu godinu"
 
-#: admin/AdminClass.php:355
-#: admin/AdminClass.php:1046
+#: admin/AdminClass.php:451
+#: admin/AdminClass.php:1213
 msgid "Forever"
 msgstr "Zauvijek"
 
-#: admin/AdminClass.php:357
+#: admin/AdminClass.php:453
 msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
 msgstr "Nakon što ovo vrijeme prođe, prozor će se moći ponovno prikazati istom posjetitelju."
 
-#: admin/AdminClass.php:363
-#: admin/AdminClass.php:1056
+#: admin/AdminClass.php:459
+#: admin/AdminClass.php:1223
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Zatvaranje klikom na pozadinu"
 
-#: admin/AdminClass.php:364
-#: admin/AdminClass.php:1064
+#: admin/AdminClass.php:460
+#: admin/AdminClass.php:1231
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Ako je „Da“, klik na tamni preklop iza prozora zatvara ga."
 
-#: admin/AdminClass.php:368
-#: admin/AdminClass.php:1059
+#: admin/AdminClass.php:464
+#: admin/AdminClass.php:1226
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Da"
 
-#: admin/AdminClass.php:369
-#: admin/AdminClass.php:1060
+#: admin/AdminClass.php:465
+#: admin/AdminClass.php:1227
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Ne"
 
-#: admin/AdminClass.php:376
-#: admin/AdminClass.php:1071
+#: admin/AdminClass.php:472
+#: admin/AdminClass.php:1238
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Odgoda prikaza prozora (sekunde)"
 
-#: admin/AdminClass.php:377
+#: admin/AdminClass.php:473
 msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
 msgstr "Broj sekundi čekanja nakon učitavanja stranice prije prikaza prozora. „Zadano“ ga prikazuje odmah."
 
-#: admin/AdminClass.php:393
-#: admin/AdminClass.php:1091
+#: admin/AdminClass.php:489
+#: admin/AdminClass.php:1258
 msgid "Close button"
 msgstr "Gumb za zatvaranje"
 
-#: admin/AdminClass.php:394
-#: admin/AdminClass.php:1099
+#: admin/AdminClass.php:490
+#: admin/AdminClass.php:1266
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Odaberite prikazuje li gumb za zatvaranje tekst ili ikonu."
 
-#: admin/AdminClass.php:398
-#: admin/AdminClass.php:1096
+#: admin/AdminClass.php:494
+#: admin/AdminClass.php:1263
 msgid "Text"
 msgstr "Tekst"
 
-#: admin/AdminClass.php:399
-#: admin/AdminClass.php:1095
+#: admin/AdminClass.php:495
+#: admin/AdminClass.php:1262
 msgid "Icon"
 msgstr "Ikona"
 
-#: admin/AdminClass.php:405
-#: admin/AdminClass.php:1106
+#: admin/AdminClass.php:501
+#: admin/AdminClass.php:1273
 msgid "Close button text"
 msgstr "Tekst gumba za zatvaranje"
 
-#: admin/AdminClass.php:406
-#: admin/AdminClass.php:1111
+#: admin/AdminClass.php:502
+#: admin/AdminClass.php:1278
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
 msgstr "Prilagođeni tekst za gumb za zatvaranje. Ostavite prazno za korištenje „Close“."
 
-#: admin/AdminClass.php:410
-#: admin/AdminClass.php:1108
-#: classes/PublicClass.php:315
-#: classes/PublicClass.php:337
-#: templates/default/view/popup.tpl.php:282
-#: templates/default/view/popup.tpl.php:285
+#: admin/AdminClass.php:506
+#: admin/AdminClass.php:1275
+#: admin/EditorPreview.php:117
+#: classes/PublicClass.php:325
+#: classes/PublicClass.php:347
+#: templates/default/view/popup.tpl.php:286
+#: templates/default/view/popup.tpl.php:289
 msgid "Close"
 msgstr "Zatvori"
 
-#: admin/AdminClass.php:416
-#: admin/AdminClass.php:1133
+#: admin/AdminClass.php:512
+#: admin/AdminClass.php:1300
 msgid "Close button icon"
 msgstr "Ikona gumba za zatvaranje"
 
-#: admin/AdminClass.php:417
-#: admin/AdminClass.php:1138
+#: admin/AdminClass.php:513
+#: admin/AdminClass.php:1305
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Odaberite jednu od ugrađenih ikona za gumb za zatvaranje."
 
-#: classes/PublicClass.php:102
-#: classes/PublicClass.php:103
+#: classes/PublicClass.php:112
+#: classes/PublicClass.php:113
 msgid "Add Simple Popup"
 msgstr "Dodaj Simple Popup"
 
-#: admin/AdminClass.php:960
-#: admin/AdminClass.php:1288
+#: admin/AdminClass.php:1116
+#: admin/AdminClass.php:1455
 msgid "Popup settings"
 msgstr "Postavke skočnog prozora"
 
-#: admin/AdminClass.php:1296
+#: admin/AdminClass.php:1463
 msgid "Popup width"
 msgstr "Širina skočnog prozora"
 
-#: admin/AdminClass.php:1318
+#: admin/AdminClass.php:1485
 msgid "Sets how wide the popup box appears."
 msgstr "Postavlja koliko široko se prikazuje okvir prozora."
 
-#: admin/AdminClass.php:1324
+#: admin/AdminClass.php:1491
 msgid "Popup background"
 msgstr "Pozadina skočnog prozora"
 
-#: admin/AdminClass.php:1329
+#: admin/AdminClass.php:1496
 msgid "Background color of the popup box itself."
 msgstr "Boja pozadine samog okvira prozora."
 
-#: admin/AdminClass.php:1335
+#: admin/AdminClass.php:1502
 msgid "Popup background curtain"
 msgstr "Zastor pozadine skočnog prozora"
 
-#: admin/AdminClass.php:1340
+#: admin/AdminClass.php:1507
 msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
 msgstr "Boja tamnog preklopa iza prozora. Koristite klizač prozirnosti u biraču boja za polutransparentni zastor."
 
-#: admin/AdminClass.php:1347
+#: admin/AdminClass.php:1514
 msgid "Popup margin"
 msgstr "Vanjski razmak skočnog prozora"
 
-#: admin/AdminClass.php:1361
+#: admin/AdminClass.php:1528
 msgid "Extra space around the outside of the popup box."
 msgstr "Dodatni prostor oko vanjske strane okvira prozora."
 
-#: admin/AdminClass.php:1368
+#: admin/AdminClass.php:1535
 msgid "Popup padding"
 msgstr "Unutarnji razmak skočnog prozora"
 
-#: admin/AdminClass.php:1383
+#: admin/AdminClass.php:1550
 msgid "Space between the popup box's edge and its content."
 msgstr "Prostor između ruba okvira prozora i njegovog sadržaja."
 
-#: admin/AdminClass.php:1031
+#: admin/AdminClass.php:1198
 msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
 msgstr "„Jednom po posjetitelju“ koristi pohranu preglednika posjetitelja kako bi zapamtio da ga je već vidio."
 
-#: admin/AdminClass.php:1084
+#: admin/AdminClass.php:1251
 msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
 msgstr "Broj sekundi čekanja nakon učitavanja stranice prije prikaza prozora. 0 ga prikazuje odmah."
 
 #: classes/PopupWidget.php:29
-#: classes/PublicClass.php:100
-#: classes/PublicClass.php:101
+#: classes/PublicClass.php:110
+#: classes/PublicClass.php:111
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1747
+#: admin/AdminClass.php:1914
+#: admin/AdminClass.php:1920
 msgid "Shortcode"
 msgstr "Kratki kod"
 
@@ -316,7 +318,7 @@ msgstr "— Odaberi skočni prozor —"
 
 #. translators: %d: popup ID
 #: classes/PopupWidget.php:158
-#: classes/PublicClass.php:531
+#: classes/PublicClass.php:652
 msgid "Popup #%d"
 msgstr "Prozor #%d"
 
@@ -324,40 +326,40 @@ msgstr "Prozor #%d"
 msgid "Please select a popup to display."
 msgstr "Odaberite skočni prozor za prikaz."
 
-#: classes/PublicClass.php:99
-#: classes/PublicClass.php:576
+#: classes/PublicClass.php:109
+#: classes/PublicClass.php:697
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
-#: classes/PublicClass.php:104
+#: classes/PublicClass.php:114
 msgid "Edit Simple Popup"
 msgstr "Uredi Simple Popup"
 
-#: classes/PublicClass.php:105
+#: classes/PublicClass.php:115
 msgid "New Simple Popup"
 msgstr "Novi Simple Popup"
 
-#: classes/PublicClass.php:106
+#: classes/PublicClass.php:116
 msgid "View Simple Popup"
 msgstr "Pregledaj Simple Popup"
 
-#: classes/PublicClass.php:107
+#: classes/PublicClass.php:117
 msgid "Search Simple Popups"
 msgstr "Pretraži Simple Popups"
 
-#: classes/PublicClass.php:108
+#: classes/PublicClass.php:118
 msgid "No simple popups found"
 msgstr "Nema pronađenih Simple Popups"
 
-#: classes/PublicClass.php:109
+#: classes/PublicClass.php:119
 msgid "No simple popups found in Trash"
 msgstr "Nema pronađenih Simple Popups u smeću"
 
-#: classes/PublicClass.php:110
+#: classes/PublicClass.php:120
 msgid "All Simple Popups"
 msgstr "Svi Simple Popups"
 
-#: classes/PublicClass.php:549
+#: classes/PublicClass.php:670
 msgid "Edit Simple Popups"
 msgstr "Uredi Simple Popups"
 
@@ -402,325 +404,407 @@ msgstr ""
 msgid "https://www.gazzit.nl"
 msgstr ""
 
-#: admin/AdminClass.php:429
+#: admin/AdminClass.php:525
 msgid "Close button text color"
 msgstr "Boja teksta gumba za zatvaranje"
 
-#: admin/AdminClass.php:430
+#: admin/AdminClass.php:526
 msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
 msgstr "Primjenjuje se na natpis gumba za zatvaranje i na ikonu ako je gore odabrana „Ikona”."
 
-#: admin/AdminClass.php:435
+#: admin/AdminClass.php:531
 msgid "Default: black."
 msgstr "Zadano: crna."
 
-#: admin/AdminClass.php:440
+#: admin/AdminClass.php:536
 msgid "Close button background color"
 msgstr "Boja pozadine gumba za zatvaranje"
 
-#: admin/AdminClass.php:441
+#: admin/AdminClass.php:537
 msgid "Background of the close button. Applies whether the close button shows text or an icon."
 msgstr "Pozadina gumba za zatvaranje. Primjenjuje se na tekst i ikonu."
 
-#: admin/AdminClass.php:446
-#: admin/AdminClass.php:1581
+#: admin/AdminClass.php:542
+#: admin/AdminClass.php:1748
 msgid "Default: transparent."
 msgstr "Zadano: prozirna."
 
-#: admin/AdminClass.php:451
+#: admin/AdminClass.php:547
 msgid "Close button border radius"
 msgstr "Zaobljenost gumba za zatvaranje"
 
-#: admin/AdminClass.php:452
+#: admin/AdminClass.php:548
 msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
 msgstr "Zaobljenost kutova gumba za zatvaranje u pikselima. Primjenjuje se na tekst i ikonu."
 
-#: admin/AdminClass.php:461
+#: admin/AdminClass.php:557
 msgid "Default: 5px."
 msgstr "Zadano: 5px."
 
-#: admin/AdminClass.php:1390
-#: admin/AdminClass.php:1588
-#: admin/AdminClass.php:1681
+#: admin/AdminClass.php:1557
+#: admin/AdminClass.php:1755
+#: admin/AdminClass.php:1848
 msgid "Border Type"
 msgstr "Vrsta obruba"
 
-#: admin/AdminClass.php:1398
-#: admin/AdminClass.php:1591
-#: admin/AdminClass.php:1684
+#: admin/AdminClass.php:1565
+#: admin/AdminClass.php:1758
+#: admin/AdminClass.php:1851
 msgid "None"
 msgstr "Bez"
 
-#: admin/AdminClass.php:1399
-#: admin/AdminClass.php:1592
-#: admin/AdminClass.php:1685
+#: admin/AdminClass.php:1566
+#: admin/AdminClass.php:1759
+#: admin/AdminClass.php:1852
 msgid "Solid"
 msgstr "Puni"
 
-#: admin/AdminClass.php:1400
-#: admin/AdminClass.php:1593
-#: admin/AdminClass.php:1686
+#: admin/AdminClass.php:1567
+#: admin/AdminClass.php:1760
+#: admin/AdminClass.php:1853
 msgid "Double"
 msgstr "Dvostruki"
 
-#: admin/AdminClass.php:1401
-#: admin/AdminClass.php:1594
-#: admin/AdminClass.php:1687
+#: admin/AdminClass.php:1568
+#: admin/AdminClass.php:1761
+#: admin/AdminClass.php:1854
 msgid "Dotted"
 msgstr "Točkasti"
 
-#: admin/AdminClass.php:1402
-#: admin/AdminClass.php:1595
-#: admin/AdminClass.php:1688
+#: admin/AdminClass.php:1569
+#: admin/AdminClass.php:1762
+#: admin/AdminClass.php:1855
 msgid "Dashed"
 msgstr "Isprekidani"
 
-#: admin/AdminClass.php:1403
-#: admin/AdminClass.php:1596
-#: admin/AdminClass.php:1689
+#: admin/AdminClass.php:1570
+#: admin/AdminClass.php:1763
+#: admin/AdminClass.php:1856
 msgid "Groove"
 msgstr "Utor"
 
-#: admin/AdminClass.php:1409
+#: admin/AdminClass.php:1576
 msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
 msgstr "Stil obruba oko skočnog prozora. Ostavite prazno za zadani obrub dodatka."
 
-#: admin/AdminClass.php:1416
-#: admin/AdminClass.php:1609
-#: admin/AdminClass.php:1702
+#: admin/AdminClass.php:1583
+#: admin/AdminClass.php:1776
+#: admin/AdminClass.php:1869
 msgid "Border Width"
 msgstr "Debljina obruba"
 
-#: admin/AdminClass.php:1429
-#: admin/AdminClass.php:1622
-#: admin/AdminClass.php:1715
+#: admin/AdminClass.php:1596
+#: admin/AdminClass.php:1789
+#: admin/AdminClass.php:1882
 msgid "Border Color"
 msgstr "Boja obruba"
 
-#: admin/AdminClass.php:1442
-#: admin/AdminClass.php:1635
-#: admin/AdminClass.php:1728
+#: admin/AdminClass.php:1609
+#: admin/AdminClass.php:1802
+#: admin/AdminClass.php:1895
 msgid "Border Radius"
 msgstr "Zaobljenost kutova"
 
-#: admin/AdminClass.php:1448
+#: admin/AdminClass.php:1615
 msgid "Corner rounding of the popup box itself."
 msgstr "Zaobljenost kutova samog skočnog prozora."
 
-#: admin/AdminClass.php:1461
+#: admin/AdminClass.php:1628
 msgid "Close button style"
 msgstr "Stil gumba za zatvaranje"
 
-#: admin/AdminClass.php:1469
+#: admin/AdminClass.php:1636
 msgid "Close button position"
 msgstr "Položaj gumba za zatvaranje"
 
-#: admin/AdminClass.php:900
-#: admin/AdminClass.php:908
-#: admin/AdminClass.php:1472
+#: admin/AdminClass.php:1056
+#: admin/AdminClass.php:1064
+#: admin/AdminClass.php:1639
 msgid "Right"
 msgstr "Desno"
 
-#: admin/AdminClass.php:899
-#: admin/AdminClass.php:907
-#: admin/AdminClass.php:1473
+#: admin/AdminClass.php:1055
+#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1640
 msgid "Left"
 msgstr "Lijevo"
 
-#: admin/AdminClass.php:1476
+#: admin/AdminClass.php:1643
 msgid "Which side of the popup the close button sits on. Default: right."
 msgstr "S koje strane skočnog prozora je gumb za zatvaranje. Zadano: desno."
 
-#: admin/AdminClass.php:1483
+#: admin/AdminClass.php:1650
 msgid "Vertical offset"
 msgstr "Okomiti razmak"
 
-#: admin/AdminClass.php:1500
+#: admin/AdminClass.php:1667
 msgid "Distance from the top edge. Default: 10px."
 msgstr "Udaljenost od gornjeg ruba. Zadano: 10px."
 
-#: admin/AdminClass.php:1507
+#: admin/AdminClass.php:1674
 msgid "Horizontal offset"
 msgstr "Vodoravni razmak"
 
-#: admin/AdminClass.php:1524
+#: admin/AdminClass.php:1691
 msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
 msgstr "Udaljenost od lijevog/desnog ruba (ovisno o odabranoj strani). Zadano: 10px."
 
-#: admin/AdminClass.php:1531
+#: admin/AdminClass.php:1698
 msgid "Font size"
 msgstr "Veličina fonta"
 
-#: admin/AdminClass.php:1548
+#: admin/AdminClass.php:1715
 msgid "Size of the close button text. Default: 13px."
 msgstr "Veličina teksta gumba za zatvaranje. Zadano: 13px."
 
-#: admin/AdminClass.php:1556
+#: admin/AdminClass.php:1723
 msgid "Normal"
 msgstr "Normalno"
 
-#: admin/AdminClass.php:1562
-#: admin/AdminClass.php:1655
+#: admin/AdminClass.php:1729
+#: admin/AdminClass.php:1822
 msgid "Text Color"
 msgstr "Boja teksta"
 
-#: admin/AdminClass.php:1568
+#: admin/AdminClass.php:1735
 msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
 msgstr "Primjenjuje se na natpis i na ikonu ako je u postavkama skočnog prozora odabrana „Ikona”. Zadano: crna."
 
-#: admin/AdminClass.php:1575
-#: admin/AdminClass.php:1668
+#: admin/AdminClass.php:1742
+#: admin/AdminClass.php:1835
 msgid "Background Color"
 msgstr "Boja pozadine"
 
-#: admin/AdminClass.php:1602
+#: admin/AdminClass.php:1769
 msgid "Default: none."
 msgstr "Zadano: bez."
 
-#: admin/AdminClass.php:1641
+#: admin/AdminClass.php:1808
 msgid "Default: 5px on every corner."
 msgstr "Zadano: 5px na svakom kutu."
 
-#: admin/AdminClass.php:1649
+#: admin/AdminClass.php:1816
 msgid "Hover"
 msgstr "Pri prelasku"
 
-#: admin/AdminClass.php:1661
+#: admin/AdminClass.php:1828
 msgid "Leave empty to keep the Normal-state color on hover."
 msgstr "Ostavite prazno za zadržavanje boje normalnog stanja pri prelasku."
 
-#: admin/AdminClass.php:1674
+#: admin/AdminClass.php:1841
 msgid "Leave empty to keep the Normal-state background on hover."
 msgstr "Ostavite prazno za zadržavanje pozadine normalnog stanja pri prelasku."
 
-#: admin/AdminClass.php:1695
+#: admin/AdminClass.php:1862
 msgid "Leave unset to keep the Normal-state border type on hover."
 msgstr "Ostavite prazno za zadržavanje vrste obruba normalnog stanja pri prelasku."
 
-#: admin/AdminClass.php:1734
+#: admin/AdminClass.php:1901
 msgid "Leave empty to keep the Normal-state radius on hover."
 msgstr "Ostavite prazno za zadržavanje zaobljenosti normalnog stanja pri prelasku."
 
-#: templates/default/view/popup.tpl.php:272
+#: templates/default/view/popup.tpl.php:276
 msgid "Close popup"
 msgstr "Zatvori skočni prozor"
 
-#: admin/AdminClass.php:247
-#: admin/AdminClass.php:1007
+#: admin/AdminClass.php:343
+#: admin/AdminClass.php:1174
 msgid "Show on"
 msgstr "Prikaži na"
 
-#: admin/AdminClass.php:248
-#: admin/AdminClass.php:1014
+#: admin/AdminClass.php:344
+#: admin/AdminClass.php:1181
 msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
 msgstr "„Samo gdje je postavljen” prikazuje skočni prozor samo tamo gdje ga postavite (shortcode ili widget). „Svaka stranica” ga automatski prikazuje na svim stranicama."
 
-#: admin/AdminClass.php:252
-#: admin/AdminClass.php:1010
+#: admin/AdminClass.php:348
+#: admin/AdminClass.php:1177
 msgid "Only where placed"
 msgstr "Samo gdje je postavljen"
 
-#: admin/AdminClass.php:253
-#: admin/AdminClass.php:1011
+#: admin/AdminClass.php:349
+#: admin/AdminClass.php:1178
 msgid "Every page"
 msgstr "Svaka stranica"
 
-#: admin/AdminClass.php:267
-#: admin/AdminClass.php:1157
+#: admin/AdminClass.php:363
+#: admin/AdminClass.php:1324
 msgid "Position mode"
 msgstr "Način pozicioniranja"
 
-#: admin/AdminClass.php:268
-#: admin/AdminClass.php:1164
+#: admin/AdminClass.php:364
+#: admin/AdminClass.php:1331
 msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
 msgstr "„Fiksno” drži skočni prozor na mjestu na zaslonu dok se stranica pomiče. „Apsolutno” ga otvara tamo gdje se posjetitelj trenutačno nalazi na stranici, a zatim se pomiče zajedno sa stranicom."
 
-#: admin/AdminClass.php:271
-#: admin/AdminClass.php:1160
+#: admin/AdminClass.php:367
+#: admin/AdminClass.php:1327
 msgid "Fixed (stays on screen)"
 msgstr "Fiksno (ostaje na zaslonu)"
 
-#: admin/AdminClass.php:272
-#: admin/AdminClass.php:1161
+#: admin/AdminClass.php:368
+#: admin/AdminClass.php:1328
 msgid "Absolute (scrolls with the page)"
 msgstr "Apsolutno (pomiče se sa stranicom)"
 
-#: admin/AdminClass.php:278
-#: admin/AdminClass.php:1171
+#: admin/AdminClass.php:374
+#: admin/AdminClass.php:1338
 msgid "Position on screen"
 msgstr "Položaj na zaslonu"
 
-#: admin/AdminClass.php:289
-#: admin/AdminClass.php:1182
+#: admin/AdminClass.php:385
+#: admin/AdminClass.php:1349
 msgid "Horizontal position"
 msgstr "Vodoravni položaj"
 
-#: admin/AdminClass.php:310
-#: admin/AdminClass.php:1262
+#: admin/AdminClass.php:406
+#: admin/AdminClass.php:1429
 msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
 msgstr "Udaljenost od ruba zaslona u pikselima (zadano: 20). Na mobitelima se veliki razmaci automatski smanjuju kako bi skočni prozor uvijek stao na zaslon."
 
-#: admin/AdminClass.php:315
-#: admin/AdminClass.php:1270
+#: admin/AdminClass.php:411
+#: admin/AdminClass.php:1437
 msgid "Overlay"
 msgstr "Prekrivanje"
 
-#: admin/AdminClass.php:316
-#: admin/AdminClass.php:1278
+#: admin/AdminClass.php:412
+#: admin/AdminClass.php:1445
 msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
 msgstr "„Sakrij” uklanja tamni sloj iza skočnog prozora, tako da posjetitelji mogu koristiti stranicu dok je otvoren."
 
-#: admin/AdminClass.php:319
-#: admin/AdminClass.php:1273
+#: admin/AdminClass.php:415
+#: admin/AdminClass.php:1440
 msgid "Show"
 msgstr "Prikaži"
 
-#: admin/AdminClass.php:320
-#: admin/AdminClass.php:1274
+#: admin/AdminClass.php:416
+#: admin/AdminClass.php:1441
 msgid "Hide"
 msgstr "Sakrij"
 
-#: admin/AdminClass.php:898
-#: admin/AdminClass.php:904
+#: admin/AdminClass.php:1054
+#: admin/AdminClass.php:1060
 msgid "Center"
 msgstr "Sredina"
 
-#: admin/AdminClass.php:905
+#: admin/AdminClass.php:1061
 msgid "Top"
 msgstr "Gore"
 
-#: admin/AdminClass.php:906
+#: admin/AdminClass.php:1062
 msgid "Bottom"
 msgstr "Dolje"
 
-#: admin/AdminClass.php:909
+#: admin/AdminClass.php:1065
 msgid "Top left"
 msgstr "Gore lijevo"
 
-#: admin/AdminClass.php:910
+#: admin/AdminClass.php:1066
 msgid "Top right"
 msgstr "Gore desno"
 
-#: admin/AdminClass.php:911
+#: admin/AdminClass.php:1067
 msgid "Bottom left"
 msgstr "Dolje lijevo"
 
-#: admin/AdminClass.php:912
+#: admin/AdminClass.php:1068
 msgid "Bottom right"
 msgstr "Dolje desno"
 
-#: admin/AdminClass.php:923
+#: admin/AdminClass.php:1079
 msgid "Offset from top"
 msgstr "Razmak odozgo"
 
-#: admin/AdminClass.php:924
+#: admin/AdminClass.php:1080
 msgid "Offset from bottom"
 msgstr "Razmak odozdo"
 
-#: admin/AdminClass.php:925
+#: admin/AdminClass.php:1081
 msgid "Offset from left"
 msgstr "Razmak slijeva"
 
-#: admin/AdminClass.php:926
+#: admin/AdminClass.php:1082
 msgid "Offset from right"
 msgstr "Razmak zdesna"
+
+#: admin/AdminClass.php:224
+#: admin/AdminClass.php:1155
+msgid "Want a head start? Ready-made popup templates are available in the Pro add-on."
+msgstr "Želite brzi početak? Gotovi predlošci skočnih prozora dostupni su u Pro dodatku."
+
+#: admin/AdminClass.php:225
+#: admin/AdminClass.php:1155
+msgid "Popup templates (Pro)"
+msgstr "Predlošci skočnih prozora (Pro)"
+
+#: admin/AdminClass.php:303
+msgid "Popup box"
+msgstr "Okvir skočnog prozora"
+
+#: admin/AdminClass.php:304
+msgid "Size and look of the popup box itself. Leave a field empty to keep the default (or the chosen style)."
+msgstr "Veličina i izgled samog okvira. Ostavite polje prazno za zadanu vrijednost (ili vrijednost odabranog stila)."
+
+#: admin/AdminClass.php:308
+msgid "Width"
+msgstr "Širina"
+
+#: admin/AdminClass.php:313
+msgid "Padding"
+msgstr "Unutarnji razmak"
+
+#: admin/AdminClass.php:318
+msgid "Corner radius"
+msgstr "Zaobljenost kutova"
+
+#: admin/AdminClass.php:329
+msgid "Background color"
+msgstr "Boja pozadine"
+
+#: admin/AdminClass.php:332
+msgid "Overlay color"
+msgstr "Boja prekrivanja"
+
+#: admin/AdminClass.php:335
+msgid "Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5)."
+msgstr "Bilo koja CSS boja; za prozirno prekrivanje koristite rgba(). Zadano: rgba(0, 0, 0, 0.5)."
+
+#: admin/AdminClass.php:323
+msgid "Border"
+msgstr "Obrub"
+
+#: admin/AdminClass.php:326
+msgid "Default (thin grey line, or the chosen style)"
+msgstr "Zadano (tanka siva linija ili odabrani stil)"
+
+#: admin/AdminClass.php:327
+msgid "No border"
+msgstr "Bez obruba"
+
+#: admin/AdminClass.php:254
+msgid "Preview popup"
+msgstr "Pregled skočnog prozora"
+
+#: admin/AdminClass.php:256
+msgid "Opens your site with this popup shown, including unsaved changes."
+msgstr "Otvara vašu web-stranicu s prikazanim skočnim prozorom, uključujući nespremljene promjene."
+
+#: classes/PublicClass.php:616
+msgid "Popup preview - only you can see this."
+msgstr "Pregled skočnog prozora – vidite ga samo vi."
+
+#: classes/PublicClass.php:617
+msgid "Show again"
+msgstr "Prikaži ponovno"
+
+#: admin/assets/js/editor-preview.js:352
+msgid "Show as popup"
+msgstr "Prikaži kao skočni prozor"
+
+#: admin/assets/js/editor-preview.js:358
+msgid "Preview popup on site"
+msgstr "Pregled skočnog prozora na web-stranici"
+
+#: admin/assets/js/editor-preview.js:309
+msgid "The preview could not be opened. Please try again."
+msgstr "Pregled se nije mogao otvoriti. Pokušajte ponovno."

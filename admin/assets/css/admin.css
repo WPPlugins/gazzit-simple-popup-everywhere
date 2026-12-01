@@ -134,3 +134,74 @@ div .w49p:nth-child(odd){
     font-family: Consolas, Monaco, monospace;
     font-size: 12px;
 }
+
+/* Popup box fields: three small number inputs on one row. */
+.gazzit-simplepopup-metabox .gazzit-simplepopup-inline-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-inline-fields label {
+    display: block;
+    font-weight: 400;
+    margin: 0;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-unit {
+    display: block;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-unit input {
+    width: 76px;
+    padding-right: 2px;
+}
+
+.gazzit-simplepopup-metabox label.gazzit-simplepopup-sublabel {
+    font-weight: 400;
+    margin: 10px 0 4px;
+}
+
+/* "Popup templates (Pro)" teaser. */
+.gazzit-simplepopup-metabox .gazzit-simplepopup-teaser {
+    margin: 0 0 14px;
+    padding: 8px 10px;
+    background: #f0f6fc;
+    border-left: 3px solid #2271b1;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gazzit-simplepopup-metabox .gazzit-simplepopup-teaser .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+    color: #2271b1;
+}
+
+/* "Preview popup" button at the top of the settings box. */
+.gazzit-simplepopup-preview-row {
+	margin: 0 0 14px;
+}
+
+.gazzit-simplepopup-preview-row .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+}
+
+.gazzit-simplepopup-preview-row .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.gazzit-simplepopup-preview-row .description {
+	display: block;
+	margin-top: 4px;
+}

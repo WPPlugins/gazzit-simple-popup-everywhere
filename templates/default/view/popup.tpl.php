@@ -101,15 +101,19 @@ if ( $gazzit_simplepopup_is_elementor ) {
 	$gazzit_simplepopup_border_color       = $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_color' );
 	$gazzit_simplepopup_border_radius_box  = gazzit_simplepopupDimensionsToCss( $gazzit_simplepopup_page_settings_model->get_settings( 'gazzit_simplepopup_border_radius' ) );
 } else {
-	$gazzit_simplepopup_background_curtain = '';
-	$gazzit_simplepopup_background         = '';
-	$gazzit_simplepopup_width              = '';
+	// Block Editor popups: the "Popup box" fields of the settings box.
+	$gazzit_simplepopup_box_width          = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_width', true );
+	$gazzit_simplepopup_box_padding        = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_padding', true );
+	$gazzit_simplepopup_box_radius         = get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_radius', true );
+	$gazzit_simplepopup_background_curtain = (string) get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_overlay_color', true );
+	$gazzit_simplepopup_background         = (string) get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_background', true );
+	$gazzit_simplepopup_width              = ( '' !== (string) $gazzit_simplepopup_box_width ) ? absint( $gazzit_simplepopup_box_width ) . 'px' : '';
 	$gazzit_simplepopup_margin             = '';
-	$gazzit_simplepopup_padding            = '';
-	$gazzit_simplepopup_border_type        = '';
+	$gazzit_simplepopup_padding            = ( '' !== (string) $gazzit_simplepopup_box_padding ) ? absint( $gazzit_simplepopup_box_padding ) . 'px' : '';
+	$gazzit_simplepopup_border_type        = ( 'none' === get_post_meta( $gazzit_simplepopup_id, 'settings_gazzit_simplepopup_box_border', true ) ) ? 'none' : '';
 	$gazzit_simplepopup_border_width       = '';
 	$gazzit_simplepopup_border_color       = '';
-	$gazzit_simplepopup_border_radius_box  = '';
+	$gazzit_simplepopup_border_radius_box  = ( '' !== (string) $gazzit_simplepopup_box_radius ) ? absint( $gazzit_simplepopup_box_radius ) . 'px' : '';
 }
 
 // Width/background/background_curtain/margin/padding here are always the

@@ -198,12 +198,63 @@ class AdminClass {
 		return '';
 	}
 
+	/**
+	 * Whether to show the "Popup templates (Pro)" teaser: only while the
+	 * Pro add-on is not active.
+	 *
+	 * @return bool
+	 */
+	public static function show_templates_teaser() {
+		/**
+		 * Filters whether the free plugin shows the "Popup templates (Pro)"
+		 * teaser in the popup settings.
+		 *
+		 * @param bool $show Default: true when the Pro add-on is not active.
+		 */
+		return (bool) apply_filters( 'gazzit_simplepopup_show_templates_teaser', ! defined( 'GAZZIT_POPUP_PRO_VERSION' ) );
+	}
+
+	/**
+	 * The teaser itself: one line and a link, no nagging.
+	 */
+	private function templates_teaser() {
+		?>
+		<p class="gazzit-simplepopup-teaser">
+			<span class="dashicons dashicons-layout" aria-hidden="true"></span>
+			<?php esc_html_e( 'Want a head start? Ready-made popup templates are available in the Pro add-on.', 'gazzit-simple-popup-everywhere' ); ?>
+			<a href="<?php echo esc_url( 'https://spe.gazzit.nl/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Popup templates (Pro)', 'gazzit-simple-popup-everywhere' ); ?></a>
+		</p>
+		<?php
+	}
+
 	public function settings_post_class_meta_box( $post ) {
 		?>
 
 		<?php wp_nonce_field( basename( __FILE__ ), 'settings_gazzit_simplepopup_class_nonce' ); ?>
 
 		<div class="gazzit-simplepopup-metabox">
+
+			<?php
+			if ( has_action( 'gazzit_simplepopup_metabox_templates' ) ) {
+				/**
+				 * Fires at the top of the "Simple popup settings" box, e.g. to
+				 * print a "Popup templates" button (used by the Pro add-on).
+				 *
+				 * @param WP_Post $post Popup being edited.
+				 */
+				do_action( 'gazzit_simplepopup_metabox_templates', $post );
+			} elseif ( self::show_templates_teaser() ) {
+				$this->templates_teaser();
+			}
+			?>
+
+			<p class="gazzit-simplepopup-preview-row">
+				<button type="button" class="button gazzit-simplepopup-preview-button">
+					<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+					<?php esc_html_e( 'Preview popup', 'gazzit-simple-popup-everywhere' ); ?>
+				</button>
+				<span class="description"><?php esc_html_e( 'Opens your site with this popup shown, including unsaved changes.', 'gazzit-simple-popup-everywhere' ); ?></span>
+			</p>
 
 			<div class="gazzit-simplepopup-field">
 				<label for="settings-gazzit-simplepopup-style">
@@ -244,6 +295,44 @@ class AdminClass {
 				<input class="widefat" type="text" name="settings-gazzit-simplepopup-class" id="settings-gazzit-simplepopup-class"
 						value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_class', true ) ); ?>"/>
 				<p class="description"><?php esc_html_e( 'Optional extra CSS class for custom styling.', 'gazzit-simple-popup-everywhere' ); ?></p>
+			</div>
+
+			<div class="gazzit-simplepopup-field gazzit-simplepopup-box-fields">
+				<label>
+					<span class="dashicons dashicons-editor-expand" aria-hidden="true"></span>
+					<?php esc_html_e( 'Popup box', 'gazzit-simple-popup-everywhere' ); ?>
+					<?php $this->tooltip( __( 'Size and look of the popup box itself. Leave a field empty to keep the default (or the chosen style).', 'gazzit-simple-popup-everywhere' ) ); ?>
+				</label>
+				<div class="gazzit-simplepopup-inline-fields">
+					<label for="settings-gazzit-simplepopup-box-width">
+						<?php esc_html_e( 'Width', 'gazzit-simple-popup-everywhere' ); ?>
+						<span class="gazzit-simplepopup-unit"><input type="number" min="200" max="2000" step="1" name="settings-gazzit-simplepopup-box-width" id="settings-gazzit-simplepopup-box-width"
+								value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_width', true ) ); ?>" placeholder="600"/> px</span>
+					</label>
+					<label for="settings-gazzit-simplepopup-box-padding">
+						<?php esc_html_e( 'Padding', 'gazzit-simple-popup-everywhere' ); ?>
+						<span class="gazzit-simplepopup-unit"><input type="number" min="0" max="200" step="1" name="settings-gazzit-simplepopup-box-padding" id="settings-gazzit-simplepopup-box-padding"
+								value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_padding', true ) ); ?>" placeholder="24"/> px</span>
+					</label>
+					<label for="settings-gazzit-simplepopup-box-radius">
+						<?php esc_html_e( 'Corner radius', 'gazzit-simple-popup-everywhere' ); ?>
+						<span class="gazzit-simplepopup-unit"><input type="number" min="0" max="100" step="1" name="settings-gazzit-simplepopup-box-radius" id="settings-gazzit-simplepopup-box-radius"
+								value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_radius', true ) ); ?>" placeholder="5"/> px</span>
+					</label>
+				</div>
+				<label for="settings-gazzit-simplepopup-box-border" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Border', 'gazzit-simple-popup-everywhere' ); ?></label>
+				<?php $gazzit_simplepopup_box_border = get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_border', true ); ?>
+				<select class="widefat" name="settings-gazzit-simplepopup-box-border" id="settings-gazzit-simplepopup-box-border">
+					<option value="" <?php selected( $gazzit_simplepopup_box_border, '' ); ?>><?php esc_html_e( 'Default (thin grey line, or the chosen style)', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="none" <?php selected( $gazzit_simplepopup_box_border, 'none' ); ?>><?php esc_html_e( 'No border', 'gazzit-simple-popup-everywhere' ); ?></option>
+				</select>
+				<label for="settings-gazzit-simplepopup-box-background" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Background color', 'gazzit-simple-popup-everywhere' ); ?></label>
+				<input type="text" class="gazzit-simplepopup-color-field" name="settings-gazzit-simplepopup-box-background" id="settings-gazzit-simplepopup-box-background"
+						value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_background', true ) ); ?>" data-default-color=""/>
+				<label for="settings-gazzit-simplepopup-box-overlay-color" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Overlay color', 'gazzit-simple-popup-everywhere' ); ?></label>
+				<input type="text" class="widefat" name="settings-gazzit-simplepopup-box-overlay-color" id="settings-gazzit-simplepopup-box-overlay-color"
+						value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_overlay_color', true ) ); ?>" placeholder="rgba(0, 0, 0, 0.5)"/>
+				<p class="description"><?php esc_html_e( 'Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5).', 'gazzit-simple-popup-everywhere' ); ?></p>
 			</div>
 
 			<hr class="gazzit-simplepopup-divider"/>
@@ -691,84 +780,37 @@ class AdminClass {
 			$this->saveMetaDB( $post_id, '_wp_page_template', 'elementor_canvas' );
 		}
 
-		$style = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-style'] ) ? $_POST['settings-gazzit-simplepopup-style'] : '' ) );
-		if ( '' !== $style && ! array_key_exists( $style, gazzit_simplepopupGetStylePresets() ) ) {
-			// Not a known preset (bundled or theme-provided) - fall back to "none" rather than saving an invalid slug.
-			$style = '';
-		}
-		$position = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-position'] ) ? $_POST['settings-gazzit-simplepopup-position'] : 'default' ) );
-		if ( ! in_array( $position, array( 'default', 'website' ), true ) ) {
-			$position = 'default';
-		}
-		$delay        = isset( $_POST['settings-gazzit-simplepopup-delay'] ) ? sanitize_text_field( wp_unslash( $_POST['settings-gazzit-simplepopup-delay'] ) ) : '';
-		$delay        = '' !== $delay ? absint( $delay ) : '';
-		$class        = sanitize_html_class( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-class'] ) ? $_POST['settings-gazzit-simplepopup-class'] : '' ) );
-		$splash_close = absint( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-splash-close'] ) ? $_POST['settings-gazzit-simplepopup-splash-close'] : 0 ) ) ? 1 : 0;
-
-		$show_frequency = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-show-frequency'] ) ? $_POST['settings-gazzit-simplepopup-show-frequency'] : 'always' ) );
-		if ( ! in_array( $show_frequency, array( 'always', 'once' ), true ) ) {
-			$show_frequency = 'always';
-		}
-		$show_once_duration = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-show-once-duration'] ) ? $_POST['settings-gazzit-simplepopup-show-once-duration'] : 'month' ) );
-		if ( ! in_array( $show_once_duration, array( 'day', 'week', 'month', 'year', 'forever' ), true ) ) {
-			$show_once_duration = 'month';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified above; every field is sanitized in settings_from_request().
+		$values = $this->settings_from_request( wp_unslash( $_POST ) );
+		foreach ( $values as $meta_key => $meta_value ) {
+			$this->saveMetaFromPost( $post_id, $meta_key, $meta_value );
 		}
 
-		$close_type = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-close-type'] ) ? $_POST['settings-gazzit-simplepopup-close-type'] : 'text' ) );
-		if ( ! in_array( $close_type, array( 'text', 'icon' ), true ) ) {
-			$close_type = 'text';
-		}
-		$close_text = sanitize_text_field( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-close-text'] ) ? $_POST['settings-gazzit-simplepopup-close-text'] : '' ) );
-		$close_icon = sanitize_key( wp_unslash( isset( $_POST['settings-gazzit-simplepopup-close-icon'] ) ? $_POST['settings-gazzit-simplepopup-close-icon'] : '' ) );
-		if ( '' !== $close_icon && ! array_key_exists( $close_icon, gazzit_simplepopupGetCloseIcons() ) ) {
-			$close_icon = '';
-		}
-		$close_text_color           = $this->sanitize_css_color( isset( $_POST['settings-gazzit-simplepopup-close-text-color'] ) ? sanitize_text_field( wp_unslash( $_POST['settings-gazzit-simplepopup-close-text-color'] ) ) : '' );
-		$close_text_color           = $close_text_color ? $close_text_color : '';
-		$close_bg_color             = $this->sanitize_css_color( isset( $_POST['settings-gazzit-simplepopup-close-bg-color'] ) ? sanitize_text_field( wp_unslash( $_POST['settings-gazzit-simplepopup-close-bg-color'] ) ) : '' );
-		$close_bg_color             = $close_bg_color ? $close_bg_color : '';
-		$close_border_radius_number = isset( $_POST['settings-gazzit-simplepopup-close-border-radius'] ) ? sanitize_text_field( wp_unslash( $_POST['settings-gazzit-simplepopup-close-border-radius'] ) ) : '';
-		$close_border_radius_number = ( '' !== $close_border_radius_number && is_numeric( $close_border_radius_number ) ) ? min( 50, max( 0, absint( $close_border_radius_number ) ) ) : '';
-		// Stored as a CSS shorthand string (e.g. "5px 5px 5px 5px"), same
-		// format Elementor's own 4-corner DIMENSIONS control produces, so
-		// popup_tpl.php only ever has one shape to deal with regardless of
-		// which editor last saved it.
-		$close_border_radius = ( '' !== $close_border_radius_number )
-				? "{$close_border_radius_number}px {$close_border_radius_number}px {$close_border_radius_number}px {$close_border_radius_number}px"
-				: '';
-
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_style', $style );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position', $position );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_delay', $delay );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_class', $class );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_splash_close', $splash_close );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_show_frequency', $show_frequency );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_show_once_duration', $show_once_duration );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_type', $close_type );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_text', $close_text );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_icon', $close_icon );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_text_color', $close_text_color );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_bg_color', $close_bg_color );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_close_border_radius', $close_border_radius );
-
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified at the top of this method.
-		$position_mode     = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-mode'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-mode'] ) : '', 'position_mode', 'fixed' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
-		$position_fixed    = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-fixed'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-fixed'] ) : '', 'position_fixed', 'center' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
-		$position_absolute = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-position-absolute'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-position-absolute'] ) : '', 'position_absolute', 'center' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
-		$overlay           = $this->sanitize_layout_value( isset( $_POST['settings-gazzit-simplepopup-overlay'] ) ? wp_unslash( $_POST['settings-gazzit-simplepopup-overlay'] ) : '', 'overlay', 'show' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized in sanitize_layout_value().
-		$offsets           = array();
+		$position                   = $values['settings_gazzit_simplepopup_position'];
+		$delay                      = $values['settings_gazzit_simplepopup_delay'];
+		$class                      = $values['settings_gazzit_simplepopup_class'];
+		$splash_close               = $values['settings_gazzit_simplepopup_splash_close'];
+		$show_frequency             = $values['settings_gazzit_simplepopup_show_frequency'];
+		$show_once_duration         = $values['settings_gazzit_simplepopup_show_once_duration'];
+		$close_type                 = $values['settings_gazzit_simplepopup_close_type'];
+		$close_text                 = $values['settings_gazzit_simplepopup_close_text'];
+		$close_icon                 = $values['settings_gazzit_simplepopup_close_icon'];
+		$close_text_color           = $values['settings_gazzit_simplepopup_close_text_color'];
+		$close_bg_color             = $values['settings_gazzit_simplepopup_close_bg_color'];
+		$close_border_radius_number = ( '' !== $values['settings_gazzit_simplepopup_close_border_radius'] ) ? absint( $values['settings_gazzit_simplepopup_close_border_radius'] ) : '';
+		$box_width                  = $values['settings_gazzit_simplepopup_box_width'];
+		$box_padding                = $values['settings_gazzit_simplepopup_box_padding'];
+		$box_radius                 = $values['settings_gazzit_simplepopup_box_radius'];
+		$box_background             = $values['settings_gazzit_simplepopup_box_background'];
+		$box_overlay_color          = $values['settings_gazzit_simplepopup_box_overlay_color'];
+		$box_border                 = $values['settings_gazzit_simplepopup_box_border'];
+		$position_mode              = $values['settings_gazzit_simplepopup_position_mode'];
+		$position_fixed             = $values['settings_gazzit_simplepopup_position_fixed'];
+		$position_absolute          = $values['settings_gazzit_simplepopup_position_absolute'];
+		$overlay                    = $values['settings_gazzit_simplepopup_overlay'];
+		$offsets                    = array();
 		foreach ( array( 'top', 'bottom', 'left', 'right' ) as $side ) {
-			$raw              = isset( $_POST[ 'settings-gazzit-simplepopup-offset-' . $side ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'settings-gazzit-simplepopup-offset-' . $side ] ) ) : '';
-			$offsets[ $side ] = ( '' !== $raw && is_numeric( $raw ) ) ? min( 1000, absint( $raw ) ) : '';
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_mode', $position_mode );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_fixed', $position_fixed );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_position_absolute', $position_absolute );
-		$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_overlay', $overlay );
-		foreach ( $offsets as $side => $offset ) {
-			$this->saveMetaFromPost( $post_id, 'settings_gazzit_simplepopup_offset_' . $side, $offset );
+			$offsets[ $side ] = $values[ 'settings_gazzit_simplepopup_offset_' . $side ];
 		}
 
 		// Also mirror these values directly into Elementor's OWN settings
@@ -811,6 +853,30 @@ class AdminClass {
 				'isLinked' => true,
 			) : '';
 
+			// Popup box: same values in Elementor's own control shapes.
+			$elementor_page_settings['gazzit_simplepopup_width']             = ( '' !== $box_width ) ? array(
+				'unit' => 'px',
+				'size' => $box_width,
+			) : '';
+			$elementor_page_settings['gazzit_simplepopup_background']         = $box_background;
+			$elementor_page_settings['gazzit_simplepopup_background_curtain'] = $box_overlay_color;
+			if ( 'none' === $box_border ) {
+				$elementor_page_settings['gazzit_simplepopup_border_type'] = 'none';
+			}
+			foreach ( array(
+				'gazzit_simplepopup_padding'       => $box_padding,
+				'gazzit_simplepopup_border_radius' => $box_radius,
+			) as $gazzit_simplepopup_key => $gazzit_simplepopup_px ) {
+				$elementor_page_settings[ $gazzit_simplepopup_key ] = ( '' !== $gazzit_simplepopup_px ) ? array(
+					'unit'     => 'px',
+					'top'      => $gazzit_simplepopup_px,
+					'right'    => $gazzit_simplepopup_px,
+					'bottom'   => $gazzit_simplepopup_px,
+					'left'     => $gazzit_simplepopup_px,
+					'isLinked' => true,
+				) : '';
+			}
+
 			$elementor_page_settings['gazzit_simplepopup_position_mode']     = $position_mode;
 			$elementor_page_settings['gazzit_simplepopup_position_fixed']    = $position_fixed;
 			$elementor_page_settings['gazzit_simplepopup_position_absolute'] = $position_absolute;
@@ -824,6 +890,89 @@ class AdminClass {
 
 			update_post_meta( $post_id, '_elementor_page_settings', $elementor_page_settings );
 		}
+	}
+
+	/**
+	 * Sanitize the "Simple popup settings" fields into post meta values.
+	 * Used when the popup is saved and for the front-end preview of unsaved
+	 * settings. An empty string means "not set" (the meta key is deleted).
+	 *
+	 * @param array $input Unslashed request data (field name => value).
+	 * @return array Meta key => sanitized value.
+	 */
+	public function settings_from_request( $input ) {
+		$input = is_array( $input ) ? $input : array();
+		$text  = function ( $field, $fallback = '' ) use ( $input ) {
+			return isset( $input[ $field ] ) && is_scalar( $input[ $field ] ) ? sanitize_text_field( (string) $input[ $field ] ) : $fallback;
+		};
+		$number = function ( $field, $min, $max ) use ( $text ) {
+			$raw = $text( $field );
+			return ( '' !== $raw && is_numeric( $raw ) ) ? min( $max, max( $min, absint( $raw ) ) ) : '';
+		};
+
+		$style = sanitize_key( $text( 'settings-gazzit-simplepopup-style' ) );
+		if ( '' !== $style && ! array_key_exists( $style, gazzit_simplepopupGetStylePresets() ) ) {
+			// Not a known preset (bundled or theme-provided) - fall back to "none".
+			$style = '';
+		}
+		$position = sanitize_key( $text( 'settings-gazzit-simplepopup-position', 'default' ) );
+		if ( ! in_array( $position, array( 'default', 'website' ), true ) ) {
+			$position = 'default';
+		}
+		$delay = $text( 'settings-gazzit-simplepopup-delay' );
+		$delay = '' !== $delay ? absint( $delay ) : '';
+
+		$show_frequency = sanitize_key( $text( 'settings-gazzit-simplepopup-show-frequency', 'always' ) );
+		if ( ! in_array( $show_frequency, array( 'always', 'once' ), true ) ) {
+			$show_frequency = 'always';
+		}
+		$show_once_duration = sanitize_key( $text( 'settings-gazzit-simplepopup-show-once-duration', 'month' ) );
+		if ( ! in_array( $show_once_duration, array( 'day', 'week', 'month', 'year', 'forever' ), true ) ) {
+			$show_once_duration = 'month';
+		}
+
+		$close_type = sanitize_key( $text( 'settings-gazzit-simplepopup-close-type', 'text' ) );
+		if ( ! in_array( $close_type, array( 'text', 'icon' ), true ) ) {
+			$close_type = 'text';
+		}
+		$close_icon = sanitize_key( $text( 'settings-gazzit-simplepopup-close-icon' ) );
+		if ( '' !== $close_icon && ! array_key_exists( $close_icon, gazzit_simplepopupGetCloseIcons() ) ) {
+			$close_icon = '';
+		}
+		$close_radius = $number( 'settings-gazzit-simplepopup-close-border-radius', 0, 50 );
+
+		$values = array(
+			'settings_gazzit_simplepopup_style'              => $style,
+			'settings_gazzit_simplepopup_position'           => $position,
+			'settings_gazzit_simplepopup_delay'              => $delay,
+			'settings_gazzit_simplepopup_class'              => sanitize_html_class( $text( 'settings-gazzit-simplepopup-class' ) ),
+			'settings_gazzit_simplepopup_splash_close'       => absint( $text( 'settings-gazzit-simplepopup-splash-close', '0' ) ) ? 1 : 0,
+			'settings_gazzit_simplepopup_show_frequency'     => $show_frequency,
+			'settings_gazzit_simplepopup_show_once_duration' => $show_once_duration,
+			'settings_gazzit_simplepopup_close_type'         => $close_type,
+			'settings_gazzit_simplepopup_close_text'         => $text( 'settings-gazzit-simplepopup-close-text' ),
+			'settings_gazzit_simplepopup_close_icon'         => $close_icon,
+			'settings_gazzit_simplepopup_close_text_color'   => $this->sanitize_css_color( $text( 'settings-gazzit-simplepopup-close-text-color' ) ),
+			'settings_gazzit_simplepopup_close_bg_color'     => $this->sanitize_css_color( $text( 'settings-gazzit-simplepopup-close-bg-color' ) ),
+			// Stored as a CSS shorthand string (e.g. "5px 5px 5px 5px"), the
+			// same format Elementor's 4-corner DIMENSIONS control produces.
+			'settings_gazzit_simplepopup_close_border_radius' => ( '' !== $close_radius ) ? "{$close_radius}px {$close_radius}px {$close_radius}px {$close_radius}px" : '',
+			// Popup box (Block Editor popups; Elementor popups use their own panel).
+			'settings_gazzit_simplepopup_box_width'          => $number( 'settings-gazzit-simplepopup-box-width', 200, 2000 ),
+			'settings_gazzit_simplepopup_box_padding'        => $number( 'settings-gazzit-simplepopup-box-padding', 0, 200 ),
+			'settings_gazzit_simplepopup_box_radius'         => $number( 'settings-gazzit-simplepopup-box-radius', 0, 100 ),
+			'settings_gazzit_simplepopup_box_background'     => $this->sanitize_css_color( $text( 'settings-gazzit-simplepopup-box-background' ) ),
+			'settings_gazzit_simplepopup_box_overlay_color'  => $this->sanitize_css_color( $text( 'settings-gazzit-simplepopup-box-overlay-color' ) ),
+			'settings_gazzit_simplepopup_box_border'         => ( 'none' === sanitize_key( $text( 'settings-gazzit-simplepopup-box-border' ) ) ) ? 'none' : '',
+			'settings_gazzit_simplepopup_position_mode'      => $this->sanitize_layout_value( $text( 'settings-gazzit-simplepopup-position-mode' ), 'position_mode', 'fixed' ),
+			'settings_gazzit_simplepopup_position_fixed'     => $this->sanitize_layout_value( $text( 'settings-gazzit-simplepopup-position-fixed' ), 'position_fixed', 'center' ),
+			'settings_gazzit_simplepopup_position_absolute'  => $this->sanitize_layout_value( $text( 'settings-gazzit-simplepopup-position-absolute' ), 'position_absolute', 'center' ),
+			'settings_gazzit_simplepopup_overlay'            => $this->sanitize_layout_value( $text( 'settings-gazzit-simplepopup-overlay' ), 'overlay', 'show' ),
+		);
+		foreach ( array( 'top', 'bottom', 'left', 'right' ) as $side ) {
+			$values[ 'settings_gazzit_simplepopup_offset_' . $side ] = $number( 'settings-gazzit-simplepopup-offset-' . $side, 0, 1000 );
+		}
+		return $values;
 	}
 
 	public function saveMetaFromPost( $post_id, $meta_key, $post_value ) {
@@ -998,6 +1147,17 @@ class AdminClass {
 		// so a popup configured there shows correctly here too, on first
 		// open - without needing to lean on the control's own 'default' for
 		// that, which is what caused the original bug.
+		if ( self::show_templates_teaser() ) {
+			$document->add_control(
+				'gazzit_simplepopup_templates_teaser',
+				array(
+					'type'            => \Elementor\Controls_Manager::RAW_HTML,
+					'raw'             => esc_html__( 'Want a head start? Ready-made popup templates are available in the Pro add-on.', 'gazzit-simple-popup-everywhere' ) . ' <a href="' . esc_url( 'https://spe.gazzit.nl/' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Popup templates (Pro)', 'gazzit-simple-popup-everywhere' ) . '</a>',
+					'content_classes' => 'elementor-descriptor',
+				)
+			);
+		}
+
 		$document->add_control(
 			'gazzit_simplepopup_class',
 			array(

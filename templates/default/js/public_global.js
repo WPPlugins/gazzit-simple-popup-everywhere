@@ -170,7 +170,9 @@
 		var settings = readSettings( $popup );
 		instances[ id ] = { el: $popup, settings: settings };
 
-		$popup.find( '.close' ).on( 'click', function ( event ) {
+		// The close button, plus anything inside the popup with the class
+		// "gsp-close" (e.g. a "Got it" or "No thanks" button in the content).
+		$popup.find( '.close, .gsp-close' ).on( 'click', function ( event ) {
 			event.preventDefault();
 			event.stopPropagation();
 			close( $popup );

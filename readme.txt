@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,8 +22,10 @@ No heavy scripts on every page: the popup's small stylesheet and script load onl
 
 * **Two editors:** create popups with the WordPress Block Editor or with Elementor - no Elementor Pro needed.
 * **Any content:** blocks, shortcodes and embeds (contact forms, newsletter signups, videos) in Block Editor popups; any Elementor widget in Elementor popups.
+* **Live popup view in the Block Editor:** the editing area looks like the popup itself - overlay, box size and colors, close button, position and style - and follows the settings as you change them, like in Elementor. Switch it off under ⋮ -> "Show as popup" if you prefer the plain editor.
+* **Preview on your site:** the "Preview popup" button opens your site with the popup shown, including unsaved changes. Only you see it.
 * **5 ready-made styles** (Minimal, Rounded Card, Bold Border, Dark Mode, Gradient Accent), or add your own CSS style from your theme.
-* **Box styling (Elementor):** width, background, overlay color, margin, padding, border and corner radius.
+* **Box styling:** width, background, overlay color, padding and corner radius in both editors; margin and border in Elementor.
 * **Custom close button:** text or one of the built-in icons, left or right side, offsets, font size, and text, background and border styles for Normal and Hover states.
 * **Custom CSS class** per popup.
 
@@ -56,6 +58,8 @@ The optional [Pro add-on](https://spe.gazzit.nl) adds these features on top of t
 
 * **Schedule (Pro):** show a popup only between a start and an end date/time, in your site's timezone. Either side can be left open.
 * **Click triggers (Pro):** open a popup when a visitor clicks any element matching a CSS selector, e.g. a button with `#newsletter-button` or links with `.open-offer`.
+* **Open popup on click (Pro):** pick any block in the Block Editor or any Elementor element - a button, image or container - and choose in its settings which popup it opens when clicked. No CSS selectors needed; a "Close the popup" option turns a button inside a popup into a close button.
+* **Popup templates (Pro):** a library of ready-made, designed popups (newsletter, coupon, announcement, event, video, age check and more) for both the Block Editor and Elementor. Insert one with a click - content and design are filled in for you.
 
 Pro settings appear in the same places as the free settings: the popup's settings box in the Block Editor, or the Settings tab in Elementor.
 
@@ -65,7 +69,7 @@ Pro settings appear in the same places as the free settings: the popup's setting
 Go to **Simple Popup -> Add Simple Popup**.
 
 **2. Design it**
-Build the content with the **Block Editor** or click **Edit with Elementor**.
+Build the content with the **Block Editor** or click **Edit with Elementor**. Both show the popup as it will look while you edit; in the Block Editor, "Preview popup" shows it on your site.
 
 **3. Configure it**
 Block Editor: use the "Simple popup settings" box in the sidebar. Elementor: open the page settings (gear icon) - behavior and position are on the **Settings** tab, box and close button styling on the **Style** tab. You can set:
@@ -74,6 +78,7 @@ Block Editor: use the "Simple popup settings" box in the sidebar. Elementor: ope
 * **Position** - fixed (9 positions) or absolute (center, left or right), with offsets
 * **Overlay** - show or hide, and whether clicking it closes the popup
 * **Show popup** - every page load, or once per visitor for a chosen period
+* **Popup box** - width, background, overlay color, padding and corner radius
 * **Show delay**, **close button** and **popup style**
 
 **4. Display it**
@@ -119,7 +124,10 @@ Yes. Shortcodes and blocks from form plugins work inside Block Editor popups, an
 No. Popups are excluded from search, archives and the XML sitemap, marked "noindex", and visitors who open a popup's own URL directly are redirected to the home page. Only people who can edit the popup can open that URL.
 
 = What is the difference between Free and Pro? =
-The free plugin has everything you need to build, style, position and show popups (see "Free features"). The optional Pro add-on adds scheduling and click triggers.
+The free plugin has everything you need to build, style, position and show popups (see "Free features"). The optional Pro add-on adds scheduling, click triggers (also set right on any Elementor element) and ready-made popup templates.
+
+= How do I add a "No thanks" or "Got it" button that closes the popup? =
+Give the button (or any element inside the popup) the CSS class `gsp-close`. In the Block Editor that is Advanced → Additional CSS class(es); in Elementor, Advanced → CSS Classes.
 
 = How do I add my own popup style? =
 Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The file name becomes the style's slug, so `my-style.css` must use `.gazzit_simplepopup.popup-style-my-style` as its selector prefix. An optional `/* Style Name: My Style */` header sets the label shown in the dropdown.
@@ -129,14 +137,27 @@ Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The
 2. Bottom right position with the overlay hidden - visitors can keep using the page while the popup is open.
 3. On phones popups adapt to the screen: centered, or stretched to the full width for side and corner positions.
 4. Five ready-made style presets: Rounded Card, Dark Mode, Minimal, Bold Border and Gradient Accent. Long content scrolls inside the popup with a thin scrollbar.
-5. Block Editor: the "Simple popup settings" box - Show on, position mode, position on screen and offsets.
-6. Elementor: the "Popup position" section on the Settings tab - position mode, position, offsets and overlay.
-7. Elementor: popup box and close button styling on the Style tab, and the result.
-8. The "Simple Popup" Elementor widget places a popup on any Elementor page and can override its delay, overlay click and CSS class for that placement.
-9. All popups in one list, with a ready-to-copy shortcode for each.
-10. Pro add-on (Pro): show a popup only between two dates, and open it when a visitor clicks any element matching a CSS selector.
+5. Block Editor: the editing area shows the popup as it will look - overlay, box, close button and position - and follows the "Simple popup settings" live (here padding, corner radius and border).
+6. "Preview popup" opens your site with the popup shown right away, including unsaved changes. Only you see it.
+7. Elementor: the "Popup position" section on the Settings tab - position mode, position, offsets and overlay.
+8. Elementor: popup box and close button styling on the Style tab, and the result.
+9. The "Simple Popup" Elementor widget places a popup on any Elementor page and can override its delay, overlay click and CSS class for that placement.
+10. All popups in one list, with a ready-to-copy shortcode for each.
+11. Pro add-on (Pro): ready-made popup templates in Elementor, including form templates for Elementor Pro.
+12. Pro add-on (Pro): the same templates in the Block Editor - the picker opens on its own for a new popup.
+13. Pro add-on (Pro): show a popup only between two dates, and open it when a visitor clicks any element matching a CSS selector.
 
 == Changelog ==
+
+= 1.8.0 =
+* Block Editor: the editing area now shows the popup as it will look - overlay, box width, padding, corners, background, border, close button, position on screen and the chosen style - and updates live while you change the settings. It can be switched off under ⋮ -> "Show as popup".
+* New "Preview popup" button (settings box and the editor's Preview menu): opens your site with the popup shown right away, using the current, unsaved settings and content. Only people who can edit the popup see it.
+* Block Editor popups now load the styles of the blocks they use (columns, buttons, ...) themselves, so they look right also on pages that don't load block styles, such as some Elementor pages.
+
+= 1.7.0 =
+* Block Editor popups get a "Popup box" section in the settings box: width, padding, corner radius, border on/off, background color and overlay color (Elementor popups already had these in the Style tab).
+* A short note links to the Pro add-on's ready-made popup templates (shown only while Pro is not active).
+* Any element inside a popup with the CSS class `gsp-close` (for example a "No thanks" button) now closes the popup.
 
 = 1.6.1 =
 * Fixed "Use the popup's own setting" showing as "Use the popup&#039;s own setting" in the "Simple Popup" Elementor widget fields.
@@ -280,6 +301,12 @@ Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The
 * Initial release of the GazzIT Simple Popup Everywhere plugin.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+See your popup as it will look while you edit it in the Block Editor, and preview it on your site before saving.
+
+= 1.7.0 =
+Block Editor popups can now set their own width, padding, corner radius, background and overlay color.
 
 = 1.6.1 =
 Removes the unused popup Categories and fixes a few small admin display issues.

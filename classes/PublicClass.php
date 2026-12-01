@@ -33,6 +33,14 @@ class PublicClass extends abstractPublic {
 	protected $website_popups = null;
 
 	/**
+	 * Front-end preview of one popup with its unsaved settings (opened from
+	 * the editor's "Preview popup" button), or null.
+	 *
+	 * @var array|null { id: int, post: \WP_Post, meta: array }
+	 */
+	protected $preview = null;
+
+	/**
 	 * The single instance created during plugin bootstrap. Exposed so other
 	 * code (PopupWidget, the Pro add-on) can call show_popup() directly.
 	 *
@@ -73,11 +81,13 @@ class PublicClass extends abstractPublic {
 		add_filter( 'wp_robots', array( $this, 'noindex_single_popup' ) );
 		add_filter( 'wp_sitemaps_post_types', array( $this, 'remove_from_sitemaps' ) );
 		add_action( 'template_redirect', array( $this, 'redirect_single_popup' ) );
+		add_action( 'template_redirect', array( $this, 'maybe_start_preview' ), 0 );
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ), 5 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'elementor_preview_styles' ), 99 );
 		add_action( 'wp_footer', array( $this, 'render_close_button_preview' ) );
 		add_action( 'wp_footer', array( $this, 'footer_popup' ) );
+		add_action( 'wp_footer', array( $this, 'render_preview_bar' ), 100 );
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_popup_links' ), 100 );
 
 		add_shortcode( GAZZIT_POPUP_SHORTCODE, array( $this, 'show_popup_shortcode' ) );
@@ -405,6 +415,10 @@ class PublicClass extends abstractPublic {
 		if ( ! $post_id || isset( $this->displayed_popup_ids[ $post_id ] ) ) {
 			return '';
 		}
+		// While previewing one popup, only that popup is shown (in the footer).
+		if ( $this->preview ) {
+			return '';
+		}
 
 		$post = get_post( $post_id );
 		if ( ! $post || GAZZIT_POPUP_POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
@@ -489,6 +503,12 @@ class PublicClass extends abstractPublic {
 			return;
 		}
 
+		if ( $this->preview ) {
+			// Shown right away, every time, whatever its display settings.
+			echo $this->render_popup( $this->preview['post'], array( 'delay' => '0' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped inside popup.tpl.php.
+			return;
+		}
+
 		foreach ( $this->get_website_popups() as $post ) {
 			if ( isset( $this->displayed_popup_ids[ $post->ID ] ) || ! gazzit_simplepopupShouldDisplay( $post->ID ) ) {
 				continue;
@@ -496,6 +516,107 @@ class PublicClass extends abstractPublic {
 			// Site-wide popups always use their own saved settings.
 			echo $this->render_popup( $post, array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped inside popup.tpl.php.
 		}
+	}
+
+	/**
+	 * Transient key for a preview link token.
+	 *
+	 * @param string $token Token.
+	 * @return string
+	 */
+	public static function preview_key( $token ) {
+		return 'gazzit_simplepopup_preview_' . $token;
+	}
+
+	/**
+	 * "Preview popup" from the editor: the editor stores the popup ID and
+	 * the current (possibly unsaved) settings under a random token (see
+	 * EditorPreview::ajax_preview()) and opens home_url( '?gsp_preview=TOKEN' ).
+	 * The link only works for the user who created it, for 15 minutes, and
+	 * only while they can edit the popup. The popup's content comes from the
+	 * post itself or, for a published popup, from the editor's newer
+	 * autosave.
+	 */
+	public function maybe_start_preview() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A random, user-bound, short-lived token replaces the nonce (checked below).
+		$token = isset( $_GET['gsp_preview'] ) ? sanitize_key( wp_unslash( $_GET['gsp_preview'] ) ) : '';
+		if ( '' === $token || ! is_user_logged_in() ) {
+			return;
+		}
+		$data = get_transient( self::preview_key( $token ) );
+		if ( ! is_array( $data ) || empty( $data['id'] ) || (int) $data['user'] !== get_current_user_id() ) {
+			return;
+		}
+		$popup_id = absint( $data['id'] );
+		if ( ! current_user_can( 'edit_post', $popup_id ) ) {
+			return;
+		}
+
+		$post = get_post( $popup_id );
+		if ( ! $post || GAZZIT_POPUP_POST_TYPE !== $post->post_type ) {
+			return;
+		}
+
+		$autosave = wp_get_post_autosave( $popup_id, get_current_user_id() );
+		if ( $autosave && 'publish' === $post->post_status && mysql2date( 'U', $autosave->post_modified_gmt, false ) > mysql2date( 'U', $post->post_modified_gmt, false ) ) {
+			$post               = clone $post;
+			$post->post_content = $autosave->post_content;
+			$post->post_title   = $autosave->post_title;
+		}
+
+		// Already sanitized with AdminClass::settings_from_request() when stored.
+		$meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+		// Always show the preview, also when it was already "seen" once.
+		$meta['settings_gazzit_simplepopup_show_frequency'] = 'always';
+
+		$this->preview = array(
+			'id'   => $popup_id,
+			'post' => $post,
+			'meta' => $meta,
+		);
+
+		add_filter( 'get_post_metadata', array( $this, 'preview_meta' ), 10, 4 );
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			// Common signal for page-cache plugins: never cache this response.
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Standard constant read by caching plugins.
+		}
+		nocache_headers();
+	}
+
+	/**
+	 * Serve the previewed (unsaved) settings instead of the saved ones.
+	 *
+	 * @param mixed  $value     Short-circuit value.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param bool   $single    Single value requested.
+	 * @return mixed
+	 */
+	public function preview_meta( $value, $object_id, $meta_key, $single ) {
+		if ( ! $this->preview || (int) $object_id !== $this->preview['id'] || ! array_key_exists( $meta_key, $this->preview['meta'] ) ) {
+			return $value;
+		}
+		$meta = $this->preview['meta'][ $meta_key ];
+		return $single ? array( $meta ) : ( '' === $meta ? array() : array( $meta ) );
+	}
+
+	/**
+	 * Small bar on the preview page: what this is, and a button to show the
+	 * popup again after closing it.
+	 */
+	public function render_preview_bar() {
+		if ( ! $this->preview ) {
+			return;
+		}
+		$css = '.gazzit-simplepopup-preview-bar{position:fixed;left:16px;bottom:16px;z-index:100000;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:999px;background:#1e1e1e;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);}'
+			. '.gazzit-simplepopup-preview-bar button{border:0;border-radius:999px;padding:6px 12px;background:#fff;color:#1e1e1e;font:inherit;font-weight:600;cursor:pointer;}';
+		echo gazzit_simplepopupInlineCss( $css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS stripped of tags in the helper.
+		?>
+		<div class="gazzit-simplepopup-preview-bar" role="status">
+			<span><?php esc_html_e( 'Popup preview - only you can see this.', 'gazzit-simple-popup-everywhere' ); ?></span>
+			<button type="button" onclick="window.gazzitSimplePopupShow && window.gazzitSimplePopupShow(<?php echo absint( $this->preview['id'] ); ?>);"><?php esc_html_e( 'Show again', 'gazzit-simple-popup-everywhere' ); ?></button>
+		</div>
+		<?php
 	}
 
 	/**

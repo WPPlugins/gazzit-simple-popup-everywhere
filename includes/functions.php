@@ -70,6 +70,7 @@ function gazzit_simplepopupRenderContent( $post ) {
 	$content = (string) $post->post_content;
 
 	if ( has_blocks( $content ) ) {
+		gazzit_simplepopupEnqueueBlockStyles( parse_blocks( $content ) );
 		$content = do_blocks( $content );
 	} else {
 		$content = wpautop( $content );
@@ -86,6 +87,88 @@ function gazzit_simplepopupRenderContent( $post ) {
 	 * @param WP_Post $post    Popup post.
 	 */
 	return (string) apply_filters( 'gazzit_simplepopup_content', $content, $post );
+}
+
+/**
+ * Make sure the styles of the blocks used in a popup are loaded. Popups are
+ * rendered outside the page content, and some themes and page builders
+ * (for example Elementor's optimized Gutenberg loading) remove the block
+ * styles from their pages, which leaves Block Editor popups without
+ * columns, button and other block styles. The styles are enqueued here;
+ * any that still didn't print are added inline at the end of the page
+ * (see gazzit_simplepopupPrintMissingBlockStyles()).
+ *
+ * @param array $blocks Parsed blocks.
+ */
+function gazzit_simplepopupEnqueueBlockStyles( $blocks ) {
+	gazzit_simplepopupNeedBlockStyle( 'wp-block-library' );
+	$registry = WP_Block_Type_Registry::get_instance();
+	foreach ( (array) $blocks as $block ) {
+		if ( ! empty( $block['blockName'] ) ) {
+			$type = $registry->get_registered( $block['blockName'] );
+			if ( $type && ! empty( $type->style_handles ) ) {
+				foreach ( $type->style_handles as $handle ) {
+					gazzit_simplepopupNeedBlockStyle( $handle );
+				}
+			}
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			gazzit_simplepopupEnqueueBlockStyles( $block['innerBlocks'] );
+		}
+	}
+}
+
+/**
+ * Enqueue one block style handle and remember it.
+ *
+ * @param string|null $handle Style handle; null returns the remembered list.
+ * @return string[]
+ */
+function gazzit_simplepopupNeedBlockStyle( $handle = null ) {
+	static $handles = array();
+	if ( null === $handle ) {
+		return array_keys( $handles );
+	}
+	if ( ! isset( $handles[ $handle ] ) && wp_style_is( $handle, 'registered' ) ) {
+		$handles[ $handle ] = true;
+		wp_enqueue_style( $handle );
+		if ( 1 === count( $handles ) ) {
+			add_action( 'wp_footer', 'gazzit_simplepopupPrintMissingBlockStyles', 99 );
+		}
+	}
+	return array_keys( $handles );
+}
+
+/**
+ * Print block styles a popup needs that were removed from the page, inline,
+ * from WordPress's own block style files.
+ */
+function gazzit_simplepopupPrintMissingBlockStyles() {
+	$styles = wp_styles();
+	$css    = '';
+	foreach ( gazzit_simplepopupNeedBlockStyle() as $handle ) {
+		if ( wp_style_is( $handle, 'done' ) || ! isset( $styles->registered[ $handle ] ) ) {
+			continue;
+		}
+		$style = $styles->registered[ $handle ];
+		$path  = isset( $style->extra['path'] ) ? (string) $style->extra['path'] : '';
+		if ( '' === $path && is_string( $style->src ) && '' !== $style->src ) {
+			// Core styles are registered with a path relative to the site.
+			$relative = wp_parse_url( $style->src, PHP_URL_PATH );
+			$path     = ( $relative && 0 === strpos( $relative, '/' . WPINC . '/' ) ) ? ABSPATH . ltrim( $relative, '/' ) : '';
+		}
+		if ( '' !== $path && is_readable( $path ) && '.css' === substr( $path, -4 ) ) {
+			$css .= (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local WordPress core CSS file.
+		}
+		$inline = $styles->get_data( $handle, 'after' );
+		if ( is_array( $inline ) ) {
+			$css .= implode( "\n", $inline );
+		}
+		$styles->done[] = $handle;
+	}
+	if ( '' !== $css ) {
+		echo '<style id="gazzit-simplepopup-block-styles">' . wp_strip_all_tags( $css ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS from WordPress core files, stripped of tags.
+	}
 }
 
 /**

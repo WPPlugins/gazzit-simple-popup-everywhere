@@ -3,7 +3,7 @@
  * Plugin Name:       GazzIT Simple Popup Everywhere
  * Plugin URI:        https://spe.gazzit.nl
  * Description:       Lightweight popup builder for the WordPress Block Editor and Elementor. Show popups site-wide or anywhere via a shortcode or an Elementor widget.
- * Version:           1.6.1
+ * Version:           1.8.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            GazzIT
@@ -24,7 +24,7 @@ if ( defined( 'GAZZIT_POPUP_VERSION' ) ) {
 	return;
 }
 
-define( 'GAZZIT_POPUP_VERSION', '1.6.1' );
+define( 'GAZZIT_POPUP_VERSION', '1.8.0' );
 define( 'GAZZIT_POPUP_PLUGIN_FILE', __FILE__ );
 define( 'GAZZIT_POPUP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAZZIT_POPUP_PLUGIN_MAIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -85,6 +85,10 @@ final class gazzit_simplepopup_Init {
 			require_once GAZZIT_POPUP_ADMIN_DIR . 'AdminClass.php';
 			$admin = new \gazzit_simplepopup\AdminClass();
 			$admin->init();
+
+			require_once GAZZIT_POPUP_ADMIN_DIR . 'EditorPreview.php';
+			$editor_preview = new \gazzit_simplepopup\EditorPreview();
+			$editor_preview->init();
 		}
 	}
 
