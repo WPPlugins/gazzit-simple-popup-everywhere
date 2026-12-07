@@ -1,18 +1,19 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: GazzIT Simple Popup Everywhere 1.8.0\n"
+"Project-Id-Version: GazzIT Simple Popup Everywhere 1.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gazzit-simple-popup-everywhere\n"
+"POT-Creation-Date: 2026-09-23 12:55+0000\n"
+"PO-Revision-Date: 2026-09-23 12:55+0000\n"
 "Last-Translator: GazzIT <info@gazzit.nl>\n"
 "Language-Team: Русский\n"
+"Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-23 12:55+0000\n"
-"PO-Revision-Date: 2026-09-23 12:55+0000\n"
-"Language: ru_RU\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: manual-extraction\n"
 "X-Domain: gazzit-simple-popup-everywhere\n"
+"X-Generator: manual-extraction\n"
 
 #: admin/AdminClass.php:92
 msgid "Simple popup settings"
@@ -23,32 +24,48 @@ msgid "Popup style"
 msgstr "Стиль попапа"
 
 #: admin/AdminClass.php:263
-msgid "Choose a ready-made visual style for this popup, or add your own via your theme."
-msgstr "Выберите готовый визуальный стиль для этого попапа или добавьте свой через тему."
+msgid ""
+"Choose a ready-made visual style for this popup, or add your own via your "
+"theme."
+msgstr ""
+"Выберите готовый визуальный стиль для этого попапа или добавьте свой через "
+"тему."
 
 #: admin/AdminClass.php:267
 msgid "None (plugin default)"
 msgstr "Нет (по умолчанию плагина)"
 
 #: admin/AdminClass.php:273
-msgid "Pick a ready-made look, or add your own by placing a CSS file in your active theme's /gazzit-simplepopup/popup-styles/ folder."
-msgstr "Выберите готовый вид или добавьте свой, разместив CSS-файл в папке /gazzit-simplepopup/popup-styles/ активной темы."
+msgid ""
+"Pick a ready-made look, or add your own by placing a CSS file in your active"
+" theme's /gazzit-simplepopup/popup-styles/ folder."
+msgstr ""
+"Выберите готовый вид или добавьте свой, разместив CSS-файл в папке /gazzit-"
+"simplepopup/popup-styles/ активной темы."
 
-#. translators: %1$s: example filename, %2$s: example CSS selector, both wrapped in <code>
+#. translators: %1$s: example filename, %2$s: example CSS selector, both
+#. wrapped in <code>
 #: admin/AdminClass.php:279
-msgid "The filename becomes the style's slug: a file named %1$s must use %2$s as its selector prefix (targeting .popup, .close and/or .splash inside it) - a mismatched prefix is the most common reason a custom style silently does nothing."
-msgstr "Имя файла становится слагом стиля: файл с именем %1$s должен использовать %2$s как префикс селектора (нацеленный на .popup, .close и/или .splash внутри) - несовпадающий префикс - самая частая причина, по которой пользовательский стиль молча ничего не делает."
+msgid ""
+"The filename becomes the style's slug: a file named %1$s must use %2$s as "
+"its selector prefix (targeting .popup, .close and/or .splash inside it) - a "
+"mismatched prefix is the most common reason a custom style silently does "
+"nothing."
+msgstr ""
+"Имя файла становится слагом стиля: файл с именем %1$s должен использовать "
+"%2$s как префикс селектора (нацеленный на .popup, .close и/или .splash "
+"внутри) - несовпадающий префикс - самая частая причина, по которой "
+"пользовательский стиль молча ничего не делает."
 
-#: admin/AdminClass.php:292
-#: admin/AdminClass.php:1164
+#: admin/AdminClass.php:292 admin/AdminClass.php:1164
 #: classes/PopupWidget.php:123
 msgid "Popup class"
 msgstr "Класс попапа"
 
-#: admin/AdminClass.php:293
-#: admin/AdminClass.php:1167
+#: admin/AdminClass.php:293 admin/AdminClass.php:1167
 msgid "Add a custom CSS class to target this popup with your own styles."
-msgstr "Добавьте свой CSS-класс, чтобы применить к этому попапу собственные стили."
+msgstr ""
+"Добавьте свой CSS-класс, чтобы применить к этому попапу собственные стили."
 
 #: admin/AdminClass.php:297
 msgid "Optional extra CSS class for custom styling."
@@ -62,157 +79,149 @@ msgstr "Позиция попапа"
 msgid "Default"
 msgstr "По умолчанию"
 
-#: admin/AdminClass.php:425
-#: admin/AdminClass.php:1188
+#: admin/AdminClass.php:425 admin/AdminClass.php:1188
 msgid "Show popup"
 msgstr "Показывать попап"
 
 #: admin/AdminClass.php:426
 msgid "Control how often this popup is shown to the same visitor."
-msgstr "Определяет, как часто этот попап показывается одному и тому же посетителю."
+msgstr ""
+"Определяет, как часто этот попап показывается одному и тому же посетителю."
 
-#: admin/AdminClass.php:430
-#: admin/AdminClass.php:1195
+#: admin/AdminClass.php:430 admin/AdminClass.php:1195
 msgid "Every time (on every page load)"
 msgstr "Каждый раз (при каждой загрузке страницы)"
 
-#: admin/AdminClass.php:431
-#: admin/AdminClass.php:1194
+#: admin/AdminClass.php:431 admin/AdminClass.php:1194
 msgid "Once per visitor"
 msgstr "Один раз для посетителя"
 
 #: admin/AdminClass.php:433
-msgid "\"Once per visitor\" remembers in the visitor's browser (localStorage) that they've already seen it, so it won't show again on later visits from the same browser. Clearing browser data resets it."
-msgstr "«Один раз для посетителя» запоминает в браузере посетителя (localStorage), что он уже его видел, поэтому попап не появится снова при следующих визитах из того же браузера. Очистка данных браузера сбрасывает это."
+msgid ""
+"\"Once per visitor\" remembers in the visitor's browser (localStorage) that "
+"they've already seen it, so it won't show again on later visits from the "
+"same browser. Clearing browser data resets it."
+msgstr ""
+"«Один раз для посетителя» запоминает в браузере посетителя (localStorage), "
+"что он уже его видел, поэтому попап не появится снова при следующих визитах "
+"из того же браузера. Очистка данных браузера сбрасывает это."
 
-#: admin/AdminClass.php:439
-#: admin/AdminClass.php:1205
+#: admin/AdminClass.php:439 admin/AdminClass.php:1205
 msgid "Remember for"
 msgstr "Запомнить на"
 
 #: admin/AdminClass.php:440
-msgid "How long \"Once per visitor\" is remembered before the popup is allowed to show again."
-msgstr "Как долго запоминается «Один раз для посетителя», прежде чем попап сможет снова показаться."
+msgid ""
+"How long \"Once per visitor\" is remembered before the popup is allowed to "
+"show again."
+msgstr ""
+"Как долго запоминается «Один раз для посетителя», прежде чем попап сможет "
+"снова показаться."
 
-#: admin/AdminClass.php:447
-#: admin/AdminClass.php:1210
+#: admin/AdminClass.php:447 admin/AdminClass.php:1210
 msgid "A day"
 msgstr "День"
 
-#: admin/AdminClass.php:448
-#: admin/AdminClass.php:1211
+#: admin/AdminClass.php:448 admin/AdminClass.php:1211
 msgid "A week"
 msgstr "Неделю"
 
-#: admin/AdminClass.php:449
-#: admin/AdminClass.php:1209
+#: admin/AdminClass.php:449 admin/AdminClass.php:1209
 msgid "A month"
 msgstr "Месяц"
 
-#: admin/AdminClass.php:450
-#: admin/AdminClass.php:1212
+#: admin/AdminClass.php:450 admin/AdminClass.php:1212
 msgid "A year"
 msgstr "Год"
 
-#: admin/AdminClass.php:451
-#: admin/AdminClass.php:1213
+#: admin/AdminClass.php:451 admin/AdminClass.php:1213
 msgid "Forever"
 msgstr "Навсегда"
 
 #: admin/AdminClass.php:453
-msgid "After this much time passes, the popup will be allowed to show again to the same visitor."
-msgstr "По истечении этого времени попап сможет снова показаться тому же посетителю."
+msgid ""
+"After this much time passes, the popup will be allowed to show again to the "
+"same visitor."
+msgstr ""
+"По истечении этого времени попап сможет снова показаться тому же посетителю."
 
-#: admin/AdminClass.php:459
-#: admin/AdminClass.php:1223
+#: admin/AdminClass.php:459 admin/AdminClass.php:1223
 #: classes/PopupWidget.php:95
 msgid "Popup splash close"
 msgstr "Закрытие по клику на фон"
 
-#: admin/AdminClass.php:460
-#: admin/AdminClass.php:1231
+#: admin/AdminClass.php:460 admin/AdminClass.php:1231
 msgid "If \"Yes\", clicking the dark overlay behind the popup closes it."
 msgstr "Если «Да», клик по тёмному фону за попапом закрывает его."
 
-#: admin/AdminClass.php:464
-#: admin/AdminClass.php:1226
+#: admin/AdminClass.php:464 admin/AdminClass.php:1226
 #: classes/PopupWidget.php:99
 msgid "Yes"
 msgstr "Да"
 
-#: admin/AdminClass.php:465
-#: admin/AdminClass.php:1227
+#: admin/AdminClass.php:465 admin/AdminClass.php:1227
 #: classes/PopupWidget.php:100
 msgid "No"
 msgstr "Нет"
 
-#: admin/AdminClass.php:472
-#: admin/AdminClass.php:1238
+#: admin/AdminClass.php:472 admin/AdminClass.php:1238
 #: classes/PopupWidget.php:111
 msgid "Popup show delay (seconds)"
 msgstr "Задержка показа попапа (секунды)"
 
 #: admin/AdminClass.php:473
-msgid "Seconds to wait after the page loads before showing the popup. \"Default\" shows it immediately."
-msgstr "Количество секунд ожидания после загрузки страницы перед показом попапа. «По умолчанию» показывает его сразу."
+msgid ""
+"Seconds to wait after the page loads before showing the popup. \"Default\" "
+"shows it immediately."
+msgstr ""
+"Количество секунд ожидания после загрузки страницы перед показом попапа. «По"
+" умолчанию» показывает его сразу."
 
-#: admin/AdminClass.php:489
-#: admin/AdminClass.php:1258
+#: admin/AdminClass.php:489 admin/AdminClass.php:1258
 msgid "Close button"
 msgstr "Кнопка закрытия"
 
-#: admin/AdminClass.php:490
-#: admin/AdminClass.php:1266
+#: admin/AdminClass.php:490 admin/AdminClass.php:1266
 msgid "Choose whether the close button shows text or an icon."
 msgstr "Выберите, показывает ли кнопка закрытия текст или иконку."
 
-#: admin/AdminClass.php:494
-#: admin/AdminClass.php:1263
+#: admin/AdminClass.php:494 admin/AdminClass.php:1263
 msgid "Text"
 msgstr "Текст"
 
-#: admin/AdminClass.php:495
-#: admin/AdminClass.php:1262
+#: admin/AdminClass.php:495 admin/AdminClass.php:1262
 msgid "Icon"
 msgstr "Иконка"
 
-#: admin/AdminClass.php:501
-#: admin/AdminClass.php:1273
+#: admin/AdminClass.php:501 admin/AdminClass.php:1273
 msgid "Close button text"
 msgstr "Текст кнопки закрытия"
 
-#: admin/AdminClass.php:502
-#: admin/AdminClass.php:1278
+#: admin/AdminClass.php:502 admin/AdminClass.php:1278
 msgid "Custom text for the close button. Leave empty to use \"Close\"."
-msgstr "Свой текст для кнопки закрытия. Оставьте пустым, чтобы использовать «Close»."
+msgstr ""
+"Свой текст для кнопки закрытия. Оставьте пустым, чтобы использовать «Close»."
 
-#: admin/AdminClass.php:506
-#: admin/AdminClass.php:1275
-#: admin/EditorPreview.php:117
-#: classes/PublicClass.php:325
-#: classes/PublicClass.php:347
-#: templates/default/view/popup.tpl.php:286
+#: admin/AdminClass.php:506 admin/AdminClass.php:1275
+#: admin/EditorPreview.php:117 classes/PublicClass.php:325
+#: classes/PublicClass.php:347 templates/default/view/popup.tpl.php:286
 #: templates/default/view/popup.tpl.php:289
 msgid "Close"
 msgstr "Закрыть"
 
-#: admin/AdminClass.php:512
-#: admin/AdminClass.php:1300
+#: admin/AdminClass.php:512 admin/AdminClass.php:1300
 msgid "Close button icon"
 msgstr "Иконка кнопки закрытия"
 
-#: admin/AdminClass.php:513
-#: admin/AdminClass.php:1305
+#: admin/AdminClass.php:513 admin/AdminClass.php:1305
 msgid "Pick one of the built-in icons for the close button."
 msgstr "Выберите одну из встроенных иконок для кнопки закрытия."
 
-#: classes/PublicClass.php:112
-#: classes/PublicClass.php:113
+#: classes/PublicClass.php:112 classes/PublicClass.php:113
 msgid "Add Simple Popup"
 msgstr "Добавить Simple Popup"
 
-#: admin/AdminClass.php:1116
-#: admin/AdminClass.php:1455
+#: admin/AdminClass.php:1116 admin/AdminClass.php:1455
 msgid "Popup settings"
 msgstr "Настройки попапа"
 
@@ -237,8 +246,12 @@ msgid "Popup background curtain"
 msgstr "Затемнение фона попапа"
 
 #: admin/AdminClass.php:1507
-msgid "Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain."
-msgstr "Цвет тёмной подложки за попапом. Используйте ползунок прозрачности в выборе цвета для полупрозрачного затемнения."
+msgid ""
+"Color of the dark overlay behind the popup. Use the opacity slider in the "
+"color picker for a see-through overlay."
+msgstr ""
+"Цвет тёмного затемнения за попапом. Используйте ползунок прозрачности в "
+"выборе цвета для полупрозрачного затемнения."
 
 #: admin/AdminClass.php:1514
 msgid "Popup margin"
@@ -257,21 +270,27 @@ msgid "Space between the popup box's edge and its content."
 msgstr "Пространство между краем блока попапа и его содержимым."
 
 #: admin/AdminClass.php:1198
-msgid "\"Once per visitor\" uses the visitor's browser storage to remember they've already seen it."
-msgstr "«Один раз для посетителя» использует хранилище браузера посетителя, чтобы запомнить, что он уже это видел."
+msgid ""
+"\"Once per visitor\" uses the visitor's browser storage to remember they've "
+"already seen it."
+msgstr ""
+"«Один раз для посетителя» использует хранилище браузера посетителя, чтобы "
+"запомнить, что он уже это видел."
 
 #: admin/AdminClass.php:1251
-msgid "Seconds to wait after the page loads before showing the popup. 0 shows it immediately."
-msgstr "Количество секунд ожидания после загрузки страницы перед показом попапа. 0 показывает его сразу."
+msgid ""
+"Seconds to wait after the page loads before showing the popup. 0 shows it "
+"immediately."
+msgstr ""
+"Количество секунд ожидания после загрузки страницы перед показом попапа. 0 "
+"показывает его сразу."
 
-#: classes/PopupWidget.php:29
-#: classes/PublicClass.php:110
+#: classes/PopupWidget.php:29 classes/PublicClass.php:110
 #: classes/PublicClass.php:111
 msgid "Simple Popup"
 msgstr "Simple Popup"
 
-#: admin/AdminClass.php:1914
-#: admin/AdminClass.php:1920
+#: admin/AdminClass.php:1914 admin/AdminClass.php:1920
 msgid "Shortcode"
 msgstr "Шорткод"
 
@@ -288,25 +307,39 @@ msgid "Pick which popup this widget displays here."
 msgstr "Выберите, какой попап этот виджет показывает здесь."
 
 #: classes/PopupWidget.php:86
-msgid "The fields below start blank, meaning this placement uses whatever is saved on the popup itself. Fill one in to override it for this placement only - the popup's own settings stay untouched."
-msgstr "Поля ниже изначально пустые, это означает, что данное размещение использует то, что сохранено в самом попапе. Заполните поле, чтобы переопределить его только для этого размещения - собственные настройки попапа остаются нетронутыми."
+msgid ""
+"The fields below start blank, meaning this placement uses whatever is saved "
+"on the popup itself. Fill one in to override it for this placement only - "
+"the popup's own settings stay untouched."
+msgstr ""
+"Поля ниже изначально пустые, это означает, что данное размещение использует "
+"то, что сохранено в самом попапе. Заполните поле, чтобы переопределить его "
+"только для этого размещения - собственные настройки попапа остаются "
+"нетронутыми."
 
 #: classes/PopupWidget.php:98
 msgid "— Use the popup's own setting —"
 msgstr "— Использовать собственную настройку попапа —"
 
 #: classes/PopupWidget.php:104
-msgid "If \"Yes\", clicking the dark overlay behind the popup closes it, for this placement only."
-msgstr "Если «Да», клик по тёмному фону за попапом закрывает его, только для этого размещения."
+msgid ""
+"If \"Yes\", clicking the dark overlay behind the popup closes it, for this "
+"placement only."
+msgstr ""
+"Если «Да», клик по тёмному фону за попапом закрывает его, только для этого "
+"размещения."
 
-#: classes/PopupWidget.php:113
-#: classes/PopupWidget.php:125
+#: classes/PopupWidget.php:113 classes/PopupWidget.php:125
 msgid "Use the popup's own setting"
 msgstr "Использовать собственную настройку попапа"
 
 #: classes/PopupWidget.php:116
-msgid "Seconds to wait after the page loads before showing the popup here. Leave empty to use the popup's own delay."
-msgstr "Количество секунд ожидания после загрузки страницы перед показом попапа здесь. Оставьте пустым, чтобы использовать собственную задержку попапа."
+msgid ""
+"Seconds to wait after the page loads before showing the popup here. Leave "
+"empty to use the popup's own delay."
+msgstr ""
+"Количество секунд ожидания после загрузки страницы перед показом попапа "
+"здесь. Оставьте пустым, чтобы использовать собственную задержку попапа."
 
 #: classes/PopupWidget.php:128
 msgid "A custom CSS class to add just for this placement."
@@ -317,8 +350,7 @@ msgid "— Select a popup —"
 msgstr "— Выбрать попап —"
 
 #. translators: %d: popup ID
-#: classes/PopupWidget.php:158
-#: classes/PublicClass.php:652
+#: classes/PopupWidget.php:158 classes/PublicClass.php:652
 msgid "Popup #%d"
 msgstr "Попап №%d"
 
@@ -326,8 +358,7 @@ msgstr "Попап №%d"
 msgid "Please select a popup to display."
 msgstr "Пожалуйста, выберите попап для показа."
 
-#: classes/PublicClass.php:109
-#: classes/PublicClass.php:697
+#: classes/PublicClass.php:109 classes/PublicClass.php:697
 msgid "Simple Popups"
 msgstr "Simple Popups"
 
@@ -391,8 +422,13 @@ msgstr ""
 
 #. Description of the plugin
 #: gazzit-simple-popup-everywhere.php
-msgid "Lightweight popup builder for the WordPress Block Editor and Elementor. Show popups site-wide or anywhere via a shortcode or an Elementor widget."
-msgstr "Лёгкий конструктор всплывающих окон для редактора блоков WordPress и Elementor. Показывайте попапы на всём сайте или в любом месте с помощью шорткода или виджета Elementor."
+msgid ""
+"Lightweight popup builder for the WordPress Block Editor and Elementor. Show"
+" popups site-wide or anywhere via a shortcode or an Elementor widget."
+msgstr ""
+"Лёгкий конструктор всплывающих окон для редактора блоков WordPress и "
+"Elementor. Показывайте попапы на всём сайте или в любом месте с помощью "
+"шорткода или виджета Elementor."
 
 #. Author of the plugin
 #: gazzit-simple-popup-everywhere.php
@@ -409,8 +445,12 @@ msgid "Close button text color"
 msgstr "Цвет текста кнопки закрытия"
 
 #: admin/AdminClass.php:526
-msgid "Applies to the close button label, and to the icon if \"Icon\" is selected above."
-msgstr "Применяется к надписи кнопки закрытия, а также к значку, если выше выбран «Значок»."
+msgid ""
+"Applies to the close button label, and to the icon if \"Icon\" is selected "
+"above."
+msgstr ""
+"Применяется к надписи кнопки закрытия, а также к значку, если выше выбран "
+"«Значок»."
 
 #: admin/AdminClass.php:531
 msgid "Default: black."
@@ -421,11 +461,12 @@ msgid "Close button background color"
 msgstr "Цвет фона кнопки закрытия"
 
 #: admin/AdminClass.php:537
-msgid "Background of the close button. Applies whether the close button shows text or an icon."
+msgid ""
+"Background of the close button. Applies whether the close button shows text "
+"or an icon."
 msgstr "Фон кнопки закрытия. Применяется и к тексту, и к значку."
 
-#: admin/AdminClass.php:542
-#: admin/AdminClass.php:1748
+#: admin/AdminClass.php:542 admin/AdminClass.php:1748
 msgid "Default: transparent."
 msgstr "По умолчанию: прозрачный."
 
@@ -434,73 +475,71 @@ msgid "Close button border radius"
 msgstr "Скругление углов кнопки закрытия"
 
 #: admin/AdminClass.php:548
-msgid "Corner rounding of the close button, in pixels. Applies whether it shows text or an icon."
-msgstr "Скругление углов кнопки закрытия в пикселях. Применяется и к тексту, и к значку."
+msgid ""
+"Corner rounding of the close button, in pixels. Applies whether it shows "
+"text or an icon."
+msgstr ""
+"Скругление углов кнопки закрытия в пикселях. Применяется и к тексту, и к "
+"значку."
 
 #: admin/AdminClass.php:557
 msgid "Default: 5px."
 msgstr "По умолчанию: 5px."
 
-#: admin/AdminClass.php:1557
-#: admin/AdminClass.php:1755
+#: admin/AdminClass.php:1557 admin/AdminClass.php:1755
 #: admin/AdminClass.php:1848
 msgid "Border Type"
 msgstr "Тип рамки"
 
-#: admin/AdminClass.php:1565
-#: admin/AdminClass.php:1758
+#: admin/AdminClass.php:1565 admin/AdminClass.php:1758
 #: admin/AdminClass.php:1851
 msgid "None"
 msgstr "Нет"
 
-#: admin/AdminClass.php:1566
-#: admin/AdminClass.php:1759
+#: admin/AdminClass.php:1566 admin/AdminClass.php:1759
 #: admin/AdminClass.php:1852
 msgid "Solid"
 msgstr "Сплошная"
 
-#: admin/AdminClass.php:1567
-#: admin/AdminClass.php:1760
+#: admin/AdminClass.php:1567 admin/AdminClass.php:1760
 #: admin/AdminClass.php:1853
 msgid "Double"
 msgstr "Двойная"
 
-#: admin/AdminClass.php:1568
-#: admin/AdminClass.php:1761
+#: admin/AdminClass.php:1568 admin/AdminClass.php:1761
 #: admin/AdminClass.php:1854
 msgid "Dotted"
 msgstr "Точечная"
 
-#: admin/AdminClass.php:1569
-#: admin/AdminClass.php:1762
+#: admin/AdminClass.php:1569 admin/AdminClass.php:1762
 #: admin/AdminClass.php:1855
 msgid "Dashed"
 msgstr "Пунктирная"
 
-#: admin/AdminClass.php:1570
-#: admin/AdminClass.php:1763
+#: admin/AdminClass.php:1570 admin/AdminClass.php:1763
 #: admin/AdminClass.php:1856
 msgid "Groove"
 msgstr "Желобок"
 
 #: admin/AdminClass.php:1576
-msgid "Border style around the popup box. Leave unset to keep the plugin's own default border."
-msgstr "Стиль рамки вокруг окна попапа. Оставьте пустым, чтобы использовать рамку плагина по умолчанию."
+msgid ""
+"Border style around the popup box. Leave unset to keep the plugin's own "
+"default border."
+msgstr ""
+"Стиль рамки вокруг окна попапа. Оставьте пустым, чтобы использовать рамку "
+"плагина по умолчанию."
 
-#: admin/AdminClass.php:1583
-#: admin/AdminClass.php:1776
+#: admin/AdminClass.php:1583 admin/AdminClass.php:1776
 #: admin/AdminClass.php:1869
 msgid "Border Width"
 msgstr "Толщина рамки"
 
-#: admin/AdminClass.php:1596
-#: admin/AdminClass.php:1789
+#: admin/AdminClass.php:1596 admin/AdminClass.php:1789
 #: admin/AdminClass.php:1882
 msgid "Border Color"
 msgstr "Цвет рамки"
 
-#: admin/AdminClass.php:1609
-#: admin/AdminClass.php:1802
+#: admin/AdminClass.php:1609 admin/AdminClass.php:1802
 #: admin/AdminClass.php:1895
 msgid "Border Radius"
 msgstr "Скругление углов"
@@ -517,21 +556,20 @@ msgstr "Стиль кнопки закрытия"
 msgid "Close button position"
 msgstr "Положение кнопки закрытия"
 
-#: admin/AdminClass.php:1056
-#: admin/AdminClass.php:1064
+#: admin/AdminClass.php:1056 admin/AdminClass.php:1064
 #: admin/AdminClass.php:1639
 msgid "Right"
 msgstr "Справа"
 
-#: admin/AdminClass.php:1055
-#: admin/AdminClass.php:1063
+#: admin/AdminClass.php:1055 admin/AdminClass.php:1063
 #: admin/AdminClass.php:1640
 msgid "Left"
 msgstr "Слева"
 
 #: admin/AdminClass.php:1643
 msgid "Which side of the popup the close button sits on. Default: right."
-msgstr "С какой стороны попапа находится кнопка закрытия. По умолчанию: справа."
+msgstr ""
+"С какой стороны попапа находится кнопка закрытия. По умолчанию: справа."
 
 #: admin/AdminClass.php:1650
 msgid "Vertical offset"
@@ -546,8 +584,12 @@ msgid "Horizontal offset"
 msgstr "Горизонтальный отступ"
 
 #: admin/AdminClass.php:1691
-msgid "Distance from the left/right edge (whichever side is chosen above). Default: 10px."
-msgstr "Расстояние от левого/правого края (в зависимости от выбранной стороны). По умолчанию: 10px."
+msgid ""
+"Distance from the left/right edge (whichever side is chosen above). Default:"
+" 10px."
+msgstr ""
+"Расстояние от левого/правого края (в зависимости от выбранной стороны). По "
+"умолчанию: 10px."
 
 #: admin/AdminClass.php:1698
 msgid "Font size"
@@ -561,17 +603,19 @@ msgstr "Размер текста кнопки закрытия. По умолч
 msgid "Normal"
 msgstr "Обычное"
 
-#: admin/AdminClass.php:1729
-#: admin/AdminClass.php:1822
+#: admin/AdminClass.php:1729 admin/AdminClass.php:1822
 msgid "Text Color"
 msgstr "Цвет текста"
 
 #: admin/AdminClass.php:1735
-msgid "Applies to the label, and to the icon if \"Icon\" is selected in Popup settings. Default: black."
-msgstr "Применяется к надписи, а также к значку, если в настройках попапа выбран «Значок». По умолчанию: чёрный."
+msgid ""
+"Applies to the label, and to the icon if \"Icon\" is selected in Popup "
+"settings. Default: black."
+msgstr ""
+"Применяется к надписи, а также к значку, если в настройках попапа выбран "
+"«Значок». По умолчанию: чёрный."
 
-#: admin/AdminClass.php:1742
-#: admin/AdminClass.php:1835
+#: admin/AdminClass.php:1742 admin/AdminClass.php:1835
 msgid "Background Color"
 msgstr "Цвет фона"
 
@@ -589,101 +633,111 @@ msgstr "При наведении"
 
 #: admin/AdminClass.php:1828
 msgid "Leave empty to keep the Normal-state color on hover."
-msgstr "Оставьте пустым, чтобы при наведении сохранить цвет обычного состояния."
+msgstr ""
+"Оставьте пустым, чтобы при наведении сохранить цвет обычного состояния."
 
 #: admin/AdminClass.php:1841
 msgid "Leave empty to keep the Normal-state background on hover."
-msgstr "Оставьте пустым, чтобы при наведении сохранить фон обычного состояния."
+msgstr ""
+"Оставьте пустым, чтобы при наведении сохранить фон обычного состояния."
 
 #: admin/AdminClass.php:1862
 msgid "Leave unset to keep the Normal-state border type on hover."
-msgstr "Оставьте пустым, чтобы при наведении сохранить тип рамки обычного состояния."
+msgstr ""
+"Оставьте пустым, чтобы при наведении сохранить тип рамки обычного состояния."
 
 #: admin/AdminClass.php:1901
 msgid "Leave empty to keep the Normal-state radius on hover."
-msgstr "Оставьте пустым, чтобы при наведении сохранить скругление обычного состояния."
+msgstr ""
+"Оставьте пустым, чтобы при наведении сохранить скругление обычного "
+"состояния."
 
 #: templates/default/view/popup.tpl.php:276
 msgid "Close popup"
 msgstr "Закрыть всплывающее окно"
 
-#: admin/AdminClass.php:343
-#: admin/AdminClass.php:1174
+#: admin/AdminClass.php:343 admin/AdminClass.php:1174
 msgid "Show on"
 msgstr "Показывать на"
 
-#: admin/AdminClass.php:344
-#: admin/AdminClass.php:1181
-msgid "\"Only where placed\" shows this popup only where you place it (shortcode or widget). \"Every page\" makes it appear automatically on every page."
-msgstr "«Только там, где размещён» показывает попап только там, куда вы его вставили (шорткод или виджет). «На каждой странице» показывает его автоматически на всех страницах."
+#: admin/AdminClass.php:344 admin/AdminClass.php:1181
+msgid ""
+"\"Only where placed\" shows this popup only where you place it (shortcode or"
+" widget). \"Every page\" makes it appear automatically on every page."
+msgstr ""
+"«Только там, где размещён» показывает попап только там, куда вы его вставили"
+" (шорткод или виджет). «На каждой странице» показывает его автоматически на "
+"всех страницах."
 
-#: admin/AdminClass.php:348
-#: admin/AdminClass.php:1177
+#: admin/AdminClass.php:348 admin/AdminClass.php:1177
 msgid "Only where placed"
 msgstr "Только там, где размещён"
 
-#: admin/AdminClass.php:349
-#: admin/AdminClass.php:1178
+#: admin/AdminClass.php:349 admin/AdminClass.php:1178
 msgid "Every page"
 msgstr "На каждой странице"
 
-#: admin/AdminClass.php:363
-#: admin/AdminClass.php:1324
+#: admin/AdminClass.php:363 admin/AdminClass.php:1324
 msgid "Position mode"
 msgstr "Режим позиционирования"
 
-#: admin/AdminClass.php:364
-#: admin/AdminClass.php:1331
-msgid "\"Fixed\" keeps the popup in place on the screen while the page scrolls. \"Absolute\" opens it where the visitor currently is on the page, and it then scrolls away with the page."
-msgstr "«Фиксированный» удерживает попап на месте на экране при прокрутке страницы. «Абсолютный» открывает его там, где посетитель сейчас находится на странице, после чего он прокручивается вместе со страницей."
+#: admin/AdminClass.php:364 admin/AdminClass.php:1331
+msgid ""
+"\"Fixed\" keeps the popup in place on the screen while the page scrolls. "
+"\"Absolute\" opens it where the visitor currently is on the page, and it "
+"then scrolls away with the page."
+msgstr ""
+"«Фиксированный» удерживает попап на месте на экране при прокрутке страницы. "
+"«Абсолютный» открывает его там, где посетитель сейчас находится на странице,"
+" после чего он прокручивается вместе со страницей."
 
-#: admin/AdminClass.php:367
-#: admin/AdminClass.php:1327
+#: admin/AdminClass.php:367 admin/AdminClass.php:1327
 msgid "Fixed (stays on screen)"
 msgstr "Фиксированный (остаётся на экране)"
 
-#: admin/AdminClass.php:368
-#: admin/AdminClass.php:1328
+#: admin/AdminClass.php:368 admin/AdminClass.php:1328
 msgid "Absolute (scrolls with the page)"
 msgstr "Абсолютный (прокручивается со страницей)"
 
-#: admin/AdminClass.php:374
-#: admin/AdminClass.php:1338
+#: admin/AdminClass.php:374 admin/AdminClass.php:1338
 msgid "Position on screen"
 msgstr "Позиция на экране"
 
-#: admin/AdminClass.php:385
-#: admin/AdminClass.php:1349
+#: admin/AdminClass.php:385 admin/AdminClass.php:1349
 msgid "Horizontal position"
 msgstr "Горизонтальная позиция"
 
-#: admin/AdminClass.php:406
-#: admin/AdminClass.php:1429
-msgid "Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen."
-msgstr "Расстояние от края экрана в пикселях (по умолчанию: 20). На телефонах большие отступы автоматически уменьшаются, чтобы попап всегда помещался на экране."
+#: admin/AdminClass.php:406 admin/AdminClass.php:1429
+msgid ""
+"Distance from the edge of the screen, in pixels (default: 20). On phones, "
+"large offsets are reduced automatically so the popup always fits on the "
+"screen."
+msgstr ""
+"Расстояние от края экрана в пикселях (по умолчанию: 20). На телефонах "
+"большие отступы автоматически уменьшаются, чтобы попап всегда помещался на "
+"экране."
 
-#: admin/AdminClass.php:411
-#: admin/AdminClass.php:1437
+#: admin/AdminClass.php:411 admin/AdminClass.php:1437
 msgid "Overlay"
 msgstr "Оверлей"
 
-#: admin/AdminClass.php:412
-#: admin/AdminClass.php:1445
-msgid "\"Hide\" removes the dark overlay behind the popup, so visitors can keep using the page while it is open."
-msgstr "«Скрыть» убирает затемнение за попапом, чтобы посетители могли пользоваться страницей, пока он открыт."
+#: admin/AdminClass.php:412 admin/AdminClass.php:1445
+msgid ""
+"\"Hide\" removes the dark overlay behind the popup, so visitors can keep "
+"using the page while it is open."
+msgstr ""
+"«Скрыть» убирает затемнение за попапом, чтобы посетители могли пользоваться "
+"страницей, пока он открыт."
 
-#: admin/AdminClass.php:415
-#: admin/AdminClass.php:1440
+#: admin/AdminClass.php:415 admin/AdminClass.php:1440
 msgid "Show"
 msgstr "Показать"
 
-#: admin/AdminClass.php:416
-#: admin/AdminClass.php:1441
+#: admin/AdminClass.php:416 admin/AdminClass.php:1441
 msgid "Hide"
 msgstr "Скрыть"
 
-#: admin/AdminClass.php:1054
-#: admin/AdminClass.php:1060
+#: admin/AdminClass.php:1054 admin/AdminClass.php:1060
 msgid "Center"
 msgstr "По центру"
 
@@ -727,13 +781,13 @@ msgstr "Отступ слева"
 msgid "Offset from right"
 msgstr "Отступ справа"
 
-#: admin/AdminClass.php:224
-#: admin/AdminClass.php:1155
-msgid "Want a head start? Ready-made popup templates are available in the Pro add-on."
+#: admin/AdminClass.php:224 admin/AdminClass.php:1155
+msgid ""
+"Want a head start? Ready-made popup templates are available in the Pro add-"
+"on."
 msgstr "Хотите начать быстрее? Готовые шаблоны попапов есть в Pro-версии."
 
-#: admin/AdminClass.php:225
-#: admin/AdminClass.php:1155
+#: admin/AdminClass.php:225 admin/AdminClass.php:1155
 msgid "Popup templates (Pro)"
 msgstr "Шаблоны попапов (Pro)"
 
@@ -742,8 +796,12 @@ msgid "Popup box"
 msgstr "Окно попапа"
 
 #: admin/AdminClass.php:304
-msgid "Size and look of the popup box itself. Leave a field empty to keep the default (or the chosen style)."
-msgstr "Размер и вид самого окна попапа. Оставьте поле пустым, чтобы использовать значение по умолчанию (или выбранного стиля)."
+msgid ""
+"Size and look of the popup box itself. Leave a field empty to keep the "
+"default (or the chosen style)."
+msgstr ""
+"Размер и вид самого окна попапа. Оставьте поле пустым, чтобы использовать "
+"значение по умолчанию (или выбранного стиля)."
 
 #: admin/AdminClass.php:308
 msgid "Width"
@@ -766,8 +824,12 @@ msgid "Overlay color"
 msgstr "Цвет оверлея"
 
 #: admin/AdminClass.php:335
-msgid "Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5)."
-msgstr "Любой цвет CSS; используйте rgba() для полупрозрачного оверлея. По умолчанию: rgba(0, 0, 0, 0.5)."
+msgid ""
+"Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, "
+"0.5)."
+msgstr ""
+"Любой цвет CSS; используйте rgba() для полупрозрачного оверлея. По "
+"умолчанию: rgba(0, 0, 0, 0.5)."
 
 #: admin/AdminClass.php:323
 msgid "Border"

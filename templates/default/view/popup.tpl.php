@@ -82,6 +82,9 @@ if ( $gazzit_simplepopup_style_slug ) {
 	}
 }
 
+// Selectors start with "div." so these per-popup settings beat the base
+// stylesheet (.gazzit_simplepopup .popup) whatever order the two load in,
+// while style presets (.gazzit_simplepopup.popup-style-x .popup) still win.
 $gazzit_simplepopup_dynamic_css = '';
 
 if ( $gazzit_simplepopup_is_elementor ) {
@@ -122,33 +125,33 @@ if ( $gazzit_simplepopup_is_elementor ) {
 // Elementor's native 'selectors' (see PopupWidget::register_controls()),
 // not through this template.
 if ( ! empty( $gazzit_simplepopup_background_curtain ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .splash { background-color: " . esc_attr( $gazzit_simplepopup_background_curtain ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .splash { background-color: " . esc_attr( $gazzit_simplepopup_background_curtain ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_background ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { background-color: " . esc_attr( $gazzit_simplepopup_background ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { background-color: " . esc_attr( $gazzit_simplepopup_background ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_width ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { width: " . esc_attr( $gazzit_simplepopup_width ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { width: " . esc_attr( $gazzit_simplepopup_width ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_margin ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { margin: " . esc_attr( $gazzit_simplepopup_margin ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { margin: " . esc_attr( $gazzit_simplepopup_margin ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_padding ) ) {
 	// Padding lives on the inner scroll area, so the scrollbar sits at the
 	// popup's edge instead of inside the padding.
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .gsp-body { padding: " . esc_attr( $gazzit_simplepopup_padding ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .gsp-body { padding: " . esc_attr( $gazzit_simplepopup_padding ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_border_type ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-style: " . esc_attr( $gazzit_simplepopup_border_type ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-style: " . esc_attr( $gazzit_simplepopup_border_type ) . '; }';
 	if ( ! empty( $gazzit_simplepopup_border_width ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-width: " . esc_attr( $gazzit_simplepopup_border_width ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-width: " . esc_attr( $gazzit_simplepopup_border_width ) . '; }';
 	}
 	if ( ! empty( $gazzit_simplepopup_border_color ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-color: " . esc_attr( $gazzit_simplepopup_border_color ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-color: " . esc_attr( $gazzit_simplepopup_border_color ) . '; }';
 	}
 }
 if ( ! empty( $gazzit_simplepopup_border_radius_box ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-radius: " . esc_attr( $gazzit_simplepopup_border_radius_box ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup { border-radius: " . esc_attr( $gazzit_simplepopup_border_radius_box ) . '; }';
 }
 
 // Position mode, position, offsets and overlay. Offsets are passed to the
@@ -159,7 +162,7 @@ $gazzit_simplepopup_layout_class = 'gsp-mode-' . $gazzit_simplepopup_layout['mod
 if ( 'hide' === $gazzit_simplepopup_layout['overlay'] ) {
 	$gazzit_simplepopup_layout_class .= ' gsp-no-overlay';
 }
-$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} {";
+$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} {";
 foreach ( $gazzit_simplepopup_layout['offsets'] as $gazzit_simplepopup_side => $gazzit_simplepopup_offset ) {
 	$gazzit_simplepopup_dynamic_css .= ' --gsp-' . $gazzit_simplepopup_side . ': ' . absint( $gazzit_simplepopup_offset ) . 'px;';
 }
@@ -167,39 +170,39 @@ $gazzit_simplepopup_dynamic_css .= ' }';
 if ( ! empty( $gazzit_simplepopup_close_text_color ) ) {
 	// Sets color on .close itself (not just text) so the icon SVGs, which
 	// use stroke="currentColor", pick up the same color automatically.
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { color: " . esc_attr( $gazzit_simplepopup_close_text_color ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { color: " . esc_attr( $gazzit_simplepopup_close_text_color ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_bg_color ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { background: " . esc_attr( $gazzit_simplepopup_close_bg_color ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { background: " . esc_attr( $gazzit_simplepopup_close_bg_color ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_border_radius ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-radius: " . esc_attr( $gazzit_simplepopup_close_border_radius ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-radius: " . esc_attr( $gazzit_simplepopup_close_border_radius ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_border_type ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-style: " . esc_attr( $gazzit_simplepopup_close_border_type ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-style: " . esc_attr( $gazzit_simplepopup_close_border_type ) . '; }';
 	if ( ! empty( $gazzit_simplepopup_close_border_width ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-width: " . esc_attr( $gazzit_simplepopup_close_border_width ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-width: " . esc_attr( $gazzit_simplepopup_close_border_width ) . '; }';
 	}
 	if ( ! empty( $gazzit_simplepopup_close_border_color ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-color: " . esc_attr( $gazzit_simplepopup_close_border_color ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { border-color: " . esc_attr( $gazzit_simplepopup_close_border_color ) . '; }';
 	}
 }
 if ( ! empty( $gazzit_simplepopup_close_hover_text_color ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { color: " . esc_attr( $gazzit_simplepopup_close_hover_text_color ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { color: " . esc_attr( $gazzit_simplepopup_close_hover_text_color ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_hover_bg_color ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { background: " . esc_attr( $gazzit_simplepopup_close_hover_bg_color ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { background: " . esc_attr( $gazzit_simplepopup_close_hover_bg_color ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_hover_border_radius ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-radius: " . esc_attr( $gazzit_simplepopup_close_hover_border_radius ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-radius: " . esc_attr( $gazzit_simplepopup_close_hover_border_radius ) . '; }';
 }
 if ( ! empty( $gazzit_simplepopup_close_hover_border_type ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-style: " . esc_attr( $gazzit_simplepopup_close_hover_border_type ) . '; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-style: " . esc_attr( $gazzit_simplepopup_close_hover_border_type ) . '; }';
 	if ( ! empty( $gazzit_simplepopup_close_hover_border_width ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-width: " . esc_attr( $gazzit_simplepopup_close_hover_border_width ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-width: " . esc_attr( $gazzit_simplepopup_close_hover_border_width ) . '; }';
 	}
 	if ( ! empty( $gazzit_simplepopup_close_hover_border_color ) ) {
-		$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-color: " . esc_attr( $gazzit_simplepopup_close_hover_border_color ) . '; }';
+		$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close:hover { border-color: " . esc_attr( $gazzit_simplepopup_close_hover_border_color ) . '; }';
 	}
 }
 // Position (left/right) + offsets. Resolved server-side directly to the
@@ -208,7 +211,7 @@ if ( ! empty( $gazzit_simplepopup_close_hover_border_type ) ) {
 // state ahead of a save).
 $gazzit_simplepopup_close_offset_v_css = ( '' !== $gazzit_simplepopup_close_offset_v ) ? absint( $gazzit_simplepopup_close_offset_v ) : 10;
 $gazzit_simplepopup_close_offset_h_css = ( '' !== $gazzit_simplepopup_close_offset_h ) ? absint( $gazzit_simplepopup_close_offset_h ) : 10;
-$gazzit_simplepopup_dynamic_css       .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { top: {$gazzit_simplepopup_close_offset_v_css}px; ";
+$gazzit_simplepopup_dynamic_css       .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { top: {$gazzit_simplepopup_close_offset_v_css}px; ";
 if ( 'left' === $gazzit_simplepopup_close_position ) {
 	$gazzit_simplepopup_dynamic_css .= "left: {$gazzit_simplepopup_close_offset_h_css}px; right: auto;";
 } else {
@@ -216,7 +219,7 @@ if ( 'left' === $gazzit_simplepopup_close_position ) {
 }
 $gazzit_simplepopup_dynamic_css .= ' }';
 if ( ! empty( $gazzit_simplepopup_close_font_size ) ) {
-	$gazzit_simplepopup_dynamic_css .= ".gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { font-size: " . absint( $gazzit_simplepopup_close_font_size ) . 'px; }';
+	$gazzit_simplepopup_dynamic_css .= "div.gazzit_simplepopup_{$gazzit_simplepopup_id} .popup .close { font-size: " . absint( $gazzit_simplepopup_close_font_size ) . 'px; }';
 }
 // Inside the Elementor editor (or its preview mode), the popup shouldn't
 // auto-appear on load via its normal appearDelay timer - it should only

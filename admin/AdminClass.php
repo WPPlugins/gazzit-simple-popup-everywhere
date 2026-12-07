@@ -297,6 +297,7 @@ class AdminClass {
 				<p class="description"><?php esc_html_e( 'Optional extra CSS class for custom styling.', 'gazzit-simple-popup-everywhere' ); ?></p>
 			</div>
 
+			<?php $gazzit_simplepopup_layout = gazzit_simplepopupGetLayout( $post->ID ); ?>
 			<div class="gazzit-simplepopup-field gazzit-simplepopup-box-fields">
 				<label>
 					<span class="dashicons dashicons-editor-expand" aria-hidden="true"></span>
@@ -329,10 +330,20 @@ class AdminClass {
 				<label for="settings-gazzit-simplepopup-box-background" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Background color', 'gazzit-simple-popup-everywhere' ); ?></label>
 				<input type="text" class="gazzit-simplepopup-color-field" name="settings-gazzit-simplepopup-box-background" id="settings-gazzit-simplepopup-box-background"
 						value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_background', true ) ); ?>" data-default-color=""/>
-				<label for="settings-gazzit-simplepopup-box-overlay-color" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Overlay color', 'gazzit-simple-popup-everywhere' ); ?></label>
-				<input type="text" class="widefat" name="settings-gazzit-simplepopup-box-overlay-color" id="settings-gazzit-simplepopup-box-overlay-color"
-						value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_overlay_color', true ) ); ?>" placeholder="rgba(0, 0, 0, 0.5)"/>
-				<p class="description"><?php esc_html_e( 'Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5).', 'gazzit-simple-popup-everywhere' ); ?></p>
+				<label for="settings-gazzit-simplepopup-overlay" class="gazzit-simplepopup-sublabel">
+					<?php esc_html_e( 'Overlay', 'gazzit-simple-popup-everywhere' ); ?>
+					<?php $this->tooltip( __( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ) ); ?>
+				</label>
+				<select class="widefat" name="settings-gazzit-simplepopup-overlay" id="settings-gazzit-simplepopup-overlay">
+					<option value="show" <?php selected( $gazzit_simplepopup_layout['overlay'], 'show' ); ?>><?php esc_html_e( 'Show', 'gazzit-simple-popup-everywhere' ); ?></option>
+					<option value="hide" <?php selected( $gazzit_simplepopup_layout['overlay'], 'hide' ); ?>><?php esc_html_e( 'Hide', 'gazzit-simple-popup-everywhere' ); ?></option>
+				</select>
+				<div class="gazzit-simplepopup-overlay-option" data-overlay="show">
+					<label for="settings-gazzit-simplepopup-box-overlay-color" class="gazzit-simplepopup-sublabel"><?php esc_html_e( 'Overlay color', 'gazzit-simple-popup-everywhere' ); ?></label>
+					<input type="text" class="widefat" name="settings-gazzit-simplepopup-box-overlay-color" id="settings-gazzit-simplepopup-box-overlay-color"
+							value="<?php echo esc_attr( get_post_meta( $post->ID, 'settings_gazzit_simplepopup_box_overlay_color', true ) ); ?>" placeholder="rgba(0, 0, 0, 0.5)"/>
+					<p class="description"><?php esc_html_e( 'Any CSS color; use rgba() for a see-through overlay. Default: rgba(0, 0, 0, 0.5).', 'gazzit-simple-popup-everywhere' ); ?></p>
+				</div>
 			</div>
 
 			<hr class="gazzit-simplepopup-divider"/>
@@ -405,17 +416,6 @@ class AdminClass {
 			<?php endforeach; ?>
 			<p class="description gazzit-simplepopup-offset-note"><?php esc_html_e( 'Distance from the edge of the screen, in pixels (default: 20). On phones, large offsets are reduced automatically so the popup always fits on the screen.', 'gazzit-simple-popup-everywhere' ); ?></p>
 
-			<div class="gazzit-simplepopup-field">
-				<label for="settings-gazzit-simplepopup-overlay">
-					<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
-					<?php esc_html_e( 'Overlay', 'gazzit-simple-popup-everywhere' ); ?>
-					<?php $this->tooltip( __( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ) ); ?>
-				</label>
-				<select class="widefat" name="settings-gazzit-simplepopup-overlay" id="settings-gazzit-simplepopup-overlay">
-					<option value="show" <?php selected( $gazzit_simplepopup_layout['overlay'], 'show' ); ?>><?php esc_html_e( 'Show', 'gazzit-simple-popup-everywhere' ); ?></option>
-					<option value="hide" <?php selected( $gazzit_simplepopup_layout['overlay'], 'hide' ); ?>><?php esc_html_e( 'Hide', 'gazzit-simple-popup-everywhere' ); ?></option>
-				</select>
-			</div>
 
 			<hr class="gazzit-simplepopup-divider"/>
 
@@ -1431,20 +1431,6 @@ class AdminClass {
 			)
 		);
 
-		$document->add_control(
-			'gazzit_simplepopup_overlay',
-			array(
-				'label'       => esc_html__( 'Overlay', 'gazzit-simple-popup-everywhere' ),
-				'type'        => \Elementor\Controls_Manager::SELECT,
-				'options'     => array(
-					'show' => esc_html__( 'Show', 'gazzit-simple-popup-everywhere' ),
-					'hide' => esc_html__( 'Hide', 'gazzit-simple-popup-everywhere' ),
-				),
-				'default'     => 'show',
-				'separator'   => 'before',
-				'description' => esc_html__( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ),
-			)
-		);
 
 		$document->end_controls_section();
 
@@ -1497,14 +1483,28 @@ class AdminClass {
 			)
 		);
 		$document->add_control(
+			'gazzit_simplepopup_overlay',
+			array(
+				'label'       => esc_html__( 'Overlay', 'gazzit-simple-popup-everywhere' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'options'     => array(
+					'show' => esc_html__( 'Show', 'gazzit-simple-popup-everywhere' ),
+					'hide' => esc_html__( 'Hide', 'gazzit-simple-popup-everywhere' ),
+				),
+				'default'     => 'show',
+				'description' => esc_html__( '"Hide" removes the dark overlay behind the popup, so visitors can keep using the page while it is open.', 'gazzit-simple-popup-everywhere' ),
+			)
+		);
+		$document->add_control(
 			'gazzit_simplepopup_background_curtain',
 			array(
-				'label'       => esc_html__( 'Popup background curtain', 'gazzit-simple-popup-everywhere' ),
+				'label'       => esc_html__( 'Overlay color', 'gazzit-simple-popup-everywhere' ),
 				'type'        => \Elementor\Controls_Manager::COLOR,
 				'selectors'   => array(
 					'{{WRAPPER}}' => 'background-color: {{VALUE}}',
 				),
-				'description' => esc_html__( 'Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a semi-transparent curtain.', 'gazzit-simple-popup-everywhere' ),
+				'condition'   => array( 'gazzit_simplepopup_overlay!' => 'hide' ),
+				'description' => esc_html__( 'Color of the dark overlay behind the popup. Use the opacity slider in the color picker for a see-through overlay.', 'gazzit-simple-popup-everywhere' ),
 			)
 		);
 

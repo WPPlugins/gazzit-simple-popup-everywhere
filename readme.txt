@@ -4,7 +4,7 @@ Tags: popup, elementor popup, gutenberg popup, popup shortcode, modal
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The
 13. Pro add-on (Pro): show a popup only between two dates, and open it when a visitor clicks any element matching a CSS selector.
 
 == Changelog ==
+
+= 1.8.1 =
+* Changed: the "Overlay" (show/hide) setting is now next to the overlay color, in the Style tab in Elementor and in the "Popup box" settings in the Block Editor. The overlay color ("Popup background curtain" is now called "Overlay color") is only shown while the overlay is on.
+* Fix: with CSS optimization plugins (e.g. WP-Optimize) popups could appear unstyled, or with the default corners, border and width instead of their own settings. The stylesheet now loads in the page head whenever the page shows a popup, and each popup's own settings no longer depend on the order the styles load in.
 
 = 1.8.0 =
 * Block Editor: the editing area now shows the popup as it will look - overlay, box width, padding, corners, background, border, close button, position on screen and the chosen style - and updates live while you change the settings. It can be switched off under ⋮ -> "Show as popup".
@@ -301,6 +305,9 @@ Place a CSS file in your theme's `/gazzit-simplepopup/popup-styles/` folder. The
 * Initial release of the GazzIT Simple Popup Everywhere plugin.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Fixes unstyled popups or wrong corners/borders on sites that combine or minify CSS (e.g. WP-Optimize).
 
 = 1.8.0 =
 See your popup as it will look while you edit it in the Block Editor, and preview it on your site before saving.

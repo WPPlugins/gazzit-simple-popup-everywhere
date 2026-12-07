@@ -84,6 +84,7 @@ class PublicClass extends abstractPublic {
 		add_action( 'template_redirect', array( $this, 'maybe_start_preview' ), 0 );
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ), 5 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets_early' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'elementor_preview_styles' ), 99 );
 		add_action( 'wp_footer', array( $this, 'render_close_button_preview' ) );
 		add_action( 'wp_footer', array( $this, 'footer_popup' ) );
@@ -198,6 +199,60 @@ class PublicClass extends abstractPublic {
 	public function register_assets() {
 		wp_register_style( 'gazzit-simplepopup-public', GAZZIT_POPUP_PLUGIN_URL . 'templates/default/css/public_global.css', array(), GAZZIT_POPUP_VERSION );
 		wp_register_script( 'gazzit-simplepopup-public', GAZZIT_POPUP_PLUGIN_URL . 'templates/default/js/public_global.js', array( 'jquery' ), GAZZIT_POPUP_VERSION, true );
+	}
+
+	/**
+	 * Enqueue the stylesheet in <head> when we already know the page will
+	 * show a popup. Popups render in the content or the footer; a stylesheet
+	 * that is only enqueued then prints at the bottom of the page, which CSS
+	 * optimizers (combine/minify/defer) often skip or reorder.
+	 */
+	public function enqueue_assets_early() {
+		if ( is_admin() || $this->isElemetorPreview() || ! $this->page_has_popups() ) {
+			return;
+		}
+		wp_enqueue_style( 'gazzit-simplepopup-public' );
+	}
+
+	/**
+	 * Whether the current front-end page will (probably) show a popup:
+	 * a preview, a site-wide popup, or the shortcode / Elementor widget in
+	 * the main content. Other sources (e.g. the Pro add-on) can say so with
+	 * the 'gazzit_simplepopup_page_has_popups' filter.
+	 *
+	 * @return bool
+	 */
+	public function page_has_popups() {
+		$has = (bool) $this->preview;
+
+		if ( ! $has ) {
+			foreach ( $this->get_website_popups() as $post ) {
+				if ( gazzit_simplepopupShouldDisplay( $post->ID ) ) {
+					$has = true;
+					break;
+				}
+			}
+		}
+
+		if ( ! $has && is_singular() ) {
+			$post = get_queried_object();
+			if ( $post instanceof \WP_Post ) {
+				if ( has_shortcode( (string) $post->post_content, GAZZIT_POPUP_SHORTCODE ) ) {
+					$has = true;
+				} else {
+					$data = (string) get_post_meta( $post->ID, '_elementor_data', true );
+					$has  = '' !== $data && ( false !== strpos( $data, 'gazzit_simplepopup_widget' ) || false !== strpos( $data, '[' . GAZZIT_POPUP_SHORTCODE ) );
+				}
+			}
+		}
+
+		/**
+		 * Filters whether the current page shows a popup, so the stylesheet
+		 * is loaded in <head>.
+		 *
+		 * @param bool $has Whether the page shows a popup.
+		 */
+		return (bool) apply_filters( 'gazzit_simplepopup_page_has_popups', $has );
 	}
 
 	/**
